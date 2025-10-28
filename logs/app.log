@@ -3262,3 +3262,8 @@ java.sql.SQLIntegrityConstraintViolationException: Duplicate entry 'Winter Alps 
 2025-10-28T17:49:51.172+02:00  INFO 50529 --- [http-nio-8082-exec-9] com.example.project.log.LoggingAspect    : │ Результат: ResponseEntity <204 NO_CONTENT No Content,[]>
 2025-10-28T17:49:51.172+02:00  INFO 50529 --- [http-nio-8082-exec-9] com.example.project.log.LoggingAspect    : │ ⏱ Время: 36 мс
 2025-10-28T17:49:51.173+02:00  INFO 50529 --- [http-nio-8082-exec-9] com.example.project.log.LoggingAspect    : └──▶ ВЫХОД: TourRestController.deleteTour
+2025-10-28T18:06:49.548+02:00  INFO 50529 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] o.s.a.r.l.SimpleMessageListenerContainer : Waiting for workers to finish.
+2025-10-28T18:06:50.507+02:00  INFO 50529 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] o.s.a.r.l.SimpleMessageListenerContainer : Successfully waited for workers to finish.
+2025-10-28T18:06:50.519+02:00  INFO 50529 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-28T18:06:50.521+02:00  INFO 50529 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-10-28T18:06:50.528+02:00  INFO 50529 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
