@@ -1,25 +1,30 @@
 package com.example.project.service;
 
-
 import com.example.project.dto.FilterDto;
 import com.example.project.dto.TourDto;
 import com.example.project.entity.Tour;
+import com.example.project.enums.UserActionType;
 import com.example.project.event.AuthEvent;
 import com.example.project.exceptions.TourNotFoundException;
+import com.example.project.exceptions.UnknownUserException;
 import com.example.project.interfaces.TourService;
 import com.example.project.mapper.TourMapper;
 import com.example.project.repository.TourRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.catalina.User;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.data.domain.*;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import jakarta.persistence.criteria.Predicate;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -52,6 +57,29 @@ public class TourServiceImpl implements TourService {
                     log.warn("Тур с ID: {} не найден", id);
                     return new TourNotFoundException("Тур с ID: " + id + " не найден.");
                 });
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String username;
+        if (auth != null) {
+            username = auth.getName();
+        } else {
+            throw new UnknownUserException("Authentication is null");
+        }
+        String email = extractEmailFromAuth(auth);
+
+
+
+        AuthEvent event = new AuthEvent();
+        event.setId(tour.getId());
+        event.setUsername(username);
+        event.setEmail(email);
+        event.setTourId(tour.getId());
+        event.setTourName(tour.getName());
+        event.setActionType(UserActionType.GETBYID);
+
+        rabbitTemplate.convertAndSend("auth.exchange", "auth.tour.getbyid", event);
+        rabbitTemplate.convertAndSend("home.exchange", "home.tour.getbyid", event);
+
         log.info("✅ Успешно получен тур: ID={}, Name={}", id, tour.getName());
         return tourMapper.toDto(tour);
     }
@@ -59,20 +87,33 @@ public class TourServiceImpl implements TourService {
     @Override
     public TourDto createTour(TourDto tourDto) {
         log.info("Попытка создать новый тур: Name={}", tourDto.getName());
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String username;
+
+        if (auth != null) {
+            username = auth.getName();
+        } else {
+            throw new UnknownUserException("Authentication is null");
+        }
+        String email = extractEmailFromAuth(auth);
+
         Tour tour = tourMapper.toEntity(tourDto);
         Tour saved = tourRepository.save(tour);
 
         AuthEvent event = new AuthEvent();
-        event.setId(event.getId());
-        event.setUsername(event.getUsername());
-        event.setEmail(event.getEmail());
+        event.setId(saved.getId());
+        event.setUsername(username);
+        event.setEmail(email);
         event.setTourId(saved.getId());
         event.setTourName(saved.getName());
+        event.setActionType(UserActionType.CREATED);
+
         rabbitTemplate.convertAndSend("home.exchange", "home.tour.created", event);
+        rabbitTemplate.convertAndSend("auth.exchange", "auth.tour.created", event);
 
-        rabbitTemplate.convertAndSend("auth.exchange", "auth.#", event);
-
-        log.info("✅ Тур успешно создан: ID={}, Name={}", saved.getId(), saved.getName());
+        log.info("✅ Тур успешно создан: ID={}, Name={}, Creator={}",
+                saved.getId(), saved.getName(), username);
         return tourMapper.toDto(saved);
     }
 
@@ -100,20 +141,72 @@ public class TourServiceImpl implements TourService {
         existing.setImageUrl(tourDto.getImageUrl());
 
         Tour updated = tourRepository.save(existing);
-        log.info("✅ Тур успешно обновлен: ID={}, Name={}, Price={}", updated.getId(), updated.getName(), updated.getPrice());
+
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String username;
+
+        if (auth != null) {
+            username = auth.getName();
+        } else {
+            throw new UnknownUserException("Authentication is null");
+        }
+        AuthEvent event = new AuthEvent();
+        event.setId(updated.getId());
+        event.setUsername(username);
+        event.setEmail(extractEmailFromAuth(auth));
+        event.setTourId(updated.getId());
+        event.setTourName(updated.getName());
+        event.setActionType(UserActionType.UPDATED);
+
+        rabbitTemplate.convertAndSend("auth.exchange", "auth.tour.updated", event);
+        rabbitTemplate.convertAndSend("home.exchange", "home.tour.updated", event);
+
+
+        log.info("✅ Тур успешно обновлен: ID={}, Name={}, Price={}",
+                updated.getId(), updated.getName(), updated.getPrice());
         return tourMapper.toDto(updated);
     }
 
     @Override
     public void deleteTour(UUID id) {
         log.info("Попытка удалить тур ID: {}", id);
-        if (!tourRepository.existsById(id)) {
+
+        Optional<Tour> tourOptional = tourRepository.findById(id);
+        if (tourOptional.isEmpty()) {
             log.warn("Удаление отклонено: Тур с ID: {} не найден", id);
             throw new TourNotFoundException("Тур с ID: " + id + " не найден для удаления.");
         }
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String username;
+        if (auth != null) {
+            username = auth.getName();
+        } else {
+            throw new UnknownUserException("Authentication is null");
+        }
+        String email = extractEmailFromAuth(auth);
+
+        Tour tour = tourOptional.get();
         tourRepository.deleteById(id);
-        log.info("✅ Тур ID: {} успешно удален", id);
+
+        log.info("✅ Тур ID: {} успешно удален пользователем {}", id, username);
+
+        AuthEvent event = new AuthEvent();
+        event.setId(UUID.randomUUID());
+        event.setUsername(username);
+        event.setEmail(email);
+        event.setTourId(tour.getId());
+        event.setTourName(tour.getName());
+        event.setActionType(UserActionType.DELETED);
+
+        rabbitTemplate.convertAndSend("auth.exchange", "auth.tour.deleted", event);
+        rabbitTemplate.convertAndSend("home.exchange", "home.tour.deleted", event);
+
+        log.info("📨 Отправлено событие об удалении тура в RabbitMQ: User={}, TourID={}, Name={}",
+                username, tour.getId(), tour.getName());
     }
+
 
 
     @Override
@@ -134,7 +227,10 @@ public class TourServiceImpl implements TourService {
         Specification<Tour> spec = createSpecification(type, transferType, hotelType, minPrice, maxPrice, search);
 
         Page<Tour> toursPage = tourRepository.findAll(spec, pageable);
-        log.info("✅ Поиск завершен. Найдено {} туров, всего элементов: {}", toursPage.getNumberOfElements(), toursPage.getTotalElements());
+
+
+        log.info("✅ Поиск завершен. Найдено {} туров, всего элементов: {}",
+                toursPage.getNumberOfElements(), toursPage.getTotalElements());
         return toursPage.map(tourMapper::toDto);
     }
 
@@ -214,7 +310,6 @@ public class TourServiceImpl implements TourService {
             log.debug("Фильтр arrivalCity не применяется (null или пустая)");
         }
 
-
         Page<Tour> toursPage = tourRepository.findAll(spec, pageable);
         log.info("✅ Фильтрация завершена. Результат запроса: {} туров", toursPage.getTotalElements());
 
@@ -245,7 +340,8 @@ public class TourServiceImpl implements TourService {
                                                    BigDecimal minPrice,
                                                    BigDecimal maxPrice,
                                                    String search) {
-        log.debug("Создание спецификации для поиска: Type={}, Price={}-{}, Search='{}'", tourType, minPrice, maxPrice, search);
+        log.debug("Создание спецификации для поиска: Type={}, Price={}-{}, Search='{}'",
+                tourType, minPrice, maxPrice, search);
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             if (tourType != null && !tourType.isBlank()) {
@@ -287,8 +383,8 @@ public class TourServiceImpl implements TourService {
                 filterDto.getMaxPrice(),
                 filterDto.getSearch()
         );
-
     }
+
     public void updateTour(Tour tour) {
         log.info("Попытка сохранить/обновить сущность Tour: ID={}, Name={}", tour.getId(), tour.getName());
         tourRepository.save(tour);
@@ -320,5 +416,17 @@ public class TourServiceImpl implements TourService {
                 .collect(Collectors.toList());
         log.info("✅ Получено {} уникальных городов прибытия", cities.size());
         return cities;
+    }
+
+    private String extractEmailFromAuth(Authentication auth) {
+        if (auth != null && auth.getPrincipal() != null) {
+            Object principal = auth.getPrincipal();
+            if (principal instanceof org.springframework.security.core.userdetails.UserDetails) {
+                return ((org.springframework.security.core.userdetails.UserDetails) principal).getUsername();
+            }
+
+            return principal.toString();
+        }
+        return "Unknown";
     }
 }
