@@ -3,8 +3,11 @@ package com.example.project.service;
 import com.example.project.dto.FilterDto;
 import com.example.project.dto.TourDto;
 import com.example.project.entity.Tour;
+import com.example.project.enums.EventType;
+import com.example.project.enums.ServiceType;
 import com.example.project.enums.UserActionType;
 import com.example.project.event.AuthEvent;
+import com.example.project.event.LogEvent;
 import com.example.project.exceptions.TourNotFoundException;
 import com.example.project.exceptions.UnknownUserException;
 import com.example.project.interfaces.TourService;
@@ -25,6 +28,7 @@ import java.math.BigDecimal;
 import java.util.*;
 import java.util.stream.Collectors;
 
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -33,7 +37,21 @@ public class TourServiceImpl implements TourService {
     private final TourRepository tourRepository;
     private final TourMapper tourMapper;
     private final RabbitTemplate rabbitTemplate;
+    private final LogRabbitMsgServiceImpl logRabbitMsgService;
 
+    public TourServiceImpl(TourRepository tourRepository, TourMapper tourMapper, RabbitTemplate rabbitTemplate) {
+        this.tourRepository = tourRepository;
+        this.tourMapper = tourMapper;
+        this.rabbitTemplate = rabbitTemplate;
+        this.logRabbitMsgService = null;
+    }
+
+    public TourServiceImpl(TourRepository tourRepository, TourMapper tourMapper) {
+        this.tourRepository = tourRepository;
+        this.tourMapper = tourMapper;
+        this.rabbitTemplate = null;
+        this.logRabbitMsgService = null;
+    }
 
     @Override
     public List<TourDto> getAllTours() {
@@ -73,6 +91,16 @@ public class TourServiceImpl implements TourService {
         event.setTourName(tour.getName());
         event.setActionType(UserActionType.GETBYID);
 
+
+        LogEvent logEvent = new LogEvent();
+        logEvent.setId(UUID.randomUUID());
+        logEvent.setEventType(EventType.READ_EVENT);
+        logEvent.setUserId(username);
+        logEvent.setServiceType(ServiceType.TOUR_SERVICE);
+        logEvent.setDetails("User " + username + " retrieved tour ID " + tour.getId());
+
+
+        logRabbitMsgService.sendLogEvent(logEvent);
         rabbitTemplate.convertAndSend("auth.exchange", "auth.tour.getbyid", event);
         rabbitTemplate.convertAndSend("home.exchange", "home.tour.getbyid", event);
 
@@ -104,6 +132,17 @@ public class TourServiceImpl implements TourService {
         event.setTourId(saved.getId());
         event.setTourName(saved.getName());
         event.setActionType(UserActionType.CREATED);
+
+
+        LogEvent logEvent = new LogEvent();
+        logEvent.setId(UUID.randomUUID());
+        logEvent.setEventType(EventType.CREATE_EVENT);
+        logEvent.setUserId(username);
+        logEvent.setServiceType(ServiceType.TOUR_SERVICE);
+        logEvent.setDetails("User " + username + " created tour with ID " + tour.getId());
+
+
+        logRabbitMsgService.sendLogEvent(logEvent);
 
         rabbitTemplate.convertAndSend("home.exchange", "home.tour.created", event);
         rabbitTemplate.convertAndSend("auth.exchange", "auth.tour.created", event);
@@ -155,6 +194,16 @@ public class TourServiceImpl implements TourService {
         event.setTourName(updated.getName());
         event.setActionType(UserActionType.UPDATED);
 
+
+        LogEvent logEvent = new LogEvent();
+        logEvent.setId(UUID.randomUUID());
+        logEvent.setEventType(EventType.UPDATE_EVENT);
+        logEvent.setUserId(username);
+        logEvent.setServiceType(ServiceType.TOUR_SERVICE);
+        logEvent.setDetails("User " + username + " updated tour with ID " + updated.getId());
+
+
+        logRabbitMsgService.sendLogEvent(logEvent);
         rabbitTemplate.convertAndSend("auth.exchange", "auth.tour.updated", event);
         rabbitTemplate.convertAndSend("home.exchange", "home.tour.updated", event);
 
@@ -196,6 +245,16 @@ public class TourServiceImpl implements TourService {
         event.setTourName(tour.getName());
         event.setActionType(UserActionType.DELETED);
 
+
+        LogEvent logEvent = new LogEvent();
+        logEvent.setId(UUID.randomUUID());
+        logEvent.setEventType(EventType.DELETE_EVENT);
+        logEvent.setUserId(username);
+        logEvent.setServiceType(ServiceType.TOUR_SERVICE);
+        logEvent.setDetails("User " + username + " retrieved tour ID " + tour.getId());
+
+
+        logRabbitMsgService.sendLogEvent(logEvent);
         rabbitTemplate.convertAndSend("auth.exchange", "auth.tour.deleted", event);
         rabbitTemplate.convertAndSend("home.exchange", "home.tour.deleted", event);
 

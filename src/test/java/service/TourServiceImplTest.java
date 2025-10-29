@@ -10,6 +10,7 @@ import com.example.project.exceptions.TourNotFoundException;
 import com.example.project.exceptions.UnknownUserException;
 import com.example.project.mapper.TourMapper;
 import com.example.project.repository.TourRepository;
+import com.example.project.service.LogRabbitMsgServiceImpl;
 import com.example.project.service.TourServiceImpl;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
@@ -50,6 +51,10 @@ class TourServiceImplTest {
 
     @InjectMocks
     private TourServiceImpl tourService;
+
+    @Mock
+    private LogRabbitMsgServiceImpl logRabbitMsgService;
+
 
     private Tour tour;
     private TourDto tourDto;
@@ -303,7 +308,8 @@ class TourServiceImplTest {
     @DisplayName("TourServiceImpl - createSpecification Tests")
     class TourServiceImplSpecificationTest {
 
-        private final TourServiceImpl tourService = new TourServiceImpl(null, null, null);
+        private final TourServiceImpl tourService = new TourServiceImpl(tourRepository, tourMapper, null);
+
 
         @Nested
         @DisplayName("createSpecification - Общие сценарии")
@@ -395,12 +401,15 @@ class TourServiceImplTest {
         private TourRepository tourRepository;
         private TourMapper tourMapper;
         private TourServiceImpl tourService;
+        private RabbitTemplate rabbitTemplate;
+        private LogRabbitMsgServiceImpl logRabbitMsgService;
+
 
         @BeforeEach
         void setup() {
             tourRepository = mock(TourRepository.class);
             tourMapper = mock(TourMapper.class);
-            tourService = new TourServiceImpl(tourRepository, tourMapper, null);
+            tourService = new TourServiceImpl(tourRepository, tourMapper, rabbitTemplate, logRabbitMsgService);
         }
 
         @Nested

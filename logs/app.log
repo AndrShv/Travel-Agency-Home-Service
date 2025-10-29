@@ -222,3 +222,583 @@
 2025-10-29T11:50:19.015+02:00  INFO 62919 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
 2025-10-29T11:50:19.017+02:00  INFO 62919 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
 2025-10-29T11:50:19.025+02:00  INFO 62919 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-10-29T16:50:20.162+02:00  INFO 65081 --- [restartedMain] com.example.project.HomeApplication      : Starting HomeApplication using Java 21.0.7 with PID 65081 (/Users/andrshv/IdeaProjects/travel-agency-modified-home/target/classes started by andrshv in /Users/andrshv/IdeaProjects/travel-agency-modified-home)
+2025-10-29T16:50:20.163+02:00  INFO 65081 --- [restartedMain] com.example.project.HomeApplication      : The following 1 profile is active: "dev"
+2025-10-29T16:50:20.177+02:00  INFO 65081 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-10-29T16:50:20.177+02:00  INFO 65081 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-10-29T16:50:20.417+02:00  INFO 65081 --- [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-29T16:50:20.437+02:00  INFO 65081 --- [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 17 ms. Found 1 JPA repository interface.
+2025-10-29T16:50:20.725+02:00  INFO 65081 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8082 (http)
+2025-10-29T16:50:20.730+02:00  INFO 65081 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-29T16:50:20.730+02:00  INFO 65081 --- [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.17]
+2025-10-29T16:50:20.745+02:00  INFO 65081 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-29T16:50:20.745+02:00  INFO 65081 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 568 ms
+2025-10-29T16:50:20.818+02:00  INFO 65081 --- [restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-29T16:50:20.834+02:00  INFO 65081 --- [restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.1.Final
+2025-10-29T16:50:20.841+02:00  INFO 65081 --- [restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-29T16:50:20.907+02:00  INFO 65081 --- [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-29T16:50:20.916+02:00  INFO 65081 --- [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-10-29T16:50:21.046+02:00  INFO 65081 --- [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@555b1c9
+2025-10-29T16:50:21.047+02:00  INFO 65081 --- [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-10-29T16:50:21.317+02:00  INFO 65081 --- [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-29T16:50:21.334+02:00  INFO 65081 --- [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-29T16:50:21.606+02:00  WARN 65081 --- [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-29T16:50:21.643+02:00 DEBUG 65081 --- [restartedMain] swordEncoderAuthenticationManagerBuilder : No authenticationProviders and no parentAuthenticationManager defined. Returning null.
+2025-10-29T16:50:21.753+02:00  INFO 65081 --- [restartedMain] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@5b464e21, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@66dc7dc6, org.springframework.security.web.context.SecurityContextHolderFilter@6bfb8427, org.springframework.security.web.header.HeaderWriterFilter@58b7445c, org.springframework.web.filter.CorsFilter@365e74be, org.springframework.security.web.authentication.logout.LogoutFilter@395c7824, com.example.project.jwt.JwtFilter@17d9a04a, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@2eafc2ed, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@17a02dc9, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@1490925b, org.springframework.security.web.session.SessionManagementFilter@53379856, org.springframework.security.web.access.ExceptionTranslationFilter@4a96e1b5, org.springframework.security.web.access.intercept.AuthorizationFilter@3fedf7f4]
+2025-10-29T16:50:21.812+02:00  WARN 65081 --- [restartedMain] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2025-10-29T16:50:22.884+02:00  INFO 65081 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-10-29T16:50:22.902+02:00  INFO 65081 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8082 (http) with context path ''
+2025-10-29T16:50:22.903+02:00  INFO 65081 --- [restartedMain] o.s.a.r.c.CachingConnectionFactory       : Attempting to connect to: localhost:5672
+2025-10-29T16:50:22.919+02:00  INFO 65081 --- [restartedMain] o.s.a.r.c.CachingConnectionFactory       : Created new connection: connectionFactory#31c5cbd8:0/SimpleConnection@58d4d823 [delegate=amqp://guest@127.0.0.1:5672/, localPort=65119]
+2025-10-29T16:50:22.945+02:00  INFO 65081 --- [restartedMain] com.example.project.HomeApplication      : Started HomeApplication in 2.926 seconds (process running for 3.095)
+2025-10-29T17:02:23.870+02:00  INFO 65081 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] o.s.a.r.l.SimpleMessageListenerContainer : Waiting for workers to finish.
+2025-10-29T17:02:24.309+02:00  INFO 65081 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] o.s.a.r.l.SimpleMessageListenerContainer : Successfully waited for workers to finish.
+2025-10-29T17:02:24.316+02:00  INFO 65081 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-29T17:02:24.317+02:00  INFO 65081 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-10-29T17:02:24.322+02:00  INFO 65081 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-10-29T17:02:26.278+02:00  INFO 65734 --- [restartedMain] com.example.project.HomeApplication      : Starting HomeApplication using Java 21.0.7 with PID 65734 (/Users/andrshv/IdeaProjects/travel-agency-modified-home/target/classes started by andrshv in /Users/andrshv/IdeaProjects/travel-agency-modified-home)
+2025-10-29T17:02:26.279+02:00  INFO 65734 --- [restartedMain] com.example.project.HomeApplication      : The following 1 profile is active: "dev"
+2025-10-29T17:02:26.293+02:00  INFO 65734 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-10-29T17:02:26.293+02:00  INFO 65734 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-10-29T17:02:26.532+02:00  INFO 65734 --- [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-29T17:02:26.552+02:00  INFO 65734 --- [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 17 ms. Found 1 JPA repository interface.
+2025-10-29T17:02:26.836+02:00  INFO 65734 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8082 (http)
+2025-10-29T17:02:26.841+02:00  INFO 65734 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-29T17:02:26.841+02:00  INFO 65734 --- [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.17]
+2025-10-29T17:02:26.856+02:00  INFO 65734 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-29T17:02:26.856+02:00  INFO 65734 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 563 ms
+2025-10-29T17:02:26.931+02:00  INFO 65734 --- [restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-29T17:02:26.946+02:00  INFO 65734 --- [restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.1.Final
+2025-10-29T17:02:26.954+02:00  INFO 65734 --- [restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-29T17:02:27.017+02:00  INFO 65734 --- [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-29T17:02:27.025+02:00  INFO 65734 --- [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-10-29T17:02:27.156+02:00  INFO 65734 --- [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@54f72e9e
+2025-10-29T17:02:27.157+02:00  INFO 65734 --- [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-10-29T17:02:27.419+02:00  INFO 65734 --- [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-29T17:02:27.434+02:00  INFO 65734 --- [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-29T17:02:27.718+02:00  WARN 65734 --- [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-29T17:02:27.755+02:00 DEBUG 65734 --- [restartedMain] swordEncoderAuthenticationManagerBuilder : No authenticationProviders and no parentAuthenticationManager defined. Returning null.
+2025-10-29T17:02:27.866+02:00  INFO 65734 --- [restartedMain] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@6799016b, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@6acdcc29, org.springframework.security.web.context.SecurityContextHolderFilter@2b8002fa, org.springframework.security.web.header.HeaderWriterFilter@51f391ae, org.springframework.web.filter.CorsFilter@6b39f1ce, org.springframework.security.web.authentication.logout.LogoutFilter@5e047896, com.example.project.jwt.JwtFilter@8a98c71, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@e6ab1d3, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@50a21725, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@2be477b9, org.springframework.security.web.session.SessionManagementFilter@58b9936b, org.springframework.security.web.access.ExceptionTranslationFilter@679ef4e4, org.springframework.security.web.access.intercept.AuthorizationFilter@559a9dfb]
+2025-10-29T17:02:27.925+02:00  WARN 65734 --- [restartedMain] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2025-10-29T17:02:30.245+02:00  INFO 65734 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-10-29T17:02:30.264+02:00  INFO 65734 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8082 (http) with context path ''
+2025-10-29T17:02:30.265+02:00  INFO 65734 --- [restartedMain] o.s.a.r.c.CachingConnectionFactory       : Attempting to connect to: localhost:5672
+2025-10-29T17:02:30.280+02:00  INFO 65734 --- [restartedMain] o.s.a.r.c.CachingConnectionFactory       : Created new connection: connectionFactory#38d8e2f9:0/SimpleConnection@1253666a [delegate=amqp://guest@127.0.0.1:5672/, localPort=65311]
+2025-10-29T17:02:30.307+02:00  INFO 65734 --- [restartedMain] com.example.project.HomeApplication      : Started HomeApplication in 4.166 seconds (process running for 4.324)
+2025-10-29T17:03:31.395+02:00  INFO 65734 --- [http-nio-8082-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-10-29T17:03:31.395+02:00  INFO 65734 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-10-29T17:03:31.396+02:00  INFO 65734 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2025-10-29T17:03:31.403+02:00 DEBUG 65734 --- [http-nio-8082-exec-2] o.s.security.web.FilterChainProxy        : Securing POST /api/tours/create
+2025-10-29T17:03:31.448+02:00 DEBUG 65734 --- [http-nio-8082-exec-2] o.s.security.web.FilterChainProxy        : Secured POST /api/tours/create
+2025-10-29T17:03:31.474+02:00  INFO 65734 --- [http-nio-8082-exec-2] com.example.project.log.LoggingAspect    : ┌──▶ ВХОД: TourRestController.createTour
+2025-10-29T17:03:31.474+02:00  INFO 65734 --- [http-nio-8082-exec-2] com.example.project.log.LoggingAspect    : │ Параметры:
+2025-10-29T17:03:31.476+02:00  INFO 65734 --- [http-nio-8082-exec-2] com.example.project.log.LoggingAspect    : │   • dto = TourDto TourDto(id=null, name=Winter Alps Tour, description=Ski trip in the Swiss Alps, departureCity=Lviv, arrivalCity=Zurich, departureDate=2025-12-20, returnDate=2025-12-30, tourType=SPORTS, transferType=BUS, hotelType=FIVE_STARS, price=1500.00, imageUrl=https://example.com/alps.jpg, newTour=true, hotTour=true)
+2025-10-29T17:03:31.477+02:00  INFO 65734 --- [http-nio-8082-exec-2] c.e.project.log.DetailedLoggingAspect    : ┌─────────────────────────────────────────────────
+2025-10-29T17:03:31.477+02:00  INFO 65734 --- [http-nio-8082-exec-2] c.e.project.log.DetailedLoggingAspect    : │ ➤ ВХОД: TourServiceImpl.createTour
+2025-10-29T17:03:31.477+02:00  INFO 65734 --- [http-nio-8082-exec-2] c.e.project.log.DetailedLoggingAspect    : │ Параметры:
+2025-10-29T17:03:31.477+02:00  INFO 65734 --- [http-nio-8082-exec-2] c.e.project.log.DetailedLoggingAspect    : │   • tourDto = TourDto TourDto(id=null, name=Winter Alps Tour, description=Ski trip in the Swiss Alps, departureCity=Lviv, arrivalCity=Zurich, departureDate=2025-12-20, returnDate=2025-12-30, tourType=SPORTS, transferType=BUS, hotelType=FIVE_STARS, price=1500.00, imageUrl=https://example.com/alps.jpg, newTour=true, hotTour=true)
+2025-10-29T17:03:31.477+02:00  INFO 65734 --- [http-nio-8082-exec-2] com.example.project.log.LoggingAspect    :   ┌──▶ ВХОД: TourServiceImpl.createTour
+2025-10-29T17:03:31.477+02:00  INFO 65734 --- [http-nio-8082-exec-2] com.example.project.log.LoggingAspect    :   │ Параметры:
+2025-10-29T17:03:31.477+02:00  INFO 65734 --- [http-nio-8082-exec-2] com.example.project.log.LoggingAspect    :   │   • tourDto = TourDto TourDto(id=null, name=Winter Alps Tour, description=Ski trip in the Swiss Alps, departureCity=Lviv, arrivalCity=Zurich, departureDate=2025-12-20, returnDate=2025-12-30, tourType=SPORTS, transferType=BUS, hotelType=FIVE_STARS, price=1500.00, imageUrl=https://example.com/alps.jpg, newTour=true, hotTour=true)
+2025-10-29T17:03:31.477+02:00  INFO 65734 --- [http-nio-8082-exec-2] c.e.project.service.TourServiceImpl      : Попытка создать новый тур: Name=Winter Alps Tour
+2025-10-29T17:03:31.493+02:00 DEBUG 65734 --- [http-nio-8082-exec-2] org.hibernate.SQL                        : insert into tours (arrival_city,departure_city,departure_date,description,is_hot,hotel_type,image_url,name,is_new,price,return_date,tour_type,transfer_type,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+2025-10-29T17:03:31.515+02:00  WARN 65734 --- [http-nio-8082-exec-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 1062, SQLState: 23000
+2025-10-29T17:03:31.515+02:00 ERROR 65734 --- [http-nio-8082-exec-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Duplicate entry 'Winter Alps Tour' for key 'tours.UK_li8h6s0rh5fsmelkpsfd9neop'
+2025-10-29T17:03:31.521+02:00 ERROR 65734 --- [http-nio-8082-exec-2] com.example.project.log.LoggingAspect    :   │ ✗ ОШИБКА: TourServiceImpl.createTour
+2025-10-29T17:03:31.522+02:00 ERROR 65734 --- [http-nio-8082-exec-2] com.example.project.log.LoggingAspect    :   │ Исключение: DataIntegrityViolationException
+2025-10-29T17:03:31.522+02:00 ERROR 65734 --- [http-nio-8082-exec-2] com.example.project.log.LoggingAspect    :   │ Сообщение: could not execute statement [Duplicate entry 'Winter Alps Tour' for key 'tours.UK_li8h6s0rh5fsmelkpsfd9neop'] [insert into tours (arrival_city,departure_city,departure_date,description,is_hot,hotel_type,image_url,name,is_new,price,return_date,tour_type,transfer_type,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)]; SQL [insert into tours (arrival_city,departure_city,departure_date,description,is_hot,hotel_type,image_url,name,is_new,price,return_date,tour_type,transfer_type,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)]; constraint [tours.UK_li8h6s0rh5fsmelkpsfd9neop]
+2025-10-29T17:03:31.522+02:00 ERROR 65734 --- [http-nio-8082-exec-2] com.example.project.log.LoggingAspect    :   │ ⏱ Время до ошибки: 44 мс
+2025-10-29T17:03:31.522+02:00  INFO 65734 --- [http-nio-8082-exec-2] com.example.project.log.LoggingAspect    :   └──▶ ВЫХОД: TourServiceImpl.createTour
+2025-10-29T17:03:31.522+02:00 ERROR 65734 --- [http-nio-8082-exec-2] c.e.project.log.DetailedLoggingAspect    : │
+2025-10-29T17:03:31.522+02:00 ERROR 65734 --- [http-nio-8082-exec-2] c.e.project.log.DetailedLoggingAspect    : │ ✗ ОШИБКА: TourServiceImpl.createTour
+2025-10-29T17:03:31.522+02:00 ERROR 65734 --- [http-nio-8082-exec-2] c.e.project.log.DetailedLoggingAspect    : │ Исключение: DataIntegrityViolationException
+2025-10-29T17:03:31.522+02:00 ERROR 65734 --- [http-nio-8082-exec-2] c.e.project.log.DetailedLoggingAspect    : │ Сообщение: could not execute statement [Duplicate entry 'Winter Alps Tour' for key 'tours.UK_li8h6s0rh5fsmelkpsfd9neop'] [insert into tours (arrival_city,departure_city,departure_date,description,is_hot,hotel_type,image_url,name,is_new,price,return_date,tour_type,transfer_type,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)]; SQL [insert into tours (arrival_city,departure_city,departure_date,description,is_hot,hotel_type,image_url,name,is_new,price,return_date,tour_type,transfer_type,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)]; constraint [tours.UK_li8h6s0rh5fsmelkpsfd9neop]
+2025-10-29T17:03:31.522+02:00 ERROR 65734 --- [http-nio-8082-exec-2] c.e.project.log.DetailedLoggingAspect    : │ ⏱ Время до ошибки: 45 мс
+2025-10-29T17:03:31.522+02:00  INFO 65734 --- [http-nio-8082-exec-2] c.e.project.log.DetailedLoggingAspect    : └─────────────────────────────────────────────────
+2025-10-29T17:03:31.522+02:00 ERROR 65734 --- [http-nio-8082-exec-2] com.example.project.log.LoggingAspect    : │ ✗ ОШИБКА: TourRestController.createTour
+2025-10-29T17:03:31.522+02:00 ERROR 65734 --- [http-nio-8082-exec-2] com.example.project.log.LoggingAspect    : │ Исключение: DataIntegrityViolationException
+2025-10-29T17:03:31.522+02:00 ERROR 65734 --- [http-nio-8082-exec-2] com.example.project.log.LoggingAspect    : │ Сообщение: could not execute statement [Duplicate entry 'Winter Alps Tour' for key 'tours.UK_li8h6s0rh5fsmelkpsfd9neop'] [insert into tours (arrival_city,departure_city,departure_date,description,is_hot,hotel_type,image_url,name,is_new,price,return_date,tour_type,transfer_type,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)]; SQL [insert into tours (arrival_city,departure_city,departure_date,description,is_hot,hotel_type,image_url,name,is_new,price,return_date,tour_type,transfer_type,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)]; constraint [tours.UK_li8h6s0rh5fsmelkpsfd9neop]
+2025-10-29T17:03:31.522+02:00 ERROR 65734 --- [http-nio-8082-exec-2] com.example.project.log.LoggingAspect    : │ ⏱ Время до ошибки: 48 мс
+2025-10-29T17:03:31.522+02:00  INFO 65734 --- [http-nio-8082-exec-2] com.example.project.log.LoggingAspect    : └──▶ ВЫХОД: TourRestController.createTour
+2025-10-29T17:03:31.523+02:00 ERROR 65734 --- [http-nio-8082-exec-2] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.DataIntegrityViolationException: could not execute statement [Duplicate entry 'Winter Alps Tour' for key 'tours.UK_li8h6s0rh5fsmelkpsfd9neop'] [insert into tours (arrival_city,departure_city,departure_date,description,is_hot,hotel_type,image_url,name,is_new,price,return_date,tour_type,transfer_type,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)]; SQL [insert into tours (arrival_city,departure_city,departure_date,description,is_hot,hotel_type,image_url,name,is_new,price,return_date,tour_type,transfer_type,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)]; constraint [tours.UK_li8h6s0rh5fsmelkpsfd9neop]] with root cause
+
+java.sql.SQLIntegrityConstraintViolationException: Duplicate entry 'Winter Alps Tour' for key 'tours.UK_li8h6s0rh5fsmelkpsfd9neop'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:118) ~[mysql-connector-j-8.0.33.jar:8.0.33]
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122) ~[mysql-connector-j-8.0.33.jar:8.0.33]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:916) ~[mysql-connector-j-8.0.33.jar:8.0.33]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1061) ~[mysql-connector-j-8.0.33.jar:8.0.33]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1009) ~[mysql-connector-j-8.0.33.jar:8.0.33]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1320) ~[mysql-connector-j-8.0.33.jar:8.0.33]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:994) ~[mysql-connector-j-8.0.33.jar:8.0.33]
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61) ~[HikariCP-5.0.1.jar:na]
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java) ~[HikariCP-5.0.1.jar:na]
+	at org.hibernate.engine.jdbc.internal.ResultSetReturnImpl.executeUpdate(ResultSetReturnImpl.java:194) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.engine.jdbc.mutation.internal.AbstractMutationExecutor.performNonBatchedMutation(AbstractMutationExecutor.java:107) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.engine.jdbc.mutation.internal.MutationExecutorSingleNonBatched.performNonBatchedOperations(MutationExecutorSingleNonBatched.java:40) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.engine.jdbc.mutation.internal.AbstractMutationExecutor.execute(AbstractMutationExecutor.java:52) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.persister.entity.mutation.InsertCoordinator.doStaticInserts(InsertCoordinator.java:175) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.persister.entity.mutation.InsertCoordinator.coordinateInsert(InsertCoordinator.java:113) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.persister.entity.AbstractEntityPersister.insert(AbstractEntityPersister.java:2873) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.action.internal.EntityInsertAction.execute(EntityInsertAction.java:104) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:632) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:499) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.event.internal.AbstractFlushingEventListener.performExecutions(AbstractFlushingEventListener.java:363) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.event.internal.DefaultFlushEventListener.onFlush(DefaultFlushEventListener.java:41) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:127) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.internal.SessionImpl.doFlush(SessionImpl.java:1423) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.internal.SessionImpl.managedFlush(SessionImpl.java:504) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.internal.SessionImpl.flushBeforeTransactionCompletion(SessionImpl.java:2339) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.internal.SessionImpl.beforeTransactionCompletion(SessionImpl.java:1996) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.engine.jdbc.internal.JdbcCoordinatorImpl.beforeTransactionCompletion(JdbcCoordinatorImpl.java:439) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcResourceLocalTransactionCoordinatorImpl.beforeCompletionCallback(JdbcResourceLocalTransactionCoordinatorImpl.java:169) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcResourceLocalTransactionCoordinatorImpl$TransactionDriverControlImpl.commit(JdbcResourceLocalTransactionCoordinatorImpl.java:267) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.hibernate.engine.transaction.internal.TransactionImpl.commit(TransactionImpl.java:101) ~[hibernate-core-6.4.1.Final.jar:6.4.1.Final]
+	at org.springframework.orm.jpa.JpaTransactionManager.doCommit(JpaTransactionManager.java:561) ~[spring-orm-6.1.2.jar:6.1.2]
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.processCommit(AbstractPlatformTransactionManager.java:794) ~[spring-tx-6.1.2.jar:6.1.2]
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.commit(AbstractPlatformTransactionManager.java:757) ~[spring-tx-6.1.2.jar:6.1.2]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.commitTransactionAfterReturning(TransactionAspectSupport.java:669) ~[spring-tx-6.1.2.jar:6.1.2]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:419) ~[spring-tx-6.1.2.jar:6.1.2]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119) ~[spring-tx-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:137) ~[spring-tx-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:164) ~[spring-data-jpa-3.2.1.jar:3.2.1]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:249) ~[spring-aop-6.1.2.jar:6.1.2]
+	at jdk.proxy4/jdk.proxy4.$Proxy125.save(Unknown Source) ~[na:na]
+	at com.example.project.service.TourServiceImpl.createTour(TourServiceImpl.java:113) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:352) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:765) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:89) ~[spring-aop-6.1.2.jar:6.1.2]
+	at com.example.project.log.LoggingAspect.logMethodExecution(LoggingAspect.java:48) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:637) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethod(AbstractAspectJAdvice.java:627) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.aspectj.AspectJAroundAdvice.invoke(AspectJAroundAdvice.java:71) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:765) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:89) ~[spring-aop-6.1.2.jar:6.1.2]
+	at com.example.project.log.DetailedLoggingAspect.logMethodExecution(DetailedLoggingAspect.java:53) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:637) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethod(AbstractAspectJAdvice.java:627) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.aspectj.AspectJAroundAdvice.invoke(AspectJAroundAdvice.java:71) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:765) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:765) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:717) ~[spring-aop-6.1.2.jar:6.1.2]
+	at com.example.project.service.TourServiceImpl$$SpringCGLIB$$0.createTour(<generated>) ~[classes/:na]
+	at com.example.project.rest.TourRestController.createTour(TourRestController.java:34) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:352) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:765) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:89) ~[spring-aop-6.1.2.jar:6.1.2]
+	at com.example.project.log.LoggingAspect.logMethodExecution(LoggingAspect.java:48) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:637) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethod(AbstractAspectJAdvice.java:627) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.aspectj.AspectJAroundAdvice.invoke(AspectJAroundAdvice.java:71) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:765) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:765) ~[spring-aop-6.1.2.jar:6.1.2]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:717) ~[spring-aop-6.1.2.jar:6.1.2]
+	at com.example.project.rest.TourRestController$$SpringCGLIB$$0.createTour(<generated>) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:262) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:190) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.2.jar:6.1.2]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:917) ~[spring-webmvc-6.1.2.jar:6.1.2]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:829) ~[spring-webmvc-6.1.2.jar:6.1.2]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.2.jar:6.1.2]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.2.jar:6.1.2]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.2.jar:6.1.2]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.2.jar:6.1.2]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914) ~[spring-webmvc-6.1.2.jar:6.1.2]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590) ~[tomcat-embed-core-10.1.17.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.2.jar:6.1.2]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.17.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.17.jar:10.1.17]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at com.example.project.jwt.JwtFilter.doFilterInternal(JwtFilter.java:52) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.2.1.jar:6.2.1]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195) ~[spring-webmvc-6.1.2.jar:6.1.2]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:225) ~[spring-security-config-6.2.1.jar:6.2.1]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.2.jar:6.1.2]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61) ~[tomcat-embed-core-10.1.17.jar:10.1.17]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2025-10-29T17:03:31.527+02:00 DEBUG 65734 --- [http-nio-8082-exec-2] o.s.security.web.FilterChainProxy        : Securing POST /error
+2025-10-29T17:03:31.527+02:00 DEBUG 65734 --- [http-nio-8082-exec-2] o.s.security.web.FilterChainProxy        : Secured POST /error
+2025-10-29T17:03:31.539+02:00 DEBUG 65734 --- [http-nio-8082-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2025-10-29T17:03:36.577+02:00 DEBUG 65734 --- [http-nio-8082-exec-4] o.s.security.web.FilterChainProxy        : Securing DELETE /api/tours/ae1eb7cb-4b14-45de-abf7-742b2faab68a
+2025-10-29T17:03:36.580+02:00 DEBUG 65734 --- [http-nio-8082-exec-4] o.s.security.web.FilterChainProxy        : Secured DELETE /api/tours/ae1eb7cb-4b14-45de-abf7-742b2faab68a
+2025-10-29T17:03:36.583+02:00  INFO 65734 --- [http-nio-8082-exec-4] com.example.project.log.LoggingAspect    : ┌──▶ ВХОД: TourRestController.deleteTour
+2025-10-29T17:03:36.584+02:00  INFO 65734 --- [http-nio-8082-exec-4] com.example.project.log.LoggingAspect    : │ Параметры:
+2025-10-29T17:03:36.584+02:00  INFO 65734 --- [http-nio-8082-exec-4] com.example.project.log.LoggingAspect    : │   • id = UUID ae1eb7cb-4b14-45de-abf7-742b2faab68a
+2025-10-29T17:03:36.584+02:00  INFO 65734 --- [http-nio-8082-exec-4] c.e.project.log.DetailedLoggingAspect    : ┌─────────────────────────────────────────────────
+2025-10-29T17:03:36.585+02:00  INFO 65734 --- [http-nio-8082-exec-4] c.e.project.log.DetailedLoggingAspect    : │ ➤ ВХОД: TourServiceImpl.deleteTour
+2025-10-29T17:03:36.585+02:00  INFO 65734 --- [http-nio-8082-exec-4] c.e.project.log.DetailedLoggingAspect    : │ Параметры:
+2025-10-29T17:03:36.585+02:00  INFO 65734 --- [http-nio-8082-exec-4] c.e.project.log.DetailedLoggingAspect    : │   • id = UUID ae1eb7cb-4b14-45de-abf7-742b2faab68a
+2025-10-29T17:03:36.585+02:00  INFO 65734 --- [http-nio-8082-exec-4] com.example.project.log.LoggingAspect    :   ┌──▶ ВХОД: TourServiceImpl.deleteTour
+2025-10-29T17:03:36.585+02:00  INFO 65734 --- [http-nio-8082-exec-4] com.example.project.log.LoggingAspect    :   │ Параметры:
+2025-10-29T17:03:36.585+02:00  INFO 65734 --- [http-nio-8082-exec-4] com.example.project.log.LoggingAspect    :   │   • id = UUID ae1eb7cb-4b14-45de-abf7-742b2faab68a
+2025-10-29T17:03:36.585+02:00  INFO 65734 --- [http-nio-8082-exec-4] c.e.project.service.TourServiceImpl      : Попытка удалить тур ID: ae1eb7cb-4b14-45de-abf7-742b2faab68a
+2025-10-29T17:03:36.617+02:00 DEBUG 65734 --- [http-nio-8082-exec-4] org.hibernate.SQL                        : select t1_0.id,t1_0.arrival_city,t1_0.departure_city,t1_0.departure_date,t1_0.description,t1_0.is_hot,t1_0.hotel_type,t1_0.image_url,t1_0.name,t1_0.is_new,t1_0.price,t1_0.return_date,t1_0.tour_type,t1_0.transfer_type from tours t1_0 where t1_0.id=?
+2025-10-29T17:03:36.621+02:00  WARN 65734 --- [http-nio-8082-exec-4] c.e.project.service.TourServiceImpl      : Удаление отклонено: Тур с ID: ae1eb7cb-4b14-45de-abf7-742b2faab68a не найден
+2025-10-29T17:03:36.622+02:00 ERROR 65734 --- [http-nio-8082-exec-4] com.example.project.log.LoggingAspect    :   │ ✗ ОШИБКА: TourServiceImpl.deleteTour
+2025-10-29T17:03:36.622+02:00 ERROR 65734 --- [http-nio-8082-exec-4] com.example.project.log.LoggingAspect    :   │ Исключение: TourNotFoundException
+2025-10-29T17:03:36.622+02:00 ERROR 65734 --- [http-nio-8082-exec-4] com.example.project.log.LoggingAspect    :   │ Сообщение: Тур с ID: ae1eb7cb-4b14-45de-abf7-742b2faab68a не найден для удаления.
+2025-10-29T17:03:36.622+02:00 ERROR 65734 --- [http-nio-8082-exec-4] com.example.project.log.LoggingAspect    :   │ ⏱ Время до ошибки: 37 мс
+2025-10-29T17:03:36.622+02:00  INFO 65734 --- [http-nio-8082-exec-4] com.example.project.log.LoggingAspect    :   └──▶ ВЫХОД: TourServiceImpl.deleteTour
+2025-10-29T17:03:36.622+02:00 ERROR 65734 --- [http-nio-8082-exec-4] c.e.project.log.DetailedLoggingAspect    : │
+2025-10-29T17:03:36.622+02:00 ERROR 65734 --- [http-nio-8082-exec-4] c.e.project.log.DetailedLoggingAspect    : │ ✗ ОШИБКА: TourServiceImpl.deleteTour
+2025-10-29T17:03:36.622+02:00 ERROR 65734 --- [http-nio-8082-exec-4] c.e.project.log.DetailedLoggingAspect    : │ Исключение: TourNotFoundException
+2025-10-29T17:03:36.622+02:00 ERROR 65734 --- [http-nio-8082-exec-4] c.e.project.log.DetailedLoggingAspect    : │ Сообщение: Тур с ID: ae1eb7cb-4b14-45de-abf7-742b2faab68a не найден для удаления.
+2025-10-29T17:03:36.622+02:00 ERROR 65734 --- [http-nio-8082-exec-4] c.e.project.log.DetailedLoggingAspect    : │ ⏱ Время до ошибки: 38 мс
+2025-10-29T17:03:36.622+02:00  INFO 65734 --- [http-nio-8082-exec-4] c.e.project.log.DetailedLoggingAspect    : └─────────────────────────────────────────────────
+2025-10-29T17:03:36.622+02:00 ERROR 65734 --- [http-nio-8082-exec-4] com.example.project.log.LoggingAspect    : │ ✗ ОШИБКА: TourRestController.deleteTour
+2025-10-29T17:03:36.622+02:00 ERROR 65734 --- [http-nio-8082-exec-4] com.example.project.log.LoggingAspect    : │ Исключение: TourNotFoundException
+2025-10-29T17:03:36.622+02:00 ERROR 65734 --- [http-nio-8082-exec-4] com.example.project.log.LoggingAspect    : │ Сообщение: Тур с ID: ae1eb7cb-4b14-45de-abf7-742b2faab68a не найден для удаления.
+2025-10-29T17:03:36.622+02:00 ERROR 65734 --- [http-nio-8082-exec-4] com.example.project.log.LoggingAspect    : │ ⏱ Время до ошибки: 39 мс
+2025-10-29T17:03:36.622+02:00  INFO 65734 --- [http-nio-8082-exec-4] com.example.project.log.LoggingAspect    : └──▶ ВЫХОД: TourRestController.deleteTour
+2025-10-29T17:03:36.623+02:00  WARN 65734 --- [http-nio-8082-exec-4] .w.s.m.a.ResponseStatusExceptionResolver : Resolved [com.example.project.exceptions.TourNotFoundException: Тур с ID: ae1eb7cb-4b14-45de-abf7-742b2faab68a не найден для удаления.]
+2025-10-29T17:03:36.624+02:00 DEBUG 65734 --- [http-nio-8082-exec-4] o.s.security.web.FilterChainProxy        : Securing DELETE /error
+2025-10-29T17:03:36.624+02:00 DEBUG 65734 --- [http-nio-8082-exec-4] o.s.security.web.FilterChainProxy        : Secured DELETE /error
+2025-10-29T17:03:36.627+02:00 DEBUG 65734 --- [http-nio-8082-exec-4] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2025-10-29T17:03:48.933+02:00 DEBUG 65734 --- [http-nio-8082-exec-5] o.s.security.web.FilterChainProxy        : Securing GET /api/tours
+2025-10-29T17:03:48.937+02:00 DEBUG 65734 --- [http-nio-8082-exec-5] o.s.security.web.FilterChainProxy        : Secured GET /api/tours
+2025-10-29T17:03:48.939+02:00  INFO 65734 --- [http-nio-8082-exec-5] com.example.project.log.LoggingAspect    : ┌──▶ ВХОД: TourRestController.getAllTours
+2025-10-29T17:03:48.939+02:00  INFO 65734 --- [http-nio-8082-exec-5] com.example.project.log.LoggingAspect    : │ Параметры: нет
+2025-10-29T17:03:48.939+02:00  INFO 65734 --- [http-nio-8082-exec-5] c.e.project.log.DetailedLoggingAspect    : ┌─────────────────────────────────────────────────
+2025-10-29T17:03:48.939+02:00  INFO 65734 --- [http-nio-8082-exec-5] c.e.project.log.DetailedLoggingAspect    : │ ➤ ВХОД: TourServiceImpl.getAllTours
+2025-10-29T17:03:48.939+02:00  INFO 65734 --- [http-nio-8082-exec-5] c.e.project.log.DetailedLoggingAspect    : │ Параметры: нет
+2025-10-29T17:03:48.940+02:00  INFO 65734 --- [http-nio-8082-exec-5] com.example.project.log.LoggingAspect    :   ┌──▶ ВХОД: TourServiceImpl.getAllTours
+2025-10-29T17:03:48.940+02:00  INFO 65734 --- [http-nio-8082-exec-5] com.example.project.log.LoggingAspect    :   │ Параметры: нет
+2025-10-29T17:03:48.940+02:00  INFO 65734 --- [http-nio-8082-exec-5] c.e.project.service.TourServiceImpl      : Попытка получить все туры
+2025-10-29T17:03:48.993+02:00 DEBUG 65734 --- [http-nio-8082-exec-5] org.hibernate.SQL                        : select t1_0.id,t1_0.arrival_city,t1_0.departure_city,t1_0.departure_date,t1_0.description,t1_0.is_hot,t1_0.hotel_type,t1_0.image_url,t1_0.name,t1_0.is_new,t1_0.price,t1_0.return_date,t1_0.tour_type,t1_0.transfer_type from tours t1_0
+2025-10-29T17:03:49.000+02:00  INFO 65734 --- [http-nio-8082-exec-5] c.e.project.service.TourServiceImpl      : ✅ Успешно получено 2 туров
+2025-10-29T17:03:49.000+02:00  INFO 65734 --- [http-nio-8082-exec-5] com.example.project.log.LoggingAspect    :   │ ✓ УСПЕШНО: TourServiceImpl.getAllTours
+2025-10-29T17:03:49.001+02:00  INFO 65734 --- [http-nio-8082-exec-5] com.example.project.log.LoggingAspect    :   │ Результат: ArrayList [TourDto(id=a3e8e620-3c92-4ee7-bbe7-9a7ec5ddd6b8, name=Winter Alps Tour (Updated), description=New ski adventure in the Swiss Alps, departureCity=Lviv, arrivalCity=Zurich, departureDate=2025-12-22, returnDate=2025-12-31, tourType=ADVENTURE, transferType=PLANE, hotelType=FOUR_STARS, price=1800.00, imageUrl=https://example.com/alps-new.jpg, newTour=false, hotTour=true), TourDto(id=bb0ea390-b1c7-47ad-8816-6ec10d587b39, name=Winter Alps Tour, description=Ski trip in the Swiss Alps, departureCity=Lviv, arrivalCity=Zurich, departureDate=2025-12-20, returnDate=2025-12-30, tourType=SPORTS, transferType=BUS, hotelType=FIVE_STARS, price=1500.00, imageUrl=https://example.com/alps.jpg, newTour=true, hotTour=true)]
+2025-10-29T17:03:49.001+02:00  INFO 65734 --- [http-nio-8082-exec-5] com.example.project.log.LoggingAspect    :   │ ⏱ Время: 60 мс
+2025-10-29T17:03:49.001+02:00  INFO 65734 --- [http-nio-8082-exec-5] com.example.project.log.LoggingAspect    :   └──▶ ВЫХОД: TourServiceImpl.getAllTours
+2025-10-29T17:03:49.001+02:00  INFO 65734 --- [http-nio-8082-exec-5] c.e.project.log.DetailedLoggingAspect    : │
+2025-10-29T17:03:49.001+02:00  INFO 65734 --- [http-nio-8082-exec-5] c.e.project.log.DetailedLoggingAspect    : │ ✓ УСПЕШНО: TourServiceImpl.getAllTours
+2025-10-29T17:03:49.001+02:00  INFO 65734 --- [http-nio-8082-exec-5] c.e.project.log.DetailedLoggingAspect    : │ Результат: ArrayList [TourDto(id=a3e8e620-3c92-4ee7-bbe7-9a7ec5ddd6b8, name=Winter Alps Tour (Updated), description=New ski adventure in the Swiss Alps, departureCity=Lviv, arrivalCity=Zurich, departureDate=2025-12-22, returnDate=2025-12-31, tourType=ADVENTURE, transferType=PLANE, hotelType=FOUR_STARS, price=1800.00, imageUrl=https://example.com/alps-new.jpg, newTour=false, hotTour=true), TourDto(id=bb0ea390-b1c7-47ad-8816-6ec10d587b39, name=Winter Alps Tour, description=Ski trip in the Swiss Alps, departureCity=Lviv, arrivalCity=Zurich, departureDate=2025-12-20, returnDate=2025-12-30, tourType=SPORTS, transferType=BUS, hotelType=FIVE_STARS, price=1500.00, imageUrl=https://example.com/alps.jpg, newTour=true, hotTour=true)]
+2025-10-29T17:03:49.001+02:00  INFO 65734 --- [http-nio-8082-exec-5] c.e.project.log.DetailedLoggingAspect    : │ ⏱ Время: 62 мс
+2025-10-29T17:03:49.001+02:00  INFO 65734 --- [http-nio-8082-exec-5] c.e.project.log.DetailedLoggingAspect    : └─────────────────────────────────────────────────
+2025-10-29T17:03:49.001+02:00  INFO 65734 --- [http-nio-8082-exec-5] com.example.project.log.LoggingAspect    : │ ✓ УСПЕШНО: TourRestController.getAllTours
+2025-10-29T17:03:49.001+02:00  INFO 65734 --- [http-nio-8082-exec-5] com.example.project.log.LoggingAspect    : │ Результат: ArrayList [TourDto(id=a3e8e620-3c92-4ee7-bbe7-9a7ec5ddd6b8, name=Winter Alps Tour (Updated), description=New ski adventure in the Swiss Alps, departureCity=Lviv, arrivalCity=Zurich, departureDate=2025-12-22, returnDate=2025-12-31, tourType=ADVENTURE, transferType=PLANE, hotelType=FOUR_STARS, price=1800.00, imageUrl=https://example.com/alps-new.jpg, newTour=false, hotTour=true), TourDto(id=bb0ea390-b1c7-47ad-8816-6ec10d587b39, name=Winter Alps Tour, description=Ski trip in the Swiss Alps, departureCity=Lviv, arrivalCity=Zurich, departureDate=2025-12-20, returnDate=2025-12-30, tourType=SPORTS, transferType=BUS, hotelType=FIVE_STARS, price=1500.00, imageUrl=https://example.com/alps.jpg, newTour=true, hotTour=true)]
+2025-10-29T17:03:49.001+02:00  INFO 65734 --- [http-nio-8082-exec-5] com.example.project.log.LoggingAspect    : │ ⏱ Время: 62 мс
+2025-10-29T17:03:49.001+02:00  INFO 65734 --- [http-nio-8082-exec-5] com.example.project.log.LoggingAspect    : └──▶ ВЫХОД: TourRestController.getAllTours
+2025-10-29T17:04:01.889+02:00 DEBUG 65734 --- [http-nio-8082-exec-6] o.s.security.web.FilterChainProxy        : Securing DELETE /api/tours/bb0ea390-b1c7-47ad-8816-6ec10d587b39
+2025-10-29T17:04:01.893+02:00 DEBUG 65734 --- [http-nio-8082-exec-6] o.s.security.web.FilterChainProxy        : Secured DELETE /api/tours/bb0ea390-b1c7-47ad-8816-6ec10d587b39
+2025-10-29T17:04:01.894+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    : ┌──▶ ВХОД: TourRestController.deleteTour
+2025-10-29T17:04:01.895+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    : │ Параметры:
+2025-10-29T17:04:01.895+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    : │   • id = UUID bb0ea390-b1c7-47ad-8816-6ec10d587b39
+2025-10-29T17:04:01.895+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    : ┌─────────────────────────────────────────────────
+2025-10-29T17:04:01.895+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    : │ ➤ ВХОД: TourServiceImpl.deleteTour
+2025-10-29T17:04:01.895+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    : │ Параметры:
+2025-10-29T17:04:01.895+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    : │   • id = UUID bb0ea390-b1c7-47ad-8816-6ec10d587b39
+2025-10-29T17:04:01.896+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    :   ┌──▶ ВХОД: TourServiceImpl.deleteTour
+2025-10-29T17:04:01.896+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    :   │ Параметры:
+2025-10-29T17:04:01.896+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    :   │   • id = UUID bb0ea390-b1c7-47ad-8816-6ec10d587b39
+2025-10-29T17:04:01.896+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.service.TourServiceImpl      : Попытка удалить тур ID: bb0ea390-b1c7-47ad-8816-6ec10d587b39
+2025-10-29T17:04:01.902+02:00 DEBUG 65734 --- [http-nio-8082-exec-6] org.hibernate.SQL                        : select t1_0.id,t1_0.arrival_city,t1_0.departure_city,t1_0.departure_date,t1_0.description,t1_0.is_hot,t1_0.hotel_type,t1_0.image_url,t1_0.name,t1_0.is_new,t1_0.price,t1_0.return_date,t1_0.tour_type,t1_0.transfer_type from tours t1_0 where t1_0.id=?
+2025-10-29T17:04:01.921+02:00 DEBUG 65734 --- [http-nio-8082-exec-6] org.hibernate.SQL                        : delete from tours where id=?
+2025-10-29T17:04:01.929+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.service.TourServiceImpl      : ✅ Тур ID: bb0ea390-b1c7-47ad-8816-6ec10d587b39 успешно удален пользователем testuser
+2025-10-29T17:04:01.931+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    :   ┌─────────────────────────────────────────────────
+2025-10-29T17:04:01.931+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    :   │ ➤ ВХОД: LogRabbitMsgServiceImpl.sendLogEvent
+2025-10-29T17:04:01.931+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    :   │ Параметры:
+2025-10-29T17:04:01.931+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    :   │   • event = LogEvent LogEvent(id=77b54687-f825-4dfe-bf61-55ea67eec71f, eventType=TOUR_EVENT, userId=testuser, serviceType=TOUR_SERVICE, details=User testuser retrieved tour ID bb0ea390-b1c7-47ad-8816-6ec10d587b39)
+2025-10-29T17:04:01.931+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    :     ┌──▶ ВХОД: LogRabbitMsgServiceImpl.sendLogEvent
+2025-10-29T17:04:01.931+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    :     │ Параметры:
+2025-10-29T17:04:01.931+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    :     │   • event = LogEvent LogEvent(id=77b54687-f825-4dfe-bf61-55ea67eec71f, eventType=TOUR_EVENT, userId=testuser, serviceType=TOUR_SERVICE, details=User testuser retrieved tour ID bb0ea390-b1c7-47ad-8816-6ec10d587b39)
+2025-10-29T17:04:01.943+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    :     │ ✓ УСПЕШНО: LogRabbitMsgServiceImpl.sendLogEvent
+2025-10-29T17:04:01.943+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    :     │ Результат: void/null
+2025-10-29T17:04:01.943+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    :     │ ⏱ Время: 12 мс
+2025-10-29T17:04:01.943+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    :     └──▶ ВЫХОД: LogRabbitMsgServiceImpl.sendLogEvent
+2025-10-29T17:04:01.943+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    :   │
+2025-10-29T17:04:01.943+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    :   │ ✓ УСПЕШНО: LogRabbitMsgServiceImpl.sendLogEvent
+2025-10-29T17:04:01.943+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    :   │ Результат: void/null
+2025-10-29T17:04:01.943+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    :   │ ⏱ Время: 12 мс
+2025-10-29T17:04:01.943+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    :   └─────────────────────────────────────────────────
+2025-10-29T17:04:01.944+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.service.TourServiceImpl      : 📨 Отправлено событие об удалении тура в RabbitMQ: User=testuser, TourID=bb0ea390-b1c7-47ad-8816-6ec10d587b39, Name=Winter Alps Tour
+2025-10-29T17:04:01.944+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    :   │ ✓ УСПЕШНО: TourServiceImpl.deleteTour
+2025-10-29T17:04:01.944+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    :   │ Результат: void/null
+2025-10-29T17:04:01.944+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    :   │ ⏱ Время: 48 мс
+2025-10-29T17:04:01.944+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    :   └──▶ ВЫХОД: TourServiceImpl.deleteTour
+2025-10-29T17:04:01.944+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    : │
+2025-10-29T17:04:01.944+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    : │ ✓ УСПЕШНО: TourServiceImpl.deleteTour
+2025-10-29T17:04:01.944+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    : │ Результат: void/null
+2025-10-29T17:04:01.944+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    : │ ⏱ Время: 49 мс
+2025-10-29T17:04:01.944+02:00  INFO 65734 --- [http-nio-8082-exec-6] c.e.project.log.DetailedLoggingAspect    : └─────────────────────────────────────────────────
+2025-10-29T17:04:01.945+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    : │ ✓ УСПЕШНО: TourRestController.deleteTour
+2025-10-29T17:04:01.945+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    : │ Результат: ResponseEntity <204 NO_CONTENT No Content,[]>
+2025-10-29T17:04:01.945+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    : │ ⏱ Время: 51 мс
+2025-10-29T17:04:01.945+02:00  INFO 65734 --- [http-nio-8082-exec-6] com.example.project.log.LoggingAspect    : └──▶ ВЫХОД: TourRestController.deleteTour
+2025-10-29T17:04:11.490+02:00 DEBUG 65734 --- [http-nio-8082-exec-7] o.s.security.web.FilterChainProxy        : Securing DELETE /api/tours/a3e8e620-3c92-4ee7-bbe7-9a7ec5ddd6b8
+2025-10-29T17:04:11.496+02:00 DEBUG 65734 --- [http-nio-8082-exec-7] o.s.security.web.FilterChainProxy        : Secured DELETE /api/tours/a3e8e620-3c92-4ee7-bbe7-9a7ec5ddd6b8
+2025-10-29T17:04:11.498+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    : ┌──▶ ВХОД: TourRestController.deleteTour
+2025-10-29T17:04:11.498+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    : │ Параметры:
+2025-10-29T17:04:11.498+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    : │   • id = UUID a3e8e620-3c92-4ee7-bbe7-9a7ec5ddd6b8
+2025-10-29T17:04:11.498+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    : ┌─────────────────────────────────────────────────
+2025-10-29T17:04:11.498+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    : │ ➤ ВХОД: TourServiceImpl.deleteTour
+2025-10-29T17:04:11.498+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    : │ Параметры:
+2025-10-29T17:04:11.498+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    : │   • id = UUID a3e8e620-3c92-4ee7-bbe7-9a7ec5ddd6b8
+2025-10-29T17:04:11.498+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    :   ┌──▶ ВХОД: TourServiceImpl.deleteTour
+2025-10-29T17:04:11.498+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    :   │ Параметры:
+2025-10-29T17:04:11.498+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    :   │   • id = UUID a3e8e620-3c92-4ee7-bbe7-9a7ec5ddd6b8
+2025-10-29T17:04:11.499+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.service.TourServiceImpl      : Попытка удалить тур ID: a3e8e620-3c92-4ee7-bbe7-9a7ec5ddd6b8
+2025-10-29T17:04:11.505+02:00 DEBUG 65734 --- [http-nio-8082-exec-7] org.hibernate.SQL                        : select t1_0.id,t1_0.arrival_city,t1_0.departure_city,t1_0.departure_date,t1_0.description,t1_0.is_hot,t1_0.hotel_type,t1_0.image_url,t1_0.name,t1_0.is_new,t1_0.price,t1_0.return_date,t1_0.tour_type,t1_0.transfer_type from tours t1_0 where t1_0.id=?
+2025-10-29T17:04:11.515+02:00 DEBUG 65734 --- [http-nio-8082-exec-7] org.hibernate.SQL                        : delete from tours where id=?
+2025-10-29T17:04:11.525+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.service.TourServiceImpl      : ✅ Тур ID: a3e8e620-3c92-4ee7-bbe7-9a7ec5ddd6b8 успешно удален пользователем testuser
+2025-10-29T17:04:11.526+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    :   ┌─────────────────────────────────────────────────
+2025-10-29T17:04:11.526+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    :   │ ➤ ВХОД: LogRabbitMsgServiceImpl.sendLogEvent
+2025-10-29T17:04:11.526+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    :   │ Параметры:
+2025-10-29T17:04:11.526+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    :   │   • event = LogEvent LogEvent(id=5fceffa9-68de-4606-afb1-39e40a2803b2, eventType=TOUR_EVENT, userId=testuser, serviceType=TOUR_SERVICE, details=User testuser retrieved tour ID a3e8e620-3c92-4ee7-bbe7-9a7ec5ddd6b8)
+2025-10-29T17:04:11.526+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    :     ┌──▶ ВХОД: LogRabbitMsgServiceImpl.sendLogEvent
+2025-10-29T17:04:11.526+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    :     │ Параметры:
+2025-10-29T17:04:11.526+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    :     │   • event = LogEvent LogEvent(id=5fceffa9-68de-4606-afb1-39e40a2803b2, eventType=TOUR_EVENT, userId=testuser, serviceType=TOUR_SERVICE, details=User testuser retrieved tour ID a3e8e620-3c92-4ee7-bbe7-9a7ec5ddd6b8)
+2025-10-29T17:04:11.527+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    :     │ ✓ УСПЕШНО: LogRabbitMsgServiceImpl.sendLogEvent
+2025-10-29T17:04:11.527+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    :     │ Результат: void/null
+2025-10-29T17:04:11.527+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    :     │ ⏱ Время: 1 мс
+2025-10-29T17:04:11.527+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    :     └──▶ ВЫХОД: LogRabbitMsgServiceImpl.sendLogEvent
+2025-10-29T17:04:11.527+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    :   │
+2025-10-29T17:04:11.527+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    :   │ ✓ УСПЕШНО: LogRabbitMsgServiceImpl.sendLogEvent
+2025-10-29T17:04:11.527+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    :   │ Результат: void/null
+2025-10-29T17:04:11.527+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    :   │ ⏱ Время: 1 мс
+2025-10-29T17:04:11.528+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    :   └─────────────────────────────────────────────────
+2025-10-29T17:04:11.528+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.service.TourServiceImpl      : 📨 Отправлено событие об удалении тура в RabbitMQ: User=testuser, TourID=a3e8e620-3c92-4ee7-bbe7-9a7ec5ddd6b8, Name=Winter Alps Tour (Updated)
+2025-10-29T17:04:11.528+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    :   │ ✓ УСПЕШНО: TourServiceImpl.deleteTour
+2025-10-29T17:04:11.528+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    :   │ Результат: void/null
+2025-10-29T17:04:11.528+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    :   │ ⏱ Время: 30 мс
+2025-10-29T17:04:11.528+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    :   └──▶ ВЫХОД: TourServiceImpl.deleteTour
+2025-10-29T17:04:11.528+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    : │
+2025-10-29T17:04:11.528+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    : │ ✓ УСПЕШНО: TourServiceImpl.deleteTour
+2025-10-29T17:04:11.528+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    : │ Результат: void/null
+2025-10-29T17:04:11.528+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    : │ ⏱ Время: 30 мс
+2025-10-29T17:04:11.528+02:00  INFO 65734 --- [http-nio-8082-exec-7] c.e.project.log.DetailedLoggingAspect    : └─────────────────────────────────────────────────
+2025-10-29T17:04:11.528+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    : │ ✓ УСПЕШНО: TourRestController.deleteTour
+2025-10-29T17:04:11.529+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    : │ Результат: ResponseEntity <204 NO_CONTENT No Content,[]>
+2025-10-29T17:04:11.529+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    : │ ⏱ Время: 30 мс
+2025-10-29T17:04:11.529+02:00  INFO 65734 --- [http-nio-8082-exec-7] com.example.project.log.LoggingAspect    : └──▶ ВЫХОД: TourRestController.deleteTour
+2025-10-29T17:04:47.361+02:00 DEBUG 65734 --- [http-nio-8082-exec-8] o.s.security.web.FilterChainProxy        : Securing POST /api/tours/create
+2025-10-29T17:04:47.366+02:00 DEBUG 65734 --- [http-nio-8082-exec-8] o.s.security.web.FilterChainProxy        : Secured POST /api/tours/create
+2025-10-29T17:04:47.369+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    : ┌──▶ ВХОД: TourRestController.createTour
+2025-10-29T17:04:47.369+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    : │ Параметры:
+2025-10-29T17:04:47.369+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    : │   • dto = TourDto TourDto(id=null, name=Winter Alps Tour, description=Ski trip in the Swiss Alps, departureCity=Lviv, arrivalCity=Zurich, departureDate=2025-12-20, returnDate=2025-12-30, tourType=SPORTS, transferType=BUS, hotelType=FIVE_STARS, price=1500.00, imageUrl=https://example.com/alps.jpg, newTour=true, hotTour=true)
+2025-10-29T17:04:47.369+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    : ┌─────────────────────────────────────────────────
+2025-10-29T17:04:47.369+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    : │ ➤ ВХОД: TourServiceImpl.createTour
+2025-10-29T17:04:47.369+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    : │ Параметры:
+2025-10-29T17:04:47.369+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    : │   • tourDto = TourDto TourDto(id=null, name=Winter Alps Tour, description=Ski trip in the Swiss Alps, departureCity=Lviv, arrivalCity=Zurich, departureDate=2025-12-20, returnDate=2025-12-30, tourType=SPORTS, transferType=BUS, hotelType=FIVE_STARS, price=1500.00, imageUrl=https://example.com/alps.jpg, newTour=true, hotTour=true)
+2025-10-29T17:04:47.369+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    :   ┌──▶ ВХОД: TourServiceImpl.createTour
+2025-10-29T17:04:47.369+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    :   │ Параметры:
+2025-10-29T17:04:47.370+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    :   │   • tourDto = TourDto TourDto(id=null, name=Winter Alps Tour, description=Ski trip in the Swiss Alps, departureCity=Lviv, arrivalCity=Zurich, departureDate=2025-12-20, returnDate=2025-12-30, tourType=SPORTS, transferType=BUS, hotelType=FIVE_STARS, price=1500.00, imageUrl=https://example.com/alps.jpg, newTour=true, hotTour=true)
+2025-10-29T17:04:47.370+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.service.TourServiceImpl      : Попытка создать новый тур: Name=Winter Alps Tour
+2025-10-29T17:04:47.374+02:00 DEBUG 65734 --- [http-nio-8082-exec-8] org.hibernate.SQL                        : insert into tours (arrival_city,departure_city,departure_date,description,is_hot,hotel_type,image_url,name,is_new,price,return_date,tour_type,transfer_type,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+2025-10-29T17:04:47.388+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    :   ┌─────────────────────────────────────────────────
+2025-10-29T17:04:47.388+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    :   │ ➤ ВХОД: LogRabbitMsgServiceImpl.sendLogEvent
+2025-10-29T17:04:47.388+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    :   │ Параметры:
+2025-10-29T17:04:47.388+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    :   │   • event = LogEvent LogEvent(id=13e879ef-24cc-4d7c-9172-26063d9a2b2f, eventType=TOUR_EVENT, userId=testuser, serviceType=TOUR_SERVICE, details=User testuser created tour with ID 19646ca2-3ff3-4f31-a9b0-3a001d41c614)
+2025-10-29T17:04:47.388+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    :     ┌──▶ ВХОД: LogRabbitMsgServiceImpl.sendLogEvent
+2025-10-29T17:04:47.388+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    :     │ Параметры:
+2025-10-29T17:04:47.388+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    :     │   • event = LogEvent LogEvent(id=13e879ef-24cc-4d7c-9172-26063d9a2b2f, eventType=TOUR_EVENT, userId=testuser, serviceType=TOUR_SERVICE, details=User testuser created tour with ID 19646ca2-3ff3-4f31-a9b0-3a001d41c614)
+2025-10-29T17:04:47.389+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    :     │ ✓ УСПЕШНО: LogRabbitMsgServiceImpl.sendLogEvent
+2025-10-29T17:04:47.389+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    :     │ Результат: void/null
+2025-10-29T17:04:47.389+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    :     │ ⏱ Время: 1 мс
+2025-10-29T17:04:47.389+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    :     └──▶ ВЫХОД: LogRabbitMsgServiceImpl.sendLogEvent
+2025-10-29T17:04:47.389+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    :   │
+2025-10-29T17:04:47.389+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    :   │ ✓ УСПЕШНО: LogRabbitMsgServiceImpl.sendLogEvent
+2025-10-29T17:04:47.389+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    :   │ Результат: void/null
+2025-10-29T17:04:47.389+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    :   │ ⏱ Время: 1 мс
+2025-10-29T17:04:47.389+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    :   └─────────────────────────────────────────────────
+2025-10-29T17:04:47.390+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.service.TourServiceImpl      : ✅ Тур успешно создан: ID=19646ca2-3ff3-4f31-a9b0-3a001d41c614, Name=Winter Alps Tour, Creator=testuser
+2025-10-29T17:04:47.390+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    :   │ ✓ УСПЕШНО: TourServiceImpl.createTour
+2025-10-29T17:04:47.390+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    :   │ Результат: TourDto TourDto(id=19646ca2-3ff3-4f31-a9b0-3a001d41c614, name=Winter Alps Tour, description=Ski trip in the Swiss Alps, departureCity=Lviv, arrivalCity=Zurich, departureDate=2025-12-20, returnDate=2025-12-30, tourType=SPORTS, transferType=BUS, hotelType=FIVE_STARS, price=1500.00, imageUrl=https://example.com/alps.jpg, newTour=true, hotTour=true)
+2025-10-29T17:04:47.390+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    :   │ ⏱ Время: 21 мс
+2025-10-29T17:04:47.390+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    :   └──▶ ВЫХОД: TourServiceImpl.createTour
+2025-10-29T17:04:47.390+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    : │
+2025-10-29T17:04:47.390+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    : │ ✓ УСПЕШНО: TourServiceImpl.createTour
+2025-10-29T17:04:47.390+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    : │ Результат: TourDto TourDto(id=19646ca2-3ff3-4f31-a9b0-3a001d41c614, name=Winter Alps Tour, description=Ski trip in the Swiss Alps, departureCity=Lviv, arrivalCity=Zurich, departureDate=2025-12-20, returnDate=2025-12-30, tourType=SPORTS, transferType=BUS, hotelType=FIVE_STARS, price=1500.00, imageUrl=https://example.com/alps.jpg, newTour=true, hotTour=true)
+2025-10-29T17:04:47.390+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    : │ ⏱ Время: 21 мс
+2025-10-29T17:04:47.390+02:00  INFO 65734 --- [http-nio-8082-exec-8] c.e.project.log.DetailedLoggingAspect    : └─────────────────────────────────────────────────
+2025-10-29T17:04:47.390+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    : │ ✓ УСПЕШНО: TourRestController.createTour
+2025-10-29T17:04:47.390+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    : │ Результат: ResponseEntity <200 OK OK,TourDto(id=19646ca2-3ff3-4f31-a9b0-3a001d41c614, name=Winter Alps Tour, description=Ski trip in the Swiss Alps, departureCity=Lviv, arrivalCity=Zurich, departureDate=2025-12-20, returnDate=2025-12-30, tourType=SPORTS, transferType=BUS, hotelType=FIVE_STARS, price=1500.00, imageUrl=https://example.com/alps.jpg, newTour=true, hotTour=true),[]>
+2025-10-29T17:04:47.391+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    : │ ⏱ Время: 21 мс
+2025-10-29T17:04:47.391+02:00  INFO 65734 --- [http-nio-8082-exec-8] com.example.project.log.LoggingAspect    : └──▶ ВЫХОД: TourRestController.createTour
+2025-10-29T17:16:11.030+02:00  INFO 65734 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 2 class path changes (0 additions, 0 deletions, 2 modifications)
+2025-10-29T17:16:11.041+02:00  INFO 65734 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] o.s.a.r.l.SimpleMessageListenerContainer : Waiting for workers to finish.
+2025-10-29T17:16:11.596+02:00  INFO 65734 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] o.s.a.r.l.SimpleMessageListenerContainer : Successfully waited for workers to finish.
+2025-10-29T17:16:11.604+02:00  INFO 65734 --- [Thread-5] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-29T17:16:11.605+02:00  INFO 65734 --- [Thread-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-10-29T17:16:11.611+02:00  INFO 65734 --- [Thread-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-10-29T17:16:11.664+02:00  INFO 65734 --- [restartedMain] com.example.project.HomeApplication      : Starting HomeApplication using Java 21.0.7 with PID 65734 (/Users/andrshv/IdeaProjects/travel-agency-modified-home/target/classes started by andrshv in /Users/andrshv/IdeaProjects/travel-agency-modified-home)
+2025-10-29T17:16:11.664+02:00  INFO 65734 --- [restartedMain] com.example.project.HomeApplication      : The following 1 profile is active: "dev"
+2025-10-29T17:16:11.727+02:00  INFO 65734 --- [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-29T17:16:11.731+02:00  INFO 65734 --- [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 3 ms. Found 1 JPA repository interface.
+2025-10-29T17:16:11.786+02:00  INFO 65734 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8082 (http)
+2025-10-29T17:16:11.786+02:00  INFO 65734 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-29T17:16:11.786+02:00  INFO 65734 --- [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.17]
+2025-10-29T17:16:11.790+02:00  INFO 65734 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-29T17:16:11.791+02:00  INFO 65734 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 126 ms
+2025-10-29T17:16:11.814+02:00  INFO 65734 --- [restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-29T17:16:11.814+02:00  INFO 65734 --- [restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-29T17:16:11.815+02:00  INFO 65734 --- [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-29T17:16:11.816+02:00  INFO 65734 --- [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2025-10-29T17:16:11.830+02:00  INFO 65734 --- [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12cb630
+2025-10-29T17:16:11.830+02:00  INFO 65734 --- [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2025-10-29T17:16:11.853+02:00  INFO 65734 --- [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-29T17:16:11.862+02:00  INFO 65734 --- [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-29T17:16:11.870+02:00  WARN 65734 --- [restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'tourController' defined in file [/Users/andrshv/IdeaProjects/travel-agency-modified-home/target/classes/com/example/project/controller/TourController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'tourServiceImpl' defined in file [/Users/andrshv/IdeaProjects/travel-agency-modified-home/target/classes/com/example/project/service/TourServiceImpl.class]: Failed to instantiate [com.example.project.service.TourServiceImpl]: No default constructor found
+2025-10-29T17:16:11.870+02:00  INFO 65734 --- [restartedMain] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-29T17:16:11.870+02:00  INFO 65734 --- [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2025-10-29T17:16:11.871+02:00  INFO 65734 --- [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+2025-10-29T17:16:11.871+02:00  INFO 65734 --- [restartedMain] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2025-10-29T17:16:11.873+02:00  INFO 65734 --- [restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-10-29T17:16:11.881+02:00 ERROR 65734 --- [restartedMain] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'tourController' defined in file [/Users/andrshv/IdeaProjects/travel-agency-modified-home/target/classes/com/example/project/controller/TourController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'tourServiceImpl' defined in file [/Users/andrshv/IdeaProjects/travel-agency-modified-home/target/classes/com/example/project/service/TourServiceImpl.class]: Failed to instantiate [com.example.project.service.TourServiceImpl]: No default constructor found
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:802) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:241) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1354) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1191) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:561) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:521) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:325) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:323) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:199) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:975) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:960) ~[spring-context-6.1.2.jar:6.1.2]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:625) ~[spring-context-6.1.2.jar:6.1.2]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.2.1.jar:3.2.1]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:762) ~[spring-boot-3.2.1.jar:3.2.1]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:464) ~[spring-boot-3.2.1.jar:3.2.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334) ~[spring-boot-3.2.1.jar:3.2.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1358) ~[spring-boot-3.2.1.jar:3.2.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1347) ~[spring-boot-3.2.1.jar:3.2.1]
+	at com.example.project.HomeApplication.main(HomeApplication.java:9) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50) ~[spring-boot-devtools-3.2.1.jar:3.2.1]
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'tourServiceImpl' defined in file [/Users/andrshv/IdeaProjects/travel-agency-modified-home/target/classes/com/example/project/service/TourServiceImpl.class]: Failed to instantiate [com.example.project.service.TourServiceImpl]: No default constructor found
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateBean(AbstractAutowireCapableBeanFactory.java:1316) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1201) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:561) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:521) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:325) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:323) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:199) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:911) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:789) ~[spring-beans-6.1.2.jar:6.1.2]
+	... 22 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [com.example.project.service.TourServiceImpl]: No default constructor found
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:84) ~[spring-beans-6.1.2.jar:6.1.2]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateBean(AbstractAutowireCapableBeanFactory.java:1310) ~[spring-beans-6.1.2.jar:6.1.2]
+	... 34 common frames omitted
+Caused by: java.lang.NoSuchMethodException: com.example.project.service.TourServiceImpl.<init>()
+	at java.base/java.lang.Class.getConstructor0(Class.java:3761) ~[na:na]
+	at java.base/java.lang.Class.getDeclaredConstructor(Class.java:2930) ~[na:na]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:80) ~[spring-beans-6.1.2.jar:6.1.2]
+	... 35 common frames omitted
+
