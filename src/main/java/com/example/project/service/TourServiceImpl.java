@@ -12,7 +12,6 @@ import com.example.project.mapper.TourMapper;
 import com.example.project.repository.TourRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.catalina.User;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.data.domain.*;
 import org.springframework.data.jpa.domain.Specification;
@@ -21,11 +20,9 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import jakarta.persistence.criteria.Predicate;
+
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -66,7 +63,6 @@ public class TourServiceImpl implements TourService {
             throw new UnknownUserException("Authentication is null");
         }
         String email = extractEmailFromAuth(auth);
-
 
 
         AuthEvent event = new AuthEvent();
@@ -206,7 +202,6 @@ public class TourServiceImpl implements TourService {
         log.info("📨 Отправлено событие об удалении тура в RabbitMQ: User={}, TourID={}, Name={}",
                 username, tour.getId(), tour.getName());
     }
-
 
 
     @Override
@@ -429,4 +424,7 @@ public class TourServiceImpl implements TourService {
         }
         return "Unknown";
     }
+
+
+
 }
