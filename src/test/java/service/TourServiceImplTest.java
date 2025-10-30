@@ -308,7 +308,7 @@ class TourServiceImplTest {
     @DisplayName("TourServiceImpl - createSpecification Tests")
     class TourServiceImplSpecificationTest {
 
-        private final TourServiceImpl tourService = new TourServiceImpl(tourRepository, tourMapper, null);
+        private final TourServiceImpl tourService = new TourServiceImpl(tourRepository, tourMapper, null, null);
 
 
         @Nested
@@ -452,7 +452,7 @@ class TourServiceImplTest {
             @Test
             @DisplayName("✓ Успешная фильтрация и маппинг туров")
             void getFilteredTours_Success() {
-                Pageable pageable = PageRequest.of(0, 10, Sort.by("isHot").descending());
+                Pageable pageable = PageRequest.of(0, 10, Sort.by("hotTour").descending());
                 Page<Tour> page = new PageImpl<>(List.of(tour1, tour2), pageable, 2);
 
                 when(tourRepository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(page);
@@ -476,7 +476,7 @@ class TourServiceImplTest {
                 Pageable capturedPageable = pageCaptor.getValue();
                 assertEquals(0, capturedPageable.getPageNumber());
                 assertEquals(10, capturedPageable.getPageSize());
-                assertEquals("isHot: DESC", capturedPageable.getSort().toString());
+                assertEquals("hotTour: DESC", capturedPageable.getSort().toString());
             }
 
             @Test
@@ -523,7 +523,7 @@ class TourServiceImplTest {
         void setup() {
             tourRepository = mock(TourRepository.class);
             tourMapper = mock(TourMapper.class);
-            tourService = new TourServiceImpl(tourRepository, tourMapper, null);
+            tourService = new TourServiceImpl(tourRepository, tourMapper, null, null);
         }
 
         @Nested
@@ -666,7 +666,7 @@ class TourServiceImplTest {
 
         @BeforeEach
         void setup() {
-            tourService = new TourServiceImpl(null, null, null);
+            tourService = new TourServiceImpl(null, null, null, null);
         }
 
         @Nested
@@ -733,15 +733,15 @@ class TourServiceImplTest {
                 Sort sort2 = tourService.getSortObject("");
                 Sort sort3 = tourService.getSortObject("   ");
 
-                assertEquals("isHot: DESC", sort1.toString());
-                assertEquals("isHot: DESC", sort2.toString());
-                assertEquals("isHot: DESC", sort3.toString());
+                assertEquals("hotTour: DESC", sort1.toString());
+                assertEquals("hotTour: DESC", sort2.toString());
+                assertEquals("hotTour: DESC", sort3.toString());
             }
 
             @Test
             void defaultSortForUnknownValue() {
                 Sort sort = tourService.getSortObject("unknown_sort");
-                assertEquals("isHot: DESC", sort.toString());
+                assertEquals("hotTour: DESC", sort.toString());
             }
         }
     }

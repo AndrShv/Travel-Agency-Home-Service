@@ -39,20 +39,6 @@ public class TourServiceImpl implements TourService {
     private final RabbitTemplate rabbitTemplate;
     private final LogRabbitMsgServiceImpl logRabbitMsgService;
 
-    public TourServiceImpl(TourRepository tourRepository, TourMapper tourMapper, RabbitTemplate rabbitTemplate) {
-        this.tourRepository = tourRepository;
-        this.tourMapper = tourMapper;
-        this.rabbitTemplate = rabbitTemplate;
-        this.logRabbitMsgService = null;
-    }
-
-    public TourServiceImpl(TourRepository tourRepository, TourMapper tourMapper) {
-        this.tourRepository = tourRepository;
-        this.tourMapper = tourMapper;
-        this.rabbitTemplate = null;
-        this.logRabbitMsgService = null;
-    }
-
     @Override
     public List<TourDto> getAllTours() {
         log.info("Попытка получить все туры");
@@ -384,7 +370,7 @@ public class TourServiceImpl implements TourService {
             case "date_desc", "datedesc" -> Sort.by("departureDate").descending();
             case "name_asc", "nameasc" -> Sort.by("name").ascending();
             case "name_desc", "namedesc" -> Sort.by("name").descending();
-            default -> Sort.by("isHot").descending();
+            default -> Sort.by("hotTour").descending();
         };
     }
 
