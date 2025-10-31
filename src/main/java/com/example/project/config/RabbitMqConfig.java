@@ -1,11 +1,6 @@
 package com.example.project.config;
 
-
-
-import org.springframework.amqp.core.Binding;
-import org.springframework.amqp.core.BindingBuilder;
-import org.springframework.amqp.core.Queue;
-import org.springframework.amqp.core.TopicExchange;
+import org.springframework.amqp.core.*;
 import org.springframework.amqp.rabbit.connection.CachingConnectionFactory;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import org.springframework.amqp.rabbit.core.RabbitAdmin;
@@ -15,10 +10,13 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 @Configuration
-public class RabbitMqConfig  {
+public class RabbitMqConfig {
 
-    @Value("${home.queue.name}")
-    private String queueName;
+    @Value("${spring.rabbitmq.host}")
+    private String host;
+
+    @Value("${spring.rabbitmq.port:5672}")
+    private int port;
 
     @Value("${spring.rabbitmq.username}")
     private String username;
@@ -28,7 +26,7 @@ public class RabbitMqConfig  {
 
     @Bean
     public ConnectionFactory connectionFactory() {
-        CachingConnectionFactory factory = new CachingConnectionFactory("localhost");
+        CachingConnectionFactory factory = new CachingConnectionFactory(host, port);
         factory.setUsername(username);
         factory.setPassword(password);
         return factory;
@@ -38,7 +36,6 @@ public class RabbitMqConfig  {
     public RabbitAdmin rabbitAdmin(ConnectionFactory connectionFactory) {
         return new RabbitAdmin(connectionFactory);
     }
-
 
     @Bean
     public Jackson2JsonMessageConverter jsonMessageConverter() {
@@ -52,21 +49,18 @@ public class RabbitMqConfig  {
         return template;
     }
     // --- Exchanges ---
-
     @Bean
-    public TopicExchange authExchange() {
-        return new TopicExchange("home.exchange");
+    public TopicExchange homeExchange() {
+        return new TopicExchange("home.exchange", true, false);
     }
     @Bean
     public TopicExchange logExchange() {
-        return new TopicExchange("log.exchange");
+        return new TopicExchange("log.exchange", true, false);
     }
 
-
     // --- Queues ---
-
     @Bean
-    public Queue authQueue() {
+    public Queue homeQueue() {
         return new Queue("home.travel.agency.queue", true);
     }
     @Bean
@@ -75,17 +69,25 @@ public class RabbitMqConfig  {
     }
 
     // --- Bindings ---
-
     @Bean
-    public Binding bindingAuth(Queue authQueue, TopicExchange authExchange) {
-        return BindingBuilder.bind(authQueue).to(authExchange).with("auth.#");
+    public Binding bindingHome(Queue homeQueue, TopicExchange homeExchange) {
+        return BindingBuilder.bind(homeQueue).to(homeExchange).with("home.#");
     }
     @Bean
-    public Binding bindingLog(Queue logQueue, TopicExchange authExchange) {
-        return BindingBuilder.bind(logQueue).to(authExchange).with("log.#");
+    public Binding bindingLog(Queue logQueue, TopicExchange logExchange) {
+        return BindingBuilder.bind(logQueue).to(logExchange).with("log.#");
     }
 
-
+    // --- Declarables ---
+    @Bean
+    public Declarables rabbitDeclarables() {
+        return new Declarables(
+                homeExchange(),
+                logExchange(),
+                homeQueue(),
+                logQueue(),
+                bindingHome(homeQueue(), homeExchange()),
+                bindingLog(logQueue(), logExchange())
+        );
+    }
 }
-
-
