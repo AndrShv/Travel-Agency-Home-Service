@@ -19,6 +19,7 @@ public class LogRabbitMsgServiceImpl {
     private final RabbitTemplate rabbitTemplate;
 
 
+
     public void sendLogEvent(LogEvent event) {
         String routingKey = "log.#";
         System.out.println(event.getId());
