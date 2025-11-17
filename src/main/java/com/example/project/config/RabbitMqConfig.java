@@ -61,6 +61,10 @@ public class RabbitMqConfig {
     public TopicExchange authExchange() {
         return new TopicExchange("auth.exchange", true, false);
     }
+    @Bean
+    public TopicExchange bookingExchange() {
+        return new TopicExchange("booking.exchange", true, false);
+    }
 
     // --- Queues ---
     @Bean
@@ -75,6 +79,10 @@ public class RabbitMqConfig {
     public Queue authQueue() {
         return new Queue("auth.travel.agency.queue", true);
     }
+    @Bean
+    public Queue bookingQueue() {
+        return new Queue("booking.travel.agency.queue", true);
+    }
     // --- Bindings ---
     @Bean
     public Binding bindingHome(Queue homeQueue, TopicExchange homeExchange) {
@@ -88,19 +96,28 @@ public class RabbitMqConfig {
     public Binding bindingAuth(Queue authQueue, TopicExchange authExchange) {
         return BindingBuilder.bind(authQueue).to(authExchange).with("auth.#");
     }
+    @Bean
+    public Binding bindingBooking(Queue bookingQueue, TopicExchange homeExchange) {
+        return BindingBuilder.bind(bookingQueue).to(homeExchange).with("booking.#");
+    }
 
     // --- Declarables ---
     @Bean
     public Declarables rabbitDeclarables() {
         return new Declarables(
                 homeExchange(),
+                bookingExchange(),
                 authExchange(),
                 logExchange(),
                 homeQueue(),
+                bookingQueue(),
                 authQueue(),
                 logQueue(),
                 bindingHome(homeQueue(), homeExchange()),
+                bindingBooking(bookingQueue(), homeExchange()),
+                bindingAuth(authQueue(), authExchange()),
                 bindingLog(logQueue(), logExchange())
+
         );
     }
 }

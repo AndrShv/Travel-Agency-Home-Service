@@ -3,11 +3,13 @@ package com.example.project.service;
 import com.example.project.dto.FilterDto;
 import com.example.project.dto.TourDto;
 import com.example.project.entity.Tour;
+import com.example.project.entity.TourCacheModel;
 import com.example.project.enums.EventType;
 import com.example.project.enums.ServiceType;
 import com.example.project.enums.UserActionType;
 import com.example.project.event.AuthEvent;
 import com.example.project.event.LogEvent;
+import com.example.project.event.TourBookingEvent;
 import com.example.project.exceptions.TourNotFoundException;
 import com.example.project.exceptions.UnknownUserException;
 import com.example.project.interfaces.TourService;
@@ -99,13 +101,7 @@ public class TourServiceImpl implements TourService {
         log.info("Попытка создать новый тур: Name={}", tourDto.getName());
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        String username;
-
-        if (auth != null) {
-            username = auth.getName();
-        } else {
-            throw new UnknownUserException("Authentication is null");
-        }
+        String username = auth != null ? auth.getName() : "Unknown";
         String email = extractEmailFromAuth(auth);
 
         Tour tour = tourMapper.toEntity(tourDto);
@@ -119,24 +115,34 @@ public class TourServiceImpl implements TourService {
         event.setTourName(saved.getName());
         event.setActionType(UserActionType.CREATED);
 
-
         LogEvent logEvent = new LogEvent();
         logEvent.setId(UUID.randomUUID());
         logEvent.setEventType(EventType.CREATE_EVENT);
         logEvent.setUserId(username);
         logEvent.setServiceType(ServiceType.TOUR_SERVICE);
-        logEvent.setDetails("User " + username + " created tour with ID " + tour.getId());
-
+        logEvent.setDetails("User " + username + " created tour with ID " + saved.getId());
 
         logRabbitMsgService.sendLogEvent(logEvent);
-
-        rabbitTemplate.convertAndSend("home.exchange", "home.tour.created", event);
         rabbitTemplate.convertAndSend("auth.exchange", "auth.tour.created", event);
+        rabbitTemplate.convertAndSend("home.exchange", "home.tour.created", event);
+
+        TourCacheModel cacheModel = mapToCacheModel(saved);
+        TourBookingEvent bookingEvent = TourBookingEvent.builder()
+                .tour(cacheModel)
+                .actionType("CREATED")
+                .username(username)
+                .userId(UUID.fromString("00000000-0000-0000-0000-000000000000"))
+                .email(email)
+                .build();
+
+        rabbitTemplate.convertAndSend("home.exchange", "home.tour.created", bookingEvent);
+        rabbitTemplate.convertAndSend("auth.exchange", "auth.tour.created", bookingEvent);
 
         log.info("✅ Тур успешно создан: ID={}, Name={}, Creator={}",
                 saved.getId(), saved.getName(), username);
         return tourMapper.toDto(saved);
     }
+
 
     @Override
     public TourDto updateTour(UUID id, TourDto tourDto) {
@@ -163,52 +169,6 @@ public class TourServiceImpl implements TourService {
 
         Tour updated = tourRepository.save(existing);
 
-
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        String username;
-
-        if (auth != null) {
-            username = auth.getName();
-        } else {
-            throw new UnknownUserException("Authentication is null");
-        }
-        AuthEvent event = new AuthEvent();
-        event.setId(updated.getId());
-        event.setUsername(username);
-        event.setEmail(extractEmailFromAuth(auth));
-        event.setTourId(updated.getId());
-        event.setTourName(updated.getName());
-        event.setActionType(UserActionType.UPDATED);
-
-
-        LogEvent logEvent = new LogEvent();
-        logEvent.setId(UUID.randomUUID());
-        logEvent.setEventType(EventType.UPDATE_EVENT);
-        logEvent.setUserId(username);
-        logEvent.setServiceType(ServiceType.TOUR_SERVICE);
-        logEvent.setDetails("User " + username + " updated tour with ID " + updated.getId());
-
-
-        logRabbitMsgService.sendLogEvent(logEvent);
-        rabbitTemplate.convertAndSend("auth.exchange", "auth.tour.updated", event);
-        rabbitTemplate.convertAndSend("home.exchange", "home.tour.updated", event);
-
-
-        log.info("✅ Тур успешно обновлен: ID={}, Name={}, Price={}",
-                updated.getId(), updated.getName(), updated.getPrice());
-        return tourMapper.toDto(updated);
-    }
-
-    @Override
-    public void deleteTour(UUID id) {
-        log.info("Попытка удалить тур ID: {}", id);
-
-        Optional<Tour> tourOptional = tourRepository.findById(id);
-        if (tourOptional.isEmpty()) {
-            log.warn("Удаление отклонено: Тур с ID: {} не найден", id);
-            throw new TourNotFoundException("Тур с ID: " + id + " не найден для удаления.");
-        }
-
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         String username;
         if (auth != null) {
@@ -218,10 +178,55 @@ public class TourServiceImpl implements TourService {
         }
         String email = extractEmailFromAuth(auth);
 
-        Tour tour = tourOptional.get();
+        AuthEvent event = new AuthEvent();
+        event.setId(updated.getId());
+        event.setUsername(username);
+        event.setEmail(email);
+        event.setTourId(updated.getId());
+        event.setTourName(updated.getName());
+        event.setActionType(UserActionType.UPDATED);
+
+        LogEvent logEvent = new LogEvent();
+        logEvent.setId(UUID.randomUUID());
+        logEvent.setEventType(EventType.UPDATE_EVENT);
+        logEvent.setUserId(username);
+        logEvent.setServiceType(ServiceType.TOUR_SERVICE);
+        logEvent.setDetails("User " + username + " updated tour with ID " + updated.getId());
+
+        logRabbitMsgService.sendLogEvent(logEvent);
+        rabbitTemplate.convertAndSend("auth.exchange", "auth.tour.updated", event);
+        rabbitTemplate.convertAndSend("home.exchange", "home.tour.updated", event);
+
+        TourCacheModel cacheModel = mapToCacheModel(updated);
+        TourBookingEvent bookingEvent = TourBookingEvent.builder()
+                .tour(cacheModel)
+                .actionType("UPDATED")
+                .username(username)
+                .userId(UUID.fromString("00000000-0000-0000-0000-000000000000"))
+                .email(email)
+                .build();
+
+        rabbitTemplate.convertAndSend("home.exchange", "home.tour.updated", bookingEvent);
+        rabbitTemplate.convertAndSend("auth.exchange", "auth.tour.updated", bookingEvent);
+
+        log.info("✅ Тур успешно обновлен: ID={}, Name={}, Price={}",
+                updated.getId(), updated.getName(), updated.getPrice());
+
+        return tourMapper.toDto(updated);
+    }
+
+    @Override
+    public void deleteTour(UUID id) {
+        log.info("Попытка удалить тур ID: {}", id);
+
+        Tour tour = tourRepository.findById(id)
+                .orElseThrow(() -> new TourNotFoundException("Тур с ID: " + id + " не найден"));
+
         tourRepository.deleteById(id);
 
-        log.info("✅ Тур ID: {} успешно удален пользователем {}", id, username);
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String username = auth != null ? auth.getName() : "Unknown";
+        String email = extractEmailFromAuth(auth);
 
         AuthEvent event = new AuthEvent();
         event.setId(UUID.randomUUID());
@@ -231,22 +236,33 @@ public class TourServiceImpl implements TourService {
         event.setTourName(tour.getName());
         event.setActionType(UserActionType.DELETED);
 
-
         LogEvent logEvent = new LogEvent();
         logEvent.setId(UUID.randomUUID());
         logEvent.setEventType(EventType.DELETE_EVENT);
         logEvent.setUserId(username);
         logEvent.setServiceType(ServiceType.TOUR_SERVICE);
-        logEvent.setDetails("User " + username + " retrieved tour ID " + tour.getId());
-
+        logEvent.setDetails("User " + username + " deleted tour ID " + tour.getId());
 
         logRabbitMsgService.sendLogEvent(logEvent);
         rabbitTemplate.convertAndSend("auth.exchange", "auth.tour.deleted", event);
         rabbitTemplate.convertAndSend("home.exchange", "home.tour.deleted", event);
 
+        TourCacheModel cacheModel = mapToCacheModel(tour);
+        TourBookingEvent bookingEvent = TourBookingEvent.builder()
+                .tour(cacheModel)
+                .actionType("DELETED")
+                .username(username)
+                .userId(UUID.fromString("00000000-0000-0000-0000-000000000000"))
+                .email(email)
+                .build();
+
+        rabbitTemplate.convertAndSend("home.exchange", "home.tour.deleted", bookingEvent);
+        rabbitTemplate.convertAndSend("auth.exchange", "auth.tour.deleted", bookingEvent);
+
         log.info("📨 Отправлено событие об удалении тура в RabbitMQ: User={}, TourID={}, Name={}",
                 username, tour.getId(), tour.getName());
     }
+
 
 
     @Override
@@ -468,6 +484,27 @@ public class TourServiceImpl implements TourService {
             return principal.toString();
         }
         return "Unknown";
+    }
+
+
+
+    private TourCacheModel mapToCacheModel(Tour tour) {
+        return TourCacheModel.builder()
+                .id(tour.getId())
+                .name(tour.getName())
+                .description(tour.getDescription())
+                .departureCity(tour.getDepartureCity())
+                .arrivalCity(tour.getArrivalCity())
+                .departureDate(tour.getDepartureDate())
+                .returnDate(tour.getReturnDate())
+                .tourType(tour.getTourType().name())
+                .transferType(tour.getTransferType().name())
+                .hotelType(tour.getHotelType().name())
+                .price(tour.getPrice())
+                .imageUrl(tour.getImageUrl())
+                .newTour(tour.isNewTour())
+                .hotTour(tour.isHotTour())
+                .build();
     }
 
 
