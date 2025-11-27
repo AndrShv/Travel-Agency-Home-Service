@@ -1,20 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: home-service
+  name: home-service-1-1
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: home-service
+      app: home-service-1-1
   template:
     metadata:
       labels:
-        app: home-service
+        app: home-service-1-1
     spec:
       containers:
         - name: home-service
-          image: home-service:latest
+          image: home-service-1-1:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8082
@@ -27,3 +27,9 @@ spec:
               value: "1111"
             - name: SPRING_RABBITMQ_HOST
               value: rabbitmq
+            - name: SPRING_RABBITMQ_PORT
+              value: "5672"
+            - name: SPRING_RABBITMQ_USERNAME
+              value: guest
+            - name: SPRING_RABBITMQ_PASSWORD
+              value: guest
