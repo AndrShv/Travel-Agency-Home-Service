@@ -1,12 +1,14 @@
 package com.example.project.rest;
 
+import com.example.project.dto.FilterDto;
 import com.example.project.dto.TourDto;
 import com.example.project.interfaces.TourService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
@@ -43,5 +45,43 @@ public class TourRestController {
         return ResponseEntity.noContent().build();
     }
 
-}
+    @GetMapping("/hot")
+    public List<TourDto> getHotTours() {
+        return tourService.getHotTours();
+    }
 
+    @GetMapping("/search")
+    public Page<TourDto> searchTours(
+            @RequestParam(required = false) String type,
+            @RequestParam(required = false) String transferType,
+            @RequestParam(required = false) String hotelType,
+            @RequestParam(required = false) BigDecimal minPrice,
+            @RequestParam(required = false) BigDecimal maxPrice,
+            @RequestParam(required = false) String search,
+            @RequestParam(defaultValue = "hot") String sort,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+        return tourService.searchTours(type, transferType, hotelType, minPrice, maxPrice, search, sort, page, size);
+    }
+
+    @PostMapping("/filter")
+    public Page<TourDto> getFilteredTours(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "hot") String sort,
+            @RequestBody FilterDto filterDto
+    ) {
+        return tourService.getFilteredTours(page, size, sort, filterDto);
+    }
+
+    @GetMapping("/departure-cities")
+    public List<String> getAllDepartureCities() {
+        return tourService.getAllDepartureCities();
+    }
+
+    @GetMapping("/arrival-cities")
+    public List<String> getAllArrivalCities() {
+        return tourService.getAllArrivalCities();
+    }
+}

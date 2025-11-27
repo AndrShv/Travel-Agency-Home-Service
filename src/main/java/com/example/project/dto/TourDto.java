@@ -23,7 +23,6 @@ public class TourDto {
 
     @NotNull(message = "Tour name cannot be null")
     private String name;
-
     @NotNull(message = "Description cannot be null")
     private String description;
     private String departureCity;
