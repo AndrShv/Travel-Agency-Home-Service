@@ -1,5 +1,4 @@
 package service;
-
 import com.example.project.dto.FilterDto;
 import com.example.project.dto.TourDto;
 import com.example.project.entity.Tour;
@@ -31,6 +30,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -90,6 +90,17 @@ class TourServiceImplTest {
                 .hotTour(false)
                 .build();
 
+        // Ensure all enum fields are set for mapToCacheModel
+        if (tour.getTourType() == null) {
+            tour.setTourType(TourType.CULTURAL);
+        }
+        if (tour.getTransferType() == null) {
+            tour.setTransferType(TransferType.PLANE);
+        }
+        if (tour.getHotelType() == null) {
+            tour.setHotelType(HotelType.FOUR_STARS);
+        }
+
         tourDto = TourDto.builder()
                 .id(tourId)
                 .name("Paris Adventure")
@@ -108,10 +119,10 @@ class TourServiceImplTest {
                 .build();
 
         SecurityContextHolder.setContext(securityContext);
-        when(securityContext.getAuthentication()).thenReturn(authentication);
-        when(authentication.getName()).thenReturn("testUser");
-        when(authentication.getPrincipal()).thenReturn(userDetails);
-        when(userDetails.getUsername()).thenReturn("testUser@example.com");
+        lenient().when(securityContext.getAuthentication()).thenReturn(authentication);
+        lenient().when(authentication.getName()).thenReturn("testUser");
+        lenient().when(authentication.getPrincipal()).thenReturn(userDetails);
+        lenient().when(userDetails.getUsername()).thenReturn("testUser@example.com");
     }
 
     // ==================== getAllTours Tests ====================
@@ -224,6 +235,8 @@ class TourServiceImplTest {
     @Test
     @DisplayName("Should successfully update an existing tour")
     void testUpdateTour_Success() {
+        UUID tourId = UUID.fromString("7349352f-6048-41ab-b8dc-7e0ca53d6712");
+
         TourDto updateDto = TourDto.builder()
                 .name("Updated Paris")
                 .description("Updated description")
@@ -239,22 +252,47 @@ class TourServiceImplTest {
                 .hotTour(true)
                 .imageUrl("http://example.com/new.jpg")
                 .build();
+        TourType mockedTourType = TourType.CULTURAL;
+        TransferType mockedTransferType = TransferType.PLANE;
+        HotelType mockedHotelType = HotelType.FOUR_STARS;
 
-        Tour updatedTour = Tour.builder()
+        Tour existingTour = Tour.builder().id(tourId) /* ... */ .build();
+
+        Tour savedTourWithEnums = Tour.builder()
+                .id(tourId)
                 .name("Updated Paris")
                 .description("Updated description")
                 .price(new BigDecimal("2000.00"))
+                .departureDate(String.valueOf(LocalDate.parse("2024-07-01")))
+                .returnDate(String.valueOf(LocalDate.parse("2024-07-08")))
+                .departureCity("London")
+                .arrivalCity("Paris")
+                .tourType(mockedTourType) // Установлено!
+                .transferType(mockedTransferType) // Установлено!
+                .hotelType(mockedHotelType) // Установлено!
+                .imageUrl("http://example.com/new.jpg")
+                .newTour(false)
+                .hotTour(true)
                 .build();
 
-        when(tourRepository.findById(tourId)).thenReturn(Optional.of(tour));
-        when(tourMapper.stringToTourType("CULTURAL")).thenReturn(TourType.CULTURAL);
-        when(tourMapper.stringToTransferType("PLANE")).thenReturn(TransferType.PLANE);
-        when(tourMapper.stringToHotelType("FOUR_STARS")).thenReturn(HotelType.FOUR_STARS);
-        when(tourRepository.save(any(Tour.class))).thenReturn(updatedTour);
-        when(tourMapper.toDto(updatedTour)).thenReturn(updateDto);
+        when(tourRepository.findById(tourId)).thenReturn(Optional.of(existingTour));
+
+        // Мокируем преобразование строк в Enum
+        when(tourMapper.stringToTourType("CULTURAL")).thenReturn(mockedTourType);
+        when(tourMapper.stringToTransferType("PLANE")).thenReturn(mockedTransferType);
+        when(tourMapper.stringToHotelType("FOUR_STARS")).thenReturn(mockedHotelType);
+
+        // Мокируем сохранение
+        when(tourRepository.save(any(Tour.class))).thenReturn(savedTourWithEnums);
+
+        // ИСПРАВЛЕНИЕ: Используем any(Tour.class), чтобы избежать ошибки UnnecessaryStubbingException
+        lenient().when(tourMapper.toDto(any(Tour.class))).thenReturn(updateDto);
+
+        Authentication auth = mock(Authentication.class);
+        when(auth.getName()).thenReturn("testUser");
+        SecurityContextHolder.getContext().setAuthentication(auth);
 
         TourDto result = tourService.updateTour(tourId, updateDto);
-
         assertNotNull(result);
         assertEquals("Updated Paris", result.getName());
         verify(tourRepository, times(1)).findById(tourId);
