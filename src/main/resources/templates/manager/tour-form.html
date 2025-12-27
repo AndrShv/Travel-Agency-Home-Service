@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${tour.id != null} ? 'Edit Tour' : 'Create New Tour'">Tour Form</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <style>
+        .section-padding {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            min-height: calc(100vh - 76px);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-card:hover {
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.12);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #f8f9fa;
+        }
+
+        .section-header i {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: 12px;
+            font-size: 1.2rem;
+        }
+
+        .section-header h4 {
+            margin: 0;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-label i {
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.15);
+            transform: translateY(-2px);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .image-preview-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        #imagePreview {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: none;
+            margin: 0 auto;
+        }
+
+        #imagePreview.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .no-preview {
+            padding: 3rem;
+            color: #999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .no-preview i {
+            font-size: 4rem;
+            color: #ddd;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 3px solid #f8f9fa;
+        }
+
+        .btn-gradient {
+            background: var(--primary-gradient);
+            border: none;
+            color: white;
+            padding: 1rem 3rem;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            border-radius: 15px;
+            padding: 1rem 3rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #f8f9fa;
+            border-color: #dee2e6;
+            transform: translateY(-2px);
+        }
+
+        .row.g-4 > * {
+            padding-bottom: 1rem;
+        }
+
+        .input-group-text {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px 0 0 12px;
+        }
+
+        .input-with-icon .form-control {
+            border-left: none;
+            border-radius: 0 12px 12px 0;
+        }
+
+        @media (max-width: 768px) {
+            .form-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .page-header h2 {
+                font-size: 2rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-gradient, .btn-secondary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="/main">
+            <i class="fas fa-plane me-2"></i>TravelMax
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" href="/main" th:text="#{nav.home}">Home</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" href="/tours" th:text="#{nav.catalog}">Catalog</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" href="about" th:text="#{nav.about}">About Us</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" href="/contact" th:text="#{nav.contact}">Contacts</a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav">
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link cart-link position-relative" href="/cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </a>
+                </li>
+                <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user me-1"></i>
+                        <span sec:authentication="principal.fullName">User</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item-text">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-wallet me-2 text-success"></i>
+                                <span>Balance: $<span sec:authentication="principal.balance">0.00</span></span>
+                            </div>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item dropdown dropdown-submenu dropstart" sec:authorize="hasRole('MANAGER') or hasRole('ADMIN')">
+                            <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown">Manager</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/manager/tours"><i
+                                        class="fas fa-suitcase-rolling me-2"></i>Manage tours</a></li>
+                                <li><a class="dropdown-item" href="/manager/bookings"><i
+                                        class="fas fa-ticket-alt me-2"></i>Custom bookings</a></li>
+                                <li><a class="dropdown-item" href="/manager/users"><i class="fas fa-search me-2"></i>Search
+                                    user</a></li>
+                                <li><a class="dropdown-item" href="/manager/message"><i
+                                        class="fas fa-envelope me-2"></i>Write to user</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown dropdown-submenu dropstart" sec:authorize="hasRole('ADMIN')">
+                            <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown">Admin</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/admin/dashboard"><i class="fas fa-tools me-2"></i>Admin
+                                    Panel</a></li>
+                                <li><a class="dropdown-item" href="/admin/users"><i class="fas fa-users me-2"></i>Manage
+                                    Users</a></li>
+                                <li><a class="dropdown-item" href="/admin/tours"><i
+                                        class="fas fa-suitcase-rolling me-2"></i>All Tours</a></li>
+                            </ul>
+                        </li>
+
+
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li>
+                            <form th:action="@{/logout}" method="post" class="d-inline">
+                                <button class="dropdown-item" type="submit">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="page-header">
+            <h2 th:text="${tour.id != null} ? 'Edit Tour' : 'Create New Tour'">Create New Tour</h2>
+            <p>Fill in the details below to create an amazing travel experience</p>
+        </div>
+
+        <form th:action="@{/manager/tours/save}" th:object="${tour}" method="post">
+            <input type="hidden" th:field="*{id}" />
+
+            <!-- Basic Information -->
+            <div class="form-card">
+                <div class="section-header">
+                    <i class="fas fa-info-circle"></i>
+                    <h4>Basic Information</h4>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-12">
+                        <label class="form-label">
+                            <i class="fas fa-heading"></i>
+                            Tour Name
+                        </label>
+                        <input type="text" th:field="*{name}" class="form-control" placeholder="e.g., Paradise Beach Getaway" required>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">
+                            <i class="fas fa-align-left"></i>
+                            Description
+                        </label>
+                        <textarea th:field="*{description}" class="form-control" placeholder="Describe the tour experience, highlights, and what makes it special..." required></textarea>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            <i class="fas fa-tag"></i>
+                            Tour Type
+                        </label>
+                        <input type="text" th:field="*{tourType}" class="form-control" placeholder="e.g., Beach, Adventure, Cultural">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            <i class="fas fa-dollar-sign"></i>
+                            Price (USD)
+                        </label>
+                        <input type="number" th:field="*{price}" class="form-control" step="0.01" placeholder="0.00" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Details -->
+            <div class="form-card">
+                <div class="section-header">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h4>Location Details</h4>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            <i class="fas fa-plane-departure"></i>
+                            Departure City
+                        </label>
+                        <input type="text" th:field="*{departureCity}" class="form-control" placeholder="e.g., New York">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            <i class="fas fa-plane-arrival"></i>
+                            Arrival City
+                        </label>
+                        <input type="text" th:field="*{arrivalCity}" class="form-control" placeholder="e.g., Maldives">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Travel Details -->
+            <div class="form-card">
+                <div class="section-header">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h4>Travel Details</h4>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            <i class="fas fa-calendar-check"></i>
+                            Departure Date
+                        </label>
+                        <input type="date" th:field="*{departureDate}" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            <i class="fas fa-calendar-times"></i>
+                            Return Date
+                        </label>
+                        <input type="date" th:field="*{returnDate}" class="form-control">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            <i class="fas fa-bus"></i>
+                            Transfer Type
+                        </label>
+                        <input type="text" th:field="*{transferType}" class="form-control" placeholder="e.g., Private, Shared">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            <i class="fas fa-hotel"></i>
+                            Hotel Type
+                        </label>
+                        <input type="text" th:field="*{hotelType}" class="form-control" placeholder="e.g., 5-Star Resort, Boutique">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image -->
+            <div class="form-card">
+                <div class="section-header">
+                    <i class="fas fa-image"></i>
+                    <h4>Tour Image</h4>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        <i class="fas fa-link"></i>
+                        Image URL
+                    </label>
+                    <input type="url" th:field="*{imageUrl}" class="form-control" placeholder="https://example.com/image.jpg" id="imageUrlInput">
+                </div>
+
+                <div class="image-preview-section">
+                    <img id="imagePreview" th:if="${tour.imageUrl != null}" th:src="${tour.imageUrl}" alt="Tour Preview">
+                    <div id="noPreview" class="no-preview">
+                        <i class="fas fa-image"></i>
+                        <p>Image preview will appear here</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-gradient">
+                    <i class="fas fa-save me-2"></i>Save Tour
+                </button>
+                <a href="/manager/tours" class="btn btn-secondary">
+                    <i class="fas fa-times me-2"></i>Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/main.js}"></script>
+
+</body>
+</html>

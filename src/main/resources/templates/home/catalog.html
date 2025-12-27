@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="#{page.title.catalog}">TravelMax - Tour Catalog</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/catalog.css}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="/main">
+      <i class="fas fa-plane me-2"></i>TravelMax
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item" sec:authorize="isAuthenticated()">
+          <a class="nav-link" href="/main" th:text="#{nav.home}">Home</a>
+        </li>
+        <li class="nav-item" sec:authorize="isAuthenticated()">
+          <a class="nav-link active" href="/tours" th:text="#{nav.catalog}">Catalog</a>
+        </li>
+        <li class="nav-item" sec:authorize="isAuthenticated()">
+          <a class="nav-link" href="/about" th:text="#{nav.about}">About Us</a>
+        </li>
+        <li class="nav-item" sec:authorize="isAuthenticated()">
+          <a class="nav-link" href="/contact" th:text="#{nav.contact}">Contacts</a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-globe me-1"></i>
+            <span th:text="#{language.current}">Language</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <a class="dropdown-item" th:href="@{''(lang='en')}"
+                 th:classappend="${#locale.language == 'en'} ? 'active'">
+                <span class="flag-icon">🇬🇧</span> <span th:text="#{lang.en}">English</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" th:href="@{''(lang='uk')}"
+                 th:classappend="${#locale.language == 'uk'} ? 'active'">
+                <span class="flag-icon">🇺🇦</span> <span th:text="#{lang.uk}">Українська</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" th:href="@{''(lang='de')}"
+                 th:classappend="${#locale.language == 'de'} ? 'active'">
+                <span class="flag-icon">🇩🇪</span> <span th:text="#{lang.de}">Deutsch</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" th:href="@{''(lang='fr')}"
+                 th:classappend="${#locale.language == 'fr'} ? 'active'">
+                <span class="flag-icon">🇫🇷</span> <span th:text="#{lang.fr}">Français</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" th:href="@{''(lang='es')}"
+                 th:classappend="${#locale.language == 'es'} ? 'active'">
+                <span class="flag-icon">🇪🇸</span> <span th:text="#{lang.es}">Español</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" th:href="@{''(lang='ru')}"
+                 th:classappend="${#locale.language == 'ru'} ? 'active'">
+                <span class="flag-icon">🇷🇺</span> <span th:text="#{lang.ru}">Russian</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item" sec:authorize="isAuthenticated()">
+          <a class="nav-link cart-link position-relative" href="/cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+        </li>
+
+        <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fas fa-user me-1"></i>
+            <span sec:authentication="name">User</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li class="dropdown-item-text">
+              <div class="d-flex align-items-center">
+                <i class="fas fa-wallet me-2 text-success"></i>
+                <span>Balance: $<span th:text="${#authentication != null ? 0 : 0}"></span></span>
+              </div>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li class="nav-item dropdown dropdown-submenu dropstart" sec:authorize="hasRole('MANAGER') or hasRole('ADMIN')">
+              <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" th:text="#{role.manager}">Manager</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/manager/tours"><i class="fas fa-suitcase-rolling me-2"></i><span th:text="#{manager.tours}">Manage tours</span></a></li>
+                <li><a class="dropdown-item" href="/manager/bookings"><i class="fas fa-ticket-alt me-2"></i><span th:text="#{manager.bookings}">Custom bookings</span></a></li>
+                <li><a class="dropdown-item" href="/manager/users"><i class="fas fa-search me-2"></i><span th:text="#{manager.search_user}">Search user</span></a></li>
+                <li><a class="dropdown-item" href="/manager/message"><i class="fas fa-envelope me-2"></i><span th:text="#{manager.write_user}">Write to user</span></a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown dropdown-submenu dropstart" sec:authorize="hasRole('ADMIN')">
+              <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" th:text="#{role.admin}">Admin</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/admin/dashboard"><i class="fas fa-tools me-2"></i><span th:text="#{admin.panel}">Admin Panel</span></a></li>
+                <li><a class="dropdown-item" href="/admin/users"><i class="fas fa-users me-2"></i><span th:text="#{admin.users}">Manage Users</span></a></li>
+                <li><a class="dropdown-item" href="/admin/tours"><i class="fas fa-suitcase-rolling me-2"></i><span th:text="#{admin.tours}">All Tours</span></a></li>
+              </ul>
+            </li>
+
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <form th:action="@{/logout}" method="post" class="d-inline">
+                <button class="dropdown-item" type="submit">
+                  <i class="fas fa-sign-out-alt me-2"></i>
+                  <span th:text="#{nav.logout}">Logout</span>
+                </button>
+              </form>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="catalog-header">
+  <div class="container text-center">
+    <h1 class="display-4 fw-bold mb-3" th:text="#{catalog.header.title}">Tour Catalog</h1>
+    <p class="lead" th:text="#{catalog.header.subtitle}">Find your perfect adventure from our extensive collection</p>
+  </div>
+</section>
+
+<div class="container-fluid mt-4">
+  <div class="row">
+    <div class="col-lg-3">
+      <div class="filters-sidebar" id="filtersSidebar">
+        <form id="catalogFilters">
+          <div class="filter-section">
+            <div class="filter-title"><i class="fas fa-search"></i> <span th:text="#{catalog.filter.search.title}">Search Tours</span></div>
+            <input type="text" class="form-control" name="search" id="searchInput" th:placeholder="#{catalog.filter.search.placeholder}">
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-title"><i class="fas fa-plane-departure"></i><span th:text="#{catalog.filter.city.departure}">Departure City</span></div>
+            <select class="form-select sort-dropdown" name="departureCity" id="departureCityFilter">
+              <option value="" th:text="#{catalog.filter.city.all}">All Cities</option>
+              <option th:each="city : ${departureCities}"
+                      th:value="${city}"
+                      th:text="${city}"
+                      th:selected="${filterDto.departureCity != null && filterDto.departureCity.equals(city)}">
+              </option>
+            </select>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-title"><i class="fas fa-plane-arrival"></i><span th:text="#{catalog.filter.city.arrival}">Arrival City</span></div>
+            <select class="form-select sort-dropdown" name="arrivalCity" id="arrivalCityFilter">
+              <option value="" th:text="#{catalog.filter.city.all}">All Cities</option>
+              <option th:each="city : ${arrivalCities}"
+                      th:value="${city}"
+                      th:text="${city}"
+                      th:selected="${filterDto.arrivalCity != null && filterDto.arrivalCity.equals(city)}">
+              </option>
+            </select>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-title"><i class="fas fa-tags"></i> <span th:text="#{catalog.filter.type.title}">Tour Type</span></div>
+            <div class="btn-group-toggle" data-toggle="buttons">
+              <button type="button" class="btn-filter active" data-filter="type" data-value="" th:text="#{catalog.filter.type.all}">All</button>
+              <button type="button" class="btn-filter" data-filter="type" data-value="REST" th:text="#{catalog.filter.tour_type.REST}">Beach Rest</button>
+              <button type="button" class="btn-filter" data-filter="type" data-value="EXCURSION" th:text="#{catalog.filter.tour_type.EXCURSION}">Excursions</button>
+              <button type="button" class="btn-filter" data-filter="type" data-value="SHOPPING" th:text="#{catalog.filter.tour_type.SHOPPING}">Shopping</button>
+              <button type="button" class="btn-filter" data-filter="type" data-value="ADVENTURE" th:text="#{catalog.filter.tour_type.ADVENTURE}">Adventure</button>
+              <button type="button" class="btn-filter" data-filter="type" data-value="CULTURAL" th:text="#{catalog.filter.tour_type.CULTURAL}">Cultural</button>
+            </div>
+          </div>
+
+
+          <div class="filter-section">
+            <div class="filter-title"><i class="fas fa-plane"></i> <span th:text="#{catalog.filter.transport.title}">Transport</span></div>
+            <div class="btn-group-toggle" data-toggle="buttons">
+              <button type="button" class="btn-filter active" data-filter="transferType" data-value="" th:text="#{catalog.filter.transport.any}">Any</button>
+              <button type="button" class="btn-filter" data-filter="transferType" data-value="PLANE" th:text="#{catalog.filter.transport.PLANE}">Airplane</button>
+              <button type="button" class="btn-filter" data-filter="transferType" data-value="BUS" th:text="#{catalog.filter.transport.BUS}">Bus</button>
+              <button type="button" class="btn-filter" data-filter="transferType" data-value="SHIP" th:text="#{catalog.filter.transport.SHIP}">Ship</button>
+              <button type="button" class="btn-filter" data-filter="transferType" data-value="TRAIN" th:text="#{catalog.filter.transport.TRAIN}">Train</button>
+            </div>
+          </div>
+
+
+          <div class="filter-section">
+            <div class="filter-title"><i class="fas fa-star"></i> <span th:text="#{catalog.filter.hotel.title}">Hotel Stars</span></div>
+            <div class="btn-group-toggle" data-toggle="buttons">
+              <button type="button" class="btn-filter active" data-filter="hotelType" data-value="" th:text="#{catalog.filter.transport.any}">Any</button>
+              <button type="button" class="btn-filter" data-filter="hotelType" data-value="ONE_STAR" th:text="#{catalog.filter.hotel.ONE_STAR}">1 Star</button>
+              <button type="button" class="btn-filter" data-filter="hotelType" data-value="TWO_STARS" th:text="#{catalog.filter.hotel.TWO_STARS}">2 Stars</button>
+              <button type="button" class="btn-filter" data-filter="hotelType" data-value="THREE_STARS" th:text="#{catalog.filter.hotel.THREE_STARS}">3 Stars</button>
+              <button type="button" class="btn-filter" data-filter="hotelType" data-value="FOUR_STARS" th:text="#{catalog.filter.hotel.FOUR_STARS}">4 Stars</button>
+              <button type="button" class="btn-filter" data-filter="hotelType" data-value="FIVE_STARS" th:text="#{catalog.filter.hotel.FIVE_STARS}">5 Stars</button>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-title"><i class="fas fa-dollar-sign"></i> <span th:text="#{catalog.filter.price.title}">Price Range</span></div>
+            <div class="price-range-slider">
+              <div class="d-flex justify-content-between mb-2">
+                <span>$<span id="minPriceDisplay">100</span></span>
+                <span>$<span id="maxPriceDisplay">5000</span></span>
+              </div>
+              <div class="range-input position-relative">
+                <input type="range" class="range-slider" id="minPrice" name="minPrice" min="100" max="5000" value="100">
+                <input type="range" class="range-slider" id="maxPrice" name="maxPrice" min="100" max="5000" value="5000">
+              </div>
+              <div class="d-flex gap-2 mt-2">
+                <input type="number" class="form-control form-control-sm" id="minPriceInput" value="100">
+                <input type="number" class="form-control form-control-sm" id="maxPriceInput" value="5000">
+              </div>
+            </div>
+          </div>
+
+          <input type="hidden" name="type" id="typeHidden">
+          <input type="hidden" name="transferType" id="transferTypeHidden">
+          <input type="hidden" name="hotelType" id="hotelTypeHidden">
+
+          <div class="filter-section">
+            <button type="submit" class="btn btn-gradient w-100 mb-2"><i class="fas fa-filter me-2"></i><span th:text="#{catalog.filter.apply}">Apply Filters</span></button>
+            <button type="button" class="btn btn-outline-secondary w-100" id="clearFilters"><i class="fas fa-times me-2"></i><span th:text="#{catalog.filter.clear}">Clear All</span></button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-9">
+      <div class="tours-content" th:fragment="toursContent">
+        <div class="sort-controls mb-3">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <span class="fw-semibold" th:text="#{catalog.sort.label}">Sort by:</span>
+              <select class="sort-dropdown" id="sortSelect">
+                <option value="isHot" th:text="#{catalog.sort.isHot}">Most Popular</option>
+                <option value="price_asc" th:text="#{catalog.sort.price_asc}">Price: Low to High</option>
+                <option value="price_desc" th:text="#{catalog.sort.price_desc}">Price: High to Low</option>
+                <option value="date_asc" th:text="#{catalog.sort.date_asc}">Date: Earliest First</option>
+                <option value="date_desc" th:text="#{catalog.sort.date_desc}">Date: Latest First</option>
+                <option value="name_asc" th:text="#{catalog.sort.name_asc}">Name A-Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" id="toursGrid">
+          <div class="col-lg-4 col-md-6 mb-4" th:each="tour : ${tours}">
+            <div class="tour-card" data-aos="fade-up">
+              <div class="tour-image" th:style="'background-image: url(' + (${tour.imageUrl} != null ? ${tour.imageUrl} : 'https://picsum.photos/400/300?random=' + ${tour.id}) + ')'">
+                <div class="tour-badges">
+                  <span th:if="${tour.hotTour}" class="tour-badge badge-hot" th:text="#{tour.badge.hot}">Hot Deal</span>
+                </div>
+              </div>
+              <div class="tour-content">
+                <h3 class="tour-title" th:text="${tour.name}">Tour Name</h3>
+                <p class="tour-description" th:text="${tour.description}">Tour description</p>
+                <div class="tour-route">
+                  <div class="route-path">
+                    <span class="route-city" th:text="${tour.departureCity}">Departure</span>
+                    <i class="fas fa-plane route-arrow"></i>
+                    <span class="route-city" th:text="${tour.arrivalCity}">Arrival</span>
+                  </div>
+                </div>
+                <div class="tour-details">
+                  <div class="detail-item"><i class="fas fa-tags"></i><span th:text="#{tour.type.__${tour.tourType}__}">Type</span></div>
+                  <div class="detail-item"><i class="fas fa-plane"></i><span th:text="#{transport.__${tour.transferType}__}">Transfer</span></div>
+                  <div class="detail-item"><i class="fas fa-hotel"></i><span th:text="#{hotel.type.__${tour.hotelType}__}">Hotel</span></div>
+                </div>
+                <div class="tour-price-section">
+                  <div class="price-info">
+                    <div class="tour-price" th:text="${tour.price} + '$'">Price</div>
+                    <div class="price-note" th:text="#{catalog.tour.price.per_person}">per person</div>
+                  </div>
+                  <button class="btn btn-primary btn-sm" th:attr="data-tour-id=${tour.id}" onclick="addToCart(this)">
+                    <i class="fas fa-shopping-cart me-1"></i><span th:text="#{tour.book_now}">Book Now</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav aria-label="Page navigation">
+          <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+              <a class="page-link" th:href="@{/tours(page=${currentPage - 1}, size=${size})}" th:text="#{catalog.pagination.previous}">Previous</a>
+            </li>
+            <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}" th:classappend="${i == currentPage} ? 'active'">
+              <a class="page-link" th:text="${i+1}" th:href="@{/tours(page=${i}, size=${size})}"></a>
+            </li>
+            <li class="page-item" th:classappend="${currentPage + 1 >= totalPages} ? 'disabled'">
+              <a class="page-link" th:href="@{/tours(page=${currentPage + 1}, size=${size})}" th:text="#{catalog.pagination.next}">Next</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toastContainer" class="position-fixed bottom-0 end-0 p-3" style="z-index: 1055;"></div>
+
+<button class="filters-toggle" id="filtersToggle"><i class="fas fa-filter"></i><span th:text="#{catalog.mobile.toggle}">Filter</span></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script th:src="@{/js/catalog.js}"></script>
+</body>
+</html>
