@@ -86,16 +86,13 @@
         <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
             <i class="fas fa-user me-1"></i>
-            <span sec:authentication="principal.fullName">User</span>
+            <span sec:authentication="name">User</span>
           </a>
           <ul class="dropdown-menu dropdown-menu-end">
             <li class="dropdown-item-text">
               <div class="d-flex align-items-center">
                 <i class="fas fa-wallet me-2 text-success"></i>
-                <span>Balance: $<span th:text="${#authentication != null and #authentication.principal
-                                instanceof T(com.epam.finaltask.service.custom.CustomOidcUser)
-                                 ? #authentication.principal.balance  : 0}"></span>
-                                </span>
+                <span>Balance: $<span th:text="${#authentication != null ? 0 : 0}"></span></span>
               </div>
             </li>
             <li><hr class="dropdown-divider"></li>
