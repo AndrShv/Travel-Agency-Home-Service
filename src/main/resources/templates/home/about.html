@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="#{page.title.about}">TravelMax - About Us</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/about.css}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="/main">
+      <i class="fas fa-plane me-2"></i>TravelMax
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item" sec:authorize="isAuthenticated()">
+          <a class="nav-link" href="/main" th:text="#{nav.home}">Home</a>
+        </li>
+        <li class="nav-item" sec:authorize="isAuthenticated()">
+          <a class="nav-link" href="/tours" th:text="#{nav.catalog}">Catalog</a>
+        </li>
+        <li class="nav-item" sec:authorize="isAuthenticated()">
+          <a class="nav-link active" href="/about" th:text="#{nav.about}">About Us</a>
+        </li>
+        <li class="nav-item" sec:authorize="isAuthenticated()">
+          <a class="nav-link" href="/contact" th:text="#{nav.contact}">Contact</a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-globe me-1"></i>
+            <span th:text="#{language.current}">Language</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <a class="dropdown-item" th:href="@{''(lang='en')}"
+                 th:classappend="${#locale.language == 'en'} ? 'active'">
+                <span class="flag-icon">🇬🇧</span> <span th:text="#{lang.en}">English</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" th:href="@{''(lang='uk')}"
+                 th:classappend="${#locale.language == 'uk'} ? 'active'">
+                <span class="flag-icon">🇺🇦</span> <span th:text="#{lang.uk}">Ukrainian</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" th:href="@{''(lang='de')}"
+                 th:classappend="${#locale.language == 'de'} ? 'active'">
+                <span class="flag-icon">🇩🇪</span> <span th:text="#{lang.de}">German</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" th:href="@{''(lang='fr')}"
+                 th:classappend="${#locale.language == 'fr'} ? 'active'">
+                <span class="flag-icon">🇫🇷</span> <span th:text="#{lang.fr}">French</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" th:href="@{''(lang='es')}"
+                 th:classappend="${#locale.language == 'es'} ? 'active'">
+                <span class="flag-icon">🇪🇸</span> <span th:text="#{lang.es}">Spanish</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item" sec:authorize="isAuthenticated()">
+          <a class="nav-link cart-link position-relative" href="/cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+        </li>
+
+        <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fas fa-user me-1"></i>
+            <span sec:authentication="name">User</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li class="dropdown-item-text">
+              <div class="d-flex align-items-center">
+                <i class="fas fa-wallet me-2 text-success"></i>
+                <span>Balance: $<span th:text="${#authentication != null ? 0 : 0}"></span></span>
+              </div>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li class="nav-item dropdown dropdown-submenu dropstart"
+                sec:authorize="hasRole('MANAGER') or hasRole('ADMIN')">
+              <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown"
+                 th:text="#{role.manager}">Manager</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" th:href="@{'http://localhost:8085/manager/tours'}">
+                    <i class="fas fa-suitcase-rolling me-2"></i>
+                    <span th:text="#{manager.tours}">Manage tours</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" th:href="@{'http://localhost:8085/manager/bookings'}">
+                    <i class="fas fa-ticket-alt me-2"></i>
+                    <span th:text="#{manager.bookings}">Custom bookings</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" th:href="@{'http://localhost:8085/manager/users'}">
+                    <i class="fas fa-search me-2"></i>
+                    <span th:text="#{manager.search_user}">Search user</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" th:href="@{'http://localhost:8085/manager/message'}">
+                    <i class="fas fa-envelope me-2"></i>
+                    <span th:text="#{manager.write_user}">Write to user</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown dropdown-submenu dropstart" sec:authorize="hasRole('ADMIN')">
+              <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown"
+                 th:text="#{role.admin}">Admin</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" th:href="@{'http://localhost:8085/admin/dashboard'}">
+                    <i class="fas fa-tools me-2"></i>
+                    <span th:text="#{admin.panel}">Admin Panel</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" th:href="@{'http://localhost:8085/admin/users'}">
+                    <i class="fas fa-users me-2"></i>
+                    <span th:text="#{admin.users}">Manage Users</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" th:href="@{'http://localhost:8085/admin/tours'}">
+                    <i class="fas fa-suitcase-rolling me-2"></i>
+                    <span th:text="#{admin.tours}">All Tours</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <form th:action="@{/logout}" method="post" class="d-inline">
+                <button class="dropdown-item" type="submit">
+                  <i class="fas fa-sign-out-alt me-2"></i><span th:text="#{nav.logout}">Logout</span>
+                </button>
+              </form>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="hero-section">
+  <div class="container">
+    <div class="text-center fade-in">
+      <h1 style="font-size: 3.5rem; font-weight: 700; margin-bottom: 1rem;" th:text="#{about.hero.title}">About TravelMax</h1>
+      <p style="font-size: 1.3rem; opacity: 0.9;" th:text="#{about.hero.subtitle}">We've been creating unforgettable journeys for over 10 years</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 slide-in-left">
+        <div class="section-title text-start">
+          <h2 th:text="#{about.story.title}">Our Story</h2>
+          <p class="text-start" th:text="#{about.story.subtitle}">A decade-long journey</p>
+        </div>
+        <p style="font-size: 1.1rem; color: #666; margin-bottom: 1.5rem;" th:text="#{about.story.text1}">
+          TravelMax was founded in 2014 with a simple mission: to make travel accessible, safe, and unforgettable for everyone. Over the years, we've organized more than 50,000 trips and helped hundreds of thousands of people discover the beauty of our world.
+        </p>
+        <p style="font-size: 1.1rem; color: #666; margin-bottom: 2rem;" th:text="#{about.story.text2}">
+          We believe every journey should be special. That's why our team of professionals works to create unique itineraries, carefully selects partners, and ensures the highest level of service at every stage of your trip.
+        </p>
+        <a href="/tours" class="btn btn-gradient">
+          <i class="fas fa-compass me-2"></i><span th:text="#{about.story.cta}">Start a Journey</span>
+        </a>
+      </div>
+      <div class="col-lg-6 slide-in-right">
+        <div style="position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80"
+               alt="Travel"
+               style="width: 100%; height: 400px; object-fit: cover;">
+          <div style="position: absolute; bottom: 20px; left: 20px; background: rgba(255,255,255,0.9); padding: 1rem; border-radius: 10px;">
+            <strong style="color: #333;"><span th:text="#{about.story.highlight}">10+ years of experience</span></strong><br>
+            <span style="color: #666;" th:text="#{about.story.highlight.note}">in the tourism industry</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-padding" style="background: #f8f9fa;">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2 th:text="#{about.why_us.title}">Why Choose Us</h2>
+      <p th:text="#{about.why_us.subtitle}">We offer more than just tours</p>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="feature-card fade-in" style="animation-delay: 0.1s;">
+          <div class="feature-icon globe">
+            <i class="fas fa-globe-americas"></i>
+          </div>
+          <h4 th:text="#{about.feature.geo.title}">Wide Geography</h4>
+          <p th:text="#{about.feature.geo.text}">Over 50 countries and 200 cities worldwide. From exotic islands to European capitals.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="feature-card fade-in" style="animation-delay: 0.2s;">
+          <div class="feature-icon heart">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h4 th:text="#{about.feature.personal.title}">Personalized Approach</h4>
+          <p th:text="#{about.feature.personal.text}">Every tour is adapted to your needs and preferences.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="feature-card fade-in" style="animation-delay: 0.3s;">
+          <div class="feature-icon shield">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h4 th:text="#{about.feature.safety.title}">Safety & Security</h4>
+          <p th:text="#{about.feature.safety.text}">Full insurance, vetted partners, and 24/7 support.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="feature-card fade-in" style="animation-delay: 0.4s;">
+          <div class="feature-icon support">
+            <i class="fas fa-headset"></i>
+          </div>
+          <h4 th:text="#{about.feature.support.title}">24/7 Support</h4>
+          <p th:text="#{about.feature.support.text}">Our team is always ready to help you at any time of the day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="stat-item fade-in" style="animation-delay: 0.1s;">
+          <span class="stat-number counter">50,000+</span>
+          <span class="stat-label" th:text="#{about.stat.clients}">Happy Clients</span>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="stat-item fade-in" style="animation-delay: 0.2s;">
+          <span class="stat-number counter">200+</span>
+          <span class="stat-label" th:text="#{about.stat.destinations}">Destinations</span>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="stat-item fade-in" style="animation-delay: 0.3s;">
+          <span class="stat-number counter">10+</span>
+          <span class="stat-label" th:text="#{about.stat.experience}">Years of Experience</span>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="stat-item fade-in" style="animation-delay: 0.4s;">
+          <span class="stat-number counter">98%</span>
+          <span class="stat-label" th:text="#{about.stat.satisfaction}">Satisfaction Rating</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-padding team-section">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2 th:text="#{about.team.title}">Our Team</h2>
+      <p th:text="#{about.team.subtitle}">Professionals who make your dreams a reality</p>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="team-card fade-in" style="animation-delay: 0.1s;">
+          <div class="team-avatar">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <h5 th:text="#{about.team.member1.name}">Alexei Petrov</h5>
+          <div class="team-position" th:text="#{about.team.member1.role}">CEO</div>
+          <p class="team-description" th:text="#{about.team.member1.bio}">
+            Over 15 years in the tourism industry. Created the concept of TravelMax's personalized journeys.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="team-card fade-in" style="animation-delay: 0.2s;">
+          <div class="team-avatar">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <h5 th:text="#{about.team.member2.name}">Maria Ivanova</h5>
+          <div class="team-position" th:text="#{about.team.member2.role}">Head of Development</div>
+          <p class="team-description" th:text="#{about.team.member2.bio}">
+            An expert in international tourism. Responsible for developing new destinations and itineraries.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="team-card fade-in" style="animation-delay: 0.3s;">
+          <div class="team-avatar">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          <h5 th:text="#{about.team.member3.name}">Dmitri Sidorov</h5>
+          <div class="team-position" th:text="#{about.team.member3.role}">Quality Manager</div>
+          <p class="team-description" th:text="#{about.team.member3.bio}">
+            Controls the quality of all services and ensures compliance with the highest service standards.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-telegram-plane"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-padding values-section">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2 th:text="#{about.values.title}">Our Values</h2>
+      <p th:text="#{about.values.subtitle}">The principles that define our work</p>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-6 mb-4">
+        <div class="value-item slide-in-left" style="animation-delay: 0.1s;">
+          <div class="value-icon quality">
+            <i class="fas fa-medal"></i>
+          </div>
+          <div class="value-content">
+            <h5 th:text="#{about.value1.title}">Quality Above All</h5>
+            <p th:text="#{about.value1.text}">We never compromise when it comes to the quality of our services. Every detail matters.</p>
+          </div>
+        </div>
+
+        <div class="value-item slide-in-left" style="animation-delay: 0.3s;">
+          <div class="value-icon trust">
+            <i class="fas fa-handshake"></i>
+          </div>
+          <div class="value-content">
+            <h5 th:text="#{about.value2.title}">Trust and Reliability</h5>
+            <p th:text="#{about.value2.text}">Our clients' trust is the foundation of our business. We always keep our promises.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 mb-4">
+        <div class="value-item slide-in-right" style="animation-delay: 0.2s;">
+          <div class="value-icon innovation">
+            <i class="fas fa-lightbulb"></i>
+          </div>
+          <div class="value-content">
+            <h5 th:text="#{about.value3.title}">Innovation in Tourism</h5>
+            <p th:text="#{about.value3.text}">We continuously implement new technologies and approaches to improve the travel experience.</p>
+          </div>
+        </div>
+
+        <div class="value-item slide-in-right" style="animation-delay: 0.4s;">
+          <div class="value-icon excellence">
+            <i class="fas fa-star"></i>
+          </div>
+          <div class="value-content">
+            <h5 th:text="#{about.value4.title}">Striving for Excellence</h5>
+            <p th:text="#{about.value4.text}">Every day we work to be better and exceed our clients' expectations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-padding" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4">
+        <div class="slide-in-left">
+          <div style="background: white; padding: 2.5rem; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.08); height: 100%;">
+            <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+              <div style="width: 60px; height: 60px; background: var(--primary-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                <i class="fas fa-bullseye" style="color: white; font-size: 1.5rem;"></i>
+              </div>
+              <h3 style="margin: 0; color: #333;" th:text="#{about.mission.title}">Our Mission</h3>
+            </div>
+            <p style="font-size: 1.1rem; color: #666; line-height: 1.7;" th:text="#{about.mission.text}">
+              To make the world more accessible to every traveler by creating safe, comfortable, and unforgettable travel experiences that enrich lives and broaden horizons.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 mb-4">
+        <div class="slide-in-right">
+          <div style="background: white; padding: 2.5rem; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.08); height: 100%;">
+            <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+              <div style="width: 60px; height: 60px; background: var(--accent-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                <i class="fas fa-eye" style="color: white; font-size: 1.5rem;"></i>
+              </div>
+              <h3 style="margin: 0; color: #333;" th:text="#{about.vision.title}">Our Vision</h3>
+            </div>
+            <p style="font-size: 1.1rem; color: #666; line-height: 1.7;" th:text="#{about.vision.text}">
+              To become a leading travel company that connects people with their travel dreams and helps them discover the beauty and diversity of our world.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2 th:text="#{about.awards.title}">Awards and Certifications</h2>
+      <p th:text="#{about.awards.subtitle}">Recognition of our professionalism</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-3 col-md-4 col-6 mb-4">
+        <div class="text-center fade-in" style="animation-delay: 0.1s;">
+          <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); transition: transform 0.3s ease;">
+            <div style="width: 80px; height: 80px; background: var(--warning-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+              <i class="fas fa-trophy" style="font-size: 2rem; color: white;"></i>
+            </div>
+            <h6 style="font-weight: 600; margin-bottom: 0.5rem;" th:text="#{about.award1.title}">Best Tour Agency</h6>
+            <small style="color: #666;" th:text="#{about.award1.year}">Year 2023</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-4 col-6 mb-4">
+        <div class="text-center fade-in" style="animation-delay: 0.2s;">
+          <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); transition: transform 0.3s ease;">
+            <div style="width: 80px; height: 80px; background: var(--success-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+              <i class="fas fa-certificate" style="font-size: 2rem; color: white;"></i>
+            </div>
+            <h6 style="font-weight: 600; margin-bottom: 0.5rem;" th:text="#{about.award2.title}">ISO 9001:2015</h6>
+            <small style="color: #666;" th:text="#{about.award2.text}">Quality Certificate</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-4 col-6 mb-4">
+        <div class="text-center fade-in" style="animation-delay: 0.3s;">
+          <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); transition: transform 0.3s ease;">
+            <div style="width: 80px; height: 80px; background: var(--primary-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+              <i class="fas fa-users" style="font-size: 2rem; color: white;"></i>
+            </div>
+            <h6 style="font-weight: 600; margin-bottom: 0.5rem;" th:text="#{about.award3.title}">Clients' Choice</h6>
+            <small style="color: #666;" th:text="#{about.award3.text}">3 years in a row</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-4 col-6 mb-4">
+        <div class="text-center fade-in" style="animation-delay: 0.4s;">
+          <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); transition: transform 0.3s ease;">
+            <div style="width: 80px; height: 80px; background: var(--secondary-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+              <i class="fas fa-shield-alt" style="font-size: 2rem; color: white;"></i>
+            </div>
+            <h6 style="font-weight: 600; margin-bottom: 0.5rem;" th:text="#{about.award4.title}">Tour Operator</h6>
+            <small style="color: #666;" th:text="#{about.award4.text}">Registry #12345</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="fade-in">
+      <h3 th:text="#{about.cta.title}">Ready for an unforgettable journey?</h3>
+      <p th:text="#{about.cta.subtitle}">Let us create the perfect tour for you</p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/tours" class="btn-cta">
+          <i class="fas fa-compass me-2"></i><span th:text="#{about.cta.button.view}">View Tours</span>
+        </a>
+        <a href="/contact" class="btn-cta" style="background: transparent; border: 2px solid white; color: white;">
+          <i class="fas fa-phone me-2"></i><span th:text="#{about.cta.button.contact}">Contact Us</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="background: #333; color: white; padding: 3rem 0 1rem;">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 mb-4">
+        <h5 style="color: white; margin-bottom: 1rem;">
+          <i class="fas fa-plane me-2"></i>TravelMax
+        </h5>
+        <p style="color: #ccc; margin-bottom: 1.5rem;" th:text="#{footer.company.slogan}">
+          Your reliable partner in the world of travel. Creating unforgettable experiences since 2014.
+        </p>
+        <div style="display: flex; gap: 1rem;">
+          <a href="#" style="color: #ccc; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" style="color: #ccc; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-instagram"></i></a>
+          <a href="#" style="color: #ccc; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-twitter"></i></a>
+          <a href="#" style="color: #ccc; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h6 style="color: white; margin-bottom: 1rem;" th:text="#{footer.company.title}">Company</h6>
+        <ul style="list-style: none; padding: 0;">
+          <li style="margin-bottom: 0.5rem;"><a href="/about" style="color: #ccc; text-decoration: none;" th:text="#{nav.about}">About Us</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="/tours" style="color: #ccc; text-decoration: none;" th:text="#{nav.catalog}">Tours</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="/contact" style="color: #ccc; text-decoration: none;" th:text="#{nav.contact}">Contact</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #ccc; text-decoration: none;" th:text="#{footer.company.reviews}">Reviews</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h6 style="color: white; margin-bottom: 1rem;" th:text="#{footer.destinations}">Destinations</h6>
+        <ul style="list-style: none; padding: 0;">
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #ccc; text-decoration: none;">Europe</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #ccc; text-decoration: none;">Asia</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #ccc; text-decoration: none;">America</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #ccc; text-decoration: none;">Africa</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 mb-4">
+        <h6 style="color: white; margin-bottom: 1rem;" th:text="#{footer.info.title}">Contact Information</h6>
+        <div style="color: #ccc; margin-bottom: 0.5rem;">
+          <i class="fas fa-map-marker-alt me-2"></i>
+          <span th:text="#{footer.info.address}">123 Travel St., Kyiv, Ukraine</span>
+        </div>
+        <div style="color: #ccc; margin-bottom: 0.5rem;">
+          <i class="fas fa-phone me-2"></i>
+          <span th:text="#{footer.info.phone}">+38 (068) 123-45-67</span>
+        </div>
+        <div style="color: #ccc; margin-bottom: 0.5rem;">
+          <i class="fas fa-envelope me-2"></i>
+          <span th:text="#{footer.info.email}">info@travelmax.com</span>
+        </div>
+        <div style="color: #ccc;">
+          <i class="fas fa-clock me-2"></i>
+          <span th:text="#{footer.info.hours}">Mon-Fri: 9:00 AM - 8:00 PM, Sat-Sun: 10:00 AM - 6:00 PM</span>
+        </div>
+      </div>
+    </div>
+    <hr style="border-color: #555; margin: 2rem 0 1rem;">
+    <div class="text-center" style="color: #999;">
+      <p>&copy; 2024 TravelMax. <span th:text="#{footer.copyright}">All rights reserved.</span></p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script th:src="@{/js/about.js}"></script>
+
+</body>
+</html>
