@@ -105,17 +105,29 @@
                             <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown"
                                th:text="#{role.manager}">Manager</a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="/manager/tours"><i
-                                        class="fas fa-suitcase-rolling me-2"></i><span th:text="#{manager.tours}">Manage tours</span></a>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{'http://localhost:8085/manager/tours'}">
+                                        <i class="fas fa-suitcase-rolling me-2"></i>
+                                        <span th:text="#{manager.tours}">Manage tours</span>
+                                    </a>
                                 </li>
-                                <li><a class="dropdown-item" href="/manager/bookings"><i
-                                        class="fas fa-ticket-alt me-2"></i><span th:text="#{manager.bookings}">Custom bookings</span></a>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{'http://localhost:8085/manager/bookings'}">
+                                        <i class="fas fa-ticket-alt me-2"></i>
+                                        <span th:text="#{manager.bookings}">Custom bookings</span>
+                                    </a>
                                 </li>
-                                <li><a class="dropdown-item" href="/manager/users"><i
-                                        class="fas fa-search me-2"></i><span th:text="#{manager.search_user}">Search user</span></a>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{'http://localhost:8085/manager/users'}">
+                                        <i class="fas fa-search me-2"></i>
+                                        <span th:text="#{manager.search_user}">Search user</span>
+                                    </a>
                                 </li>
-                                <li><a class="dropdown-item" href="/manager/message"><i
-                                        class="fas fa-envelope me-2"></i><span th:text="#{manager.write_user}">Write to user</span></a>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{'http://localhost:8085/manager/message'}">
+                                        <i class="fas fa-envelope me-2"></i>
+                                        <span th:text="#{manager.write_user}">Write to user</span>
+                                    </a>
                                 </li>
                             </ul>
                         </li>
@@ -124,16 +136,27 @@
                             <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown"
                                th:text="#{role.admin}">Admin</a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="/admin/dashboard"><i
-                                        class="fas fa-tools me-2"></i><span th:text="#{admin.panel}">Admin Panel</span></a>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{'http://localhost:8085/admin/dashboard'}">
+                                        <i class="fas fa-tools me-2"></i>
+                                        <span th:text="#{admin.panel}">Admin Panel</span>
+                                    </a>
                                 </li>
-                                <li><a class="dropdown-item" href="/admin/users"><i class="fas fa-users me-2"></i><span
-                                        th:text="#{admin.users}">Manage Users</span></a></li>
-                                <li><a class="dropdown-item" href="/admin/tours"><i
-                                        class="fas fa-suitcase-rolling me-2"></i><span th:text="#{admin.tours}">All Tours</span></a>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{'http://localhost:8085/admin/users'}">
+                                        <i class="fas fa-users me-2"></i>
+                                        <span th:text="#{admin.users}">Manage Users</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{'http://localhost:8085/admin/tours'}">
+                                        <i class="fas fa-suitcase-rolling me-2"></i>
+                                        <span th:text="#{admin.tours}">All Tours</span>
+                                    </a>
                                 </li>
                             </ul>
                         </li>
+
 
                         <li>
                             <hr class="dropdown-divider">
