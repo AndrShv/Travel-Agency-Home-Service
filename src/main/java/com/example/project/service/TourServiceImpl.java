@@ -156,9 +156,24 @@ public class TourServiceImpl implements TourService {
         existing.setName(tourDto.getName());
         existing.setDescription(tourDto.getDescription());
         existing.setPrice(tourDto.getPrice());
-        existing.setTourType(tourMapper.stringToTourType(tourDto.getTourType()));
-        existing.setTransferType(tourMapper.stringToTransferType(tourDto.getTransferType()));
-        existing.setHotelType(tourMapper.stringToHotelType(tourDto.getHotelType()));
+        if (tourDto.getTourType() != null) {
+            existing.setTourType(
+                    tourMapper.stringToTourType(tourDto.getTourType())
+            );
+        }
+
+        if (tourDto.getTransferType() != null) {
+            existing.setTransferType(
+                    tourMapper.stringToTransferType(tourDto.getTransferType())
+            );
+        }
+
+        if (tourDto.getHotelType() != null) {
+            existing.setHotelType(
+                    tourMapper.stringToHotelType(tourDto.getHotelType())
+            );
+        }
+        
         existing.setNewTour(tourDto.isNewTour());
         existing.setHotTour(tourDto.isHotTour());
         existing.setDepartureDate(tourDto.getDepartureDate());
