@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Travel Tours</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/cart.css}">
+</head>
+<body class="cart-page">
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="/main">
+            <i class="fas fa-plane me-2"></i>TravelMax
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" href="/main" th:text="#{nav.home}">Home</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" href="/tours" th:text="#{nav.catalog}">Catalog</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" href="/about" th:text="#{nav.about}">About Us</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" href="/contact" th:text="#{nav.contact}">Contacts</a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav">
+                <!-- Language Switcher -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-globe me-1"></i>
+                        <span th:text="#{language.current}">Language</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <a class="dropdown-item" th:href="@{''(lang='en')}"
+                               th:classappend="${#locale.language == 'en'} ? 'active'">
+                                <span class="flag-icon">🇬🇧</span> English
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" th:href="@{''(lang='uk')}"
+                               th:classappend="${#locale.language == 'uk'} ? 'active'">
+                                <span class="flag-icon">🇺🇦</span> Українська
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" th:href="@{''(lang='de')}"
+                               th:classappend="${#locale.language == 'de'} ? 'active'">
+                                <span class="flag-icon">🇩🇪</span> Deutsch
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" th:href="@{''(lang='fr')}"
+                               th:classappend="${#locale.language == 'fr'} ? 'active'">
+                                <span class="flag-icon">🇫🇷</span> Français
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" th:href="@{''(lang='es')}"
+                               th:classappend="${#locale.language == 'es'} ? 'active'">
+                                <span class="flag-icon">🇪🇸</span> Español
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Shopping Cart -->
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link cart-link position-relative" href="/cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </a>
+                </li>
+
+                <!-- User Menu -->
+                <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user me-1"></i>
+                        <span sec:authentication="principal.fullName">User</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li class="dropdown-item-text">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-wallet me-2 text-success"></i>
+                                <span>Balance: $<span th:text="${#authentication != null and #authentication.principal
+                                instanceof T(com.epam.finaltask.service.custom.CustomOidcUser)
+                                 ? #authentication.principal.balance  : 0}"></span>
+                                </span>
+                            </div>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+
+                        <!-- Manager Menu -->
+                        <li class="nav-item dropdown dropdown-submenu dropstart" sec:authorize="hasRole('MANAGER') or hasRole('ADMIN')">
+                            <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown">Manager</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/manager/tours"><i class="fas fa-suitcase-rolling me-2"></i>Manage tours</a></li>
+                                <li><a class="dropdown-item" href="/manager/bookings"><i class="fas fa-ticket-alt me-2"></i>Custom bookings</a></li>
+                                <li><a class="dropdown-item" href="/manager/users"><i class="fas fa-search me-2"></i>Search user</a></li>
+                                <li><a class="dropdown-item" href="/manager/message"><i class="fas fa-envelope me-2"></i>Write to user</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- Admin Menu -->
+                        <li class="nav-item dropdown dropdown-submenu dropstart" sec:authorize="hasRole('ADMIN')">
+                            <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown">Admin</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/admin/dashboard"><i class="fas fa-tools me-2"></i>Admin Panel</a></li>
+                                <li><a class="dropdown-item" href="/admin/users"><i class="fas fa-users me-2"></i>Manage Users</a></li>
+                                <li><a class="dropdown-item" href="/admin/tours"><i class="fas fa-suitcase-rolling me-2"></i>All Tours</a></li>
+                            </ul>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form th:action="@{/logout}" method="post" class="d-inline">
+                                <button class="dropdown-item" type="submit">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="cart-header">
+    <div class="container">
+        <h1><i class="fas fa-shopping-cart me-3"></i>Your Shopping Cart</h1>
+        <p>Review your selected tours and proceed to checkout</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div th:if="${success}" class="alert alert-success alert-custom">
+        <i class="fas fa-check-circle me-2"></i>
+        <span th:text="${success}"></span>
+    </div>
+    <div th:if="${error}" class="alert alert-danger alert-custom">
+        <i class="fas fa-exclamation-circle me-2"></i>
+        <span th:text="${error}"></span>
+    </div>
+
+    <div th:if="${#lists.isEmpty(cartItems)}" class="empty-cart">
+        <div class="empty-cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+        </div>
+        <h3>Your cart is empty</h3>
+        <p>Looks like you haven't added any tours yet. Start exploring amazing destinations!</p>
+        <a th:href="@{/tours}" class="btn-continue">
+            <i class="fas fa-compass me-2"></i>Browse Tours
+        </a>
+    </div>
+
+    <div th:if="${!#lists.isEmpty(cartItems)}" class="row">
+        <div class="col-lg-8">
+            <div th:each="item : ${cartItems}" class="cart-item">
+                <div class="cart-item-image"
+                     th:style="${item.tour.imageUrl != null} ? ('background-image: url(\'' + ${item.tour.imageUrl} + '\');') : ''"
+                     th:classappend="${item.tour.imageUrl == null} ? 'no-image' : ''">
+                    <i th:if="${item.tour.imageUrl == null}" class="fas fa-map-marked-alt"></i>
+                </div>
+
+                <div class="cart-item-details">
+                    <h3 class="cart-item-title" th:text="${item.tour.name}">Tour Name</h3>
+                    <div class="cart-item-info">
+                        <span><i class="fas fa-plane-departure"></i><span th:text="${item.tour.departureCity}">Departure</span></span>
+                        <span><i class="fas fa-plane-arrival"></i><span th:text="${item.tour.arrivalCity}">Arrival</span></span>
+                        <span><i class="fas fa-calendar"></i><span th:text="${item.tour.departureDate}">Date</span></span>
+                        <span><i class="fas fa-hotel"></i><span th:text="${item.tour.hotelType}">Hotel</span></span>
+                    </div>
+                    <div class="cart-item-price">
+                        <div class="item-price">
+                            $<span th:text="${#numbers.formatDecimal(item.tour.price, 1, 2)}">999</span>
+                        </div>
+
+                        <div class="quantity-controls" th:data-tour-id="${item.tour.id}">
+                            <button class="quantity-btn decrease-btn" onclick="updateQuantity(this, -1)">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span class="quantity-display" th:text="${item.quantity}">1</span>
+                            <button class="quantity-btn increase-btn" onclick="updateQuantity(this, 1)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <form th:action="@{/cart/remove/{tourId}(tourId=${item.tour.id})}" method="post" style="display: inline;">
+                    <button type="submit" class="remove-btn" title="Remove from cart">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="cart-summary">
+                <h3 class="summary-title">Order Summary</h3>
+
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span>$<span th:text="${#numbers.formatDecimal(totalPrice, 1, 2)}">0.00</span></span>
+                </div>
+                <div class="summary-row">
+                    <span>Service Fee:</span>
+                    <span>$0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (0%):</span>
+                    <span>$0</span>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total:</span>
+                    <span class="total-price">$<span th:text="${#numbers.formatDecimal(totalPrice, 1, 2)}">0.00</span></span>
+                </div>
+
+                <form th:action="@{/cart/checkout}" method="post">
+                    <button type="submit" class="btn-checkout">
+                        <i class="fas fa-credit-card me-2"></i>Proceed to Checkout
+                    </button>
+                </form>
+
+                <form th:action="@{/cart/clear}" method="post">
+                    <button type="submit" class="btn-clear">
+                        <i class="fas fa-times me-2"></i>Clear Cart
+                    </button>
+                </form>
+
+                <div class="mt-4 text-center">
+                    <a th:href="@{/tours}" style="color: #667eea; text-decoration: none; font-weight: 600;">
+                        <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Получение CSRF токена
+    function getCsrfToken() {
+        const tokenMeta = document.querySelector('meta[name="_csrf"]');
+        return tokenMeta ? tokenMeta.getAttribute('content') : '';
+    }
+
+    // Загрузка количества в корзине при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+        fetch('/cart/count')
+            .then(response => response.json())
+            .then(count => {
+                const badge = document.getElementById('cartBadge');
+                if (badge) badge.textContent = count;
+            })
+            .catch(error => console.error('Error loading cart count:', error));
+    });
+
+    /**
+     * Отправляет AJAX-запрос для изменения количества товара в корзине.
+     * @param {HTMLElement} btn Кнопка (+ или -), которая была нажата.
+     * @param {number} delta Изменение количества (-1 или 1).
+     */
+    function updateQuantity(btn, delta) {
+        const quantityControls = btn.closest('.quantity-controls');
+        const tourId = quantityControls.getAttribute('data-tour-id');
+        const display = quantityControls.querySelector('.quantity-display');
+        let currentQuantity = parseInt(display.textContent);
+        let newQuantity = currentQuantity + delta;
+
+        // Блокируем уменьшение, если количество уже 1
+        if (newQuantity < 1) {
+            if (delta === -1 && currentQuantity === 1) return;
+        }
+
+        // 1. Оптимистичное обновление UI
+        display.textContent = newQuantity;
+
+        // 2. AJAX-запрос
+        fetch(`/cart/add/${tourId}?quantity=${delta}`, {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': getCsrfToken(),
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(r => {
+            if (!r.ok) throw new Error('Failed to update cart');
+            return r.json();
+        })
+        .then(data => {
+            // Обновляем значок корзины в Navbar
+            const cartBadge = document.getElementById('cartBadge');
+            if (cartBadge && data.cartCount !== undefined) {
+                 cartBadge.textContent = data.cartCount;
+            }
+            // 3. После успешного обновления, перезагружаем страницу,
+            // чтобы обновить общую сумму и избежать сложных манипуляций с DOM.
+            window.location.reload();
+        })
+        .catch(err => {
+            console.error('Update error:', err);
+            // 4. Откатываем визуальный счетчик в случае ошибки
+            display.textContent = currentQuantity;
+            alert('Ошибка обновления количества. Попробуйте снова.');
+        });
+    }
+</script>
+</body>
+</html>
