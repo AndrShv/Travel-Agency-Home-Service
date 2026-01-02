@@ -1,7 +1,5 @@
 package com.example.project.controller;
 
-
-
 import com.example.project.dto.ContactDto;
 import com.example.project.dto.FilterDto;
 import com.example.project.dto.TourDto;
@@ -24,6 +22,7 @@ import java.math.BigDecimal;
 public class MainController {
 
     private final TourService tourService;
+
     @GetMapping("/main")
     public String home(
             @RequestParam(defaultValue = "0") int page,
@@ -35,6 +34,7 @@ public class MainController {
             @RequestParam(required = false) BigDecimal minPrice,
             @RequestParam(required = false) BigDecimal maxPrice,
             @RequestParam(required = false) String search,
+            @RequestHeader(value = "X-Requested-With", required = false) String requestedWith,
             Model model
     ) {
         log.info("Запрос на главную страницу: page={}, size={}, sort={}", page, size, sort);
@@ -54,28 +54,31 @@ public class MainController {
 
         try {
             Page<TourDto> toursPage = tourService.searchTours(
-                    type,
-                    transferType,
-                    hotelType,
-                    minPrice,
-                    maxPrice,
-                    search,
-                    sort,
-                    page,
-                    size
+                    type, transferType, hotelType,
+                    minPrice, maxPrice, search,
+                    sort, page, size
             );
 
             log.info("Найдено туров: {}, всего страниц: {}",
                     toursPage.getTotalElements(), toursPage.getTotalPages());
 
+            log.info("toursPage.isEmpty(): {}", toursPage.isEmpty());
+            log.info("toursPage.getContent().size(): {}", toursPage.getContent().size());
+            if (!toursPage.isEmpty()) {
+                log.info("Первый тур: {}", toursPage.getContent().get(0));
+            }
+            log.info("Все туры в странице:");
+            toursPage.getContent().forEach(tour -> log.info("  - Tour: id={}, name={}, price={}",
+                    tour.getId(), tour.getName(), tour.getPrice()));
+
             model.addAttribute("toursPage", toursPage);
+            model.addAttribute("filterDto", filterDto);
             model.addAttribute("currentPage", page);
             model.addAttribute("totalPages", toursPage.getTotalPages());
             model.addAttribute("currentSort", sort);
-            model.addAttribute("totalElements", toursPage.getTotalElements());
 
-            if (!toursPage.isEmpty()) {
-                log.debug("Первый тур: {}", toursPage.getContent().get(0).getName());
+            if ("XMLHttpRequest".equals(requestedWith)) {
+                return "home/main :: toursContent";
             }
 
         } catch (Exception e) {
@@ -118,7 +121,6 @@ public class MainController {
 
         return "redirect:/contact";
     }
-
 
     @GetMapping("/api/tours/test-filters")
     @ResponseBody

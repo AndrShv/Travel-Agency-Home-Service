@@ -4,9 +4,7 @@ import com.example.project.dto.FilterDto;
 import com.example.project.dto.TourDto;
 import com.example.project.entity.Tour;
 import com.example.project.entity.TourCacheModel;
-import com.example.project.enums.EventType;
-import com.example.project.enums.ServiceType;
-import com.example.project.enums.UserActionType;
+import com.example.project.enums.*;
 import com.example.project.event.AuthEvent;
 import com.example.project.event.LogEvent;
 import com.example.project.event.TourBookingEvent;
@@ -318,73 +316,66 @@ public class TourServiceImpl implements TourService {
 
     @Override
     public Page<TourDto> getFilteredTours(int page, int size, String sort, FilterDto filterDto) {
-        log.info("Попытка отфильтровать туры: Page={}/{}, Sort='{}', Filters: {}", page, size, sort, filterDto);
 
-        Sort sortObj = getSortObject(sort);
+        Sort sortObj = getSort(sort);
         Pageable pageable = PageRequest.of(page, size, sortObj);
 
-        Specification<Tour> spec = Specification.where(null);
+        Specification<Tour> spec = (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
 
-        if (filterDto.getSearch() != null && !filterDto.getSearch().isEmpty()) {
-            spec = spec.and((root, query, cb) ->
-                    cb.like(cb.lower(root.get("name")), "%" + filterDto.getSearch().toLowerCase() + "%")
-            );
-        }
+            if (filterDto.getSearch() != null && !filterDto.getSearch().isBlank()) {
+                String like = "%" + filterDto.getSearch().toLowerCase() + "%";
+                predicates.add(cb.like(cb.lower(root.get("name")), like));
+            }
 
-        if (filterDto.getType() != null && !filterDto.getType().isEmpty()) {
-            spec = spec.and((root, query, cb) ->
-                    cb.equal(root.get("tourType"), filterDto.getType())
-            );
-        }
+            if (filterDto.getType() != null && !filterDto.getType().isBlank()) {
+                predicates.add(cb.equal(
+                        root.get("tourType"),
+                        TourType.valueOf(filterDto.getType())
+                ));
+            }
 
-        if (filterDto.getTransferType() != null && !filterDto.getTransferType().isEmpty()) {
-            spec = spec.and((root, query, cb) ->
-                    cb.equal(root.get("transferType"), filterDto.getTransferType())
-            );
-        }
+            if (filterDto.getTransferType() != null && !filterDto.getTransferType().isBlank()) {
+                predicates.add(cb.equal(
+                        root.get("transferType"),
+                        TransferType.valueOf(filterDto.getTransferType())
+                ));
+            }
 
-        if (filterDto.getHotelType() != null && !filterDto.getHotelType().isEmpty()) {
-            spec = spec.and((root, query, cb) ->
-                    cb.equal(root.get("hotelType"), filterDto.getHotelType())
-            );
-        }
+            if (filterDto.getHotelType() != null && !filterDto.getHotelType().isBlank()) {
+                predicates.add(cb.equal(
+                        root.get("hotelType"),
+                        HotelType.valueOf(filterDto.getHotelType())
+                ));
+            }
 
-        if (filterDto.getMinPrice() != null) {
-            spec = spec.and((root, query, cb) ->
-                    cb.greaterThanOrEqualTo(root.get("price"), filterDto.getMinPrice())
-            );
-        }
+            if (filterDto.getMinPrice() != null) {
+                predicates.add(cb.greaterThanOrEqualTo(root.get("price"), filterDto.getMinPrice()));
+            }
 
-        if (filterDto.getMaxPrice() != null) {
-            spec = spec.and((root, query, cb) ->
-                    cb.lessThanOrEqualTo(root.get("price"), filterDto.getMaxPrice())
-            );
-        }
+            if (filterDto.getMaxPrice() != null) {
+                predicates.add(cb.lessThanOrEqualTo(root.get("price"), filterDto.getMaxPrice()));
+            }
 
-        if (filterDto.getDepartureCity() != null && !filterDto.getDepartureCity().isBlank()) {
-            String city = filterDto.getDepartureCity().trim();
-            log.info("Применяем фильтр по городу отправления (departureCity): [{}]", city);
-            spec = spec.and((root, query, cb) ->
-                    cb.equal(root.get("departureCity"), city)
-            );
-        } else {
-            log.debug("Фильтр departureCity не применяется (null или пустая)");
-        }
+            if (filterDto.getDepartureCity() != null && !filterDto.getDepartureCity().isBlank()) {
+                predicates.add(cb.equal(
+                        cb.lower(root.get("departureCity")),
+                        filterDto.getDepartureCity().toLowerCase()
+                ));
+            }
 
-        if (filterDto.getArrivalCity() != null && !filterDto.getArrivalCity().isBlank()) {
-            String city = filterDto.getArrivalCity().trim();
-            log.info("Применяем фильтр по городу прибытия (arrivalCity): [{}]", city);
-            spec = spec.and((root, query, cb) ->
-                    cb.equal(root.get("arrivalCity"), city)
-            );
-        } else {
-            log.debug("Фильтр arrivalCity не применяется (null или пустая)");
-        }
+            if (filterDto.getArrivalCity() != null && !filterDto.getArrivalCity().isBlank()) {
+                predicates.add(cb.equal(
+                        cb.lower(root.get("arrivalCity")),
+                        filterDto.getArrivalCity().toLowerCase()
+                ));
+            }
 
-        Page<Tour> toursPage = tourRepository.findAll(spec, pageable);
-        log.info("✅ Фильтрация завершена. Результат запроса: {} туров", toursPage.getTotalElements());
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
 
-        return toursPage.map(tourMapper::toDto);
+        Page<Tour> pageResult = tourRepository.findAll(spec, pageable);
+        return pageResult.map(tourMapper::toDto);
     }
 
 
@@ -521,6 +512,21 @@ public class TourServiceImpl implements TourService {
                 .hotTour(tour.isHotTour())
                 .build();
     }
+
+    private Sort getSort(String sort) {
+        if (sort == null) return Sort.by("hotTour").descending();
+
+        return switch (sort) {
+            case "price_asc" -> Sort.by("price").ascending();
+            case "price_desc" -> Sort.by("price").descending();
+            case "name_asc" -> Sort.by("name").ascending();
+            case "name_desc" -> Sort.by("name").descending();
+            case "date_asc" -> Sort.by("departureDate").ascending();
+            case "date_desc" -> Sort.by("departureDate").descending();
+            default -> Sort.by("hotTour").descending();
+        };
+    }
+
 
 
 

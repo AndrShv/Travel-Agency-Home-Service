@@ -201,8 +201,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <select class="form-select form-select-lg sort-dropdown" name="sort" id="sortSelect"
-                            onchange="document.getElementById('filterForm').submit()">
+                    <select class="form-select form-select-lg sort-dropdown" name="sort" id="sortSelect">
                         <option value="hot" th:selected="${currentSort == 'hot'}" th:text="#{sort.popular}">Popular
                         </option>
                         <option value="price_asc" th:selected="${currentSort == 'price_asc'}"
@@ -224,12 +223,18 @@
                 </div>
             </div>
 
+            <input type="hidden" name="type" id="typeFilter" th:value="${filterDto.type}">
+            <input type="hidden" name="transferType" id="transferTypeFilter" th:value="${filterDto.transferType}">
+            <input type="hidden" name="hotelType" id="hotelTypeFilter" th:value="${filterDto.hotelType}">
+            <input type="hidden" name="page" id="pageInput" th:value="${currentPage}">
+            <input type="hidden" name="size" value="6">
+
             <div class="row">
                 <div class="col-md-4">
                     <div class="filter-section">
                         <div class="filter-title"><i class="fas fa-tags"></i><span th:text="#{filter.tour_type}">Tour Type</span>
                         </div>
-                        <div class="btn-group-toggle" data-toggle="buttons">
+                        <div class="btn-group-toggle">
                             <button type="button" class="btn-filter" data-filter="type" data-value=""
                                     th:classappend="${filterDto.type == null or filterDto.type == ''} ? 'active'"
                                     th:text="#{filter.all}">All
@@ -247,7 +252,6 @@
                                     th:text="#{tour.type.SHOPPING}">Shopping
                             </button>
                         </div>
-                        <input type="hidden" name="type" id="typeFilter" th:value="${filterDto.type}">
                     </div>
                 </div>
 
@@ -255,7 +259,7 @@
                     <div class="filter-section">
                         <div class="filter-title"><i class="fas fa-plane-departure"></i><span
                                 th:text="#{filter.transport}">Transport</span></div>
-                        <div class="btn-group-toggle" data-toggle="buttons">
+                        <div class="btn-group-toggle">
                             <button type="button" class="btn-filter" data-filter="transferType" data-value=""
                                     th:classappend="${filterDto.transferType == null or filterDto.transferType == ''} ? 'active'"
                                     th:text="#{filter.any}">Any
@@ -273,8 +277,6 @@
                                     th:text="#{transport.SHIP}">Ship
                             </button>
                         </div>
-                        <input type="hidden" name="transferType" id="transferTypeFilter"
-                               th:value="${filterDto.transferType}">
                     </div>
                 </div>
 
@@ -282,7 +284,7 @@
                     <div class="filter-section">
                         <div class="filter-title"><i class="fas fa-hotel"></i><span th:text="#{filter.hotel_type}">Hotel Type</span>
                         </div>
-                        <div class="btn-group-toggle" data-toggle="buttons">
+                        <div class="btn-group-toggle">
                             <button type="button" class="btn-filter" data-filter="hotelType" data-value=""
                                     th:classappend="${filterDto.hotelType == null or filterDto.hotelType == ''} ? 'active'"
                                     th:text="#{filter.any}">Any
@@ -308,7 +310,6 @@
                                     th:text="#{hotel.type.FIVE_STARS}">5 Stars
                             </button>
                         </div>
-                        <input type="hidden" name="hotelType" id="hotelTypeFilter" th:value="${filterDto.hotelType}">
                     </div>
                 </div>
             </div>
@@ -342,133 +343,124 @@
                         <button type="submit" class="btn btn-book-now me-2">
                             <i class="fas fa-filter me-2"></i><span th:text="#{filter.apply}">Apply Filters</span>
                         </button>
-                        <button type="button" class="btn btn-outline-secondary btn-filter" id="clearFilters"
-                                onclick="clearFilters()">
+                        <button type="button" class="btn btn-outline-secondary" id="clearFilters"
+                                onclick="window.location.href='/main'">
                             <i class="fas fa-times me-2"></i><span th:text="#{filter.clear}">Clear All</span>
                         </button>
                     </div>
                 </div>
             </div>
-
-            <input type="hidden" name="page" th:value="${currentPage}" id="pageInput">
-            <input type="hidden" name="size" value="6">
         </form>
     </div>
 </div>
 
-<section class="section-padding py-5">
-    <div class="container">
-        <div class="section-title text-center mb-5" data-aos="fade-down">
-            <h2 class="display-5 fw-bold" style="color: #333;" th:text="#{tours.hot_title}">Hot Tours</h2>
-            <p class="lead text-muted" th:text="#{tours.hot_subtitle}">Find your perfect trip among our offers</p>
-        </div>
+<div id="toursContainer">
+    <section class="section-padding py-5" th:fragment="toursContent" id="toursContent">
+        <div class="container">
+            <div class="section-title text-center mb-5" data-aos="fade-down">
+                <h2 class="display-5 fw-bold" style="color: #333;" th:text="#{tours.hot_title}">Hot Tours</h2>
+                <p class="lead text-muted" th:text="#{tours.hot_subtitle}">Find your perfect trip</p>
+            </div>
 
-        <div class="row" id="toursGrid"
-             th:if="${toursPage != null and !#lists.isEmpty(toursPage.content)}">
-
-            <div class="col-lg-4 col-md-6 mb-4" th:each="tour : ${toursPage.content}" data-aos="fade-up">
-                <div class="tour-card h-100">
-                    <div class="tour-image"
-                         th:attr="style=|background-image: url(${tour.imageUrl != null ? tour.imageUrl : 'https://picsum.photos/400/300?random=' + tour.id})|">
-                        <div class="tour-badges">
-                            <span class="tour-badge badge-hot" th:if="${tour.hotTour}" th:text="#{tour.badge.hot}">Hot Deal</span>
-                            <span class="tour-badge badge-new" th:if="${tour.newTour}" th:text="#{tour.badge.new}">New</span>
-                        </div>
-                        <div class="tour-actions">
-                            <button class="action-btn"
-                                    th:attr="data-tour-id=${tour.id}"
-                                    onclick="toggleFavorite(this)">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="tour-content">
-                        <h3 class="tour-title" th:text="${tour.name}">Tour Name</h3>
-
-                        <div class="tour-route mb-3">
-                            <div class="route-path">
-                                <span class="route-city" th:text="${tour.departureCity}">Departure</span>
-                                <i class="fas fa-plane route-arrow"></i>
-                                <span class="route-city" th:text="${tour.arrivalCity}">Arrival</span>
+            <div class="alert alert-info">
+                <h4>Debug Info:</h4>
+                <p><strong>toursPage exists:</strong> <span th:text="${toursPage != null}">false</span></p>
+                <p><strong>Content size:</strong> <span th:text="${toursPage?.content?.size()}">0</span></p>
+                <p><strong>Total elements:</strong> <span th:text="${toursPage?.totalElements}">0</span></p>
+                <p><strong>Is empty:</strong> <span th:text="${toursPage?.empty}">true</span></p>
+            </div>
+            <div th:if="${toursPage != null && !toursPage.empty}">
+                <div class="row" id="toursGrid">
+                    <div class="col-lg-4 col-md-6 mb-4" th:each="tour : ${toursPage.content}" data-aos="fade-up">
+                        <div class="tour-card h-100">
+                            <div class="tour-image"
+                                 th:attr="style=|background-image: url(${tour.imageUrl != null ? tour.imageUrl : 'https://picsum.photos/400/300?random=' + tour.id})|">
+                                <div class="tour-badges">
+                                    <span class="tour-badge badge-hot" th:if="${tour.hotTour}" th:text="#{tour.badge.hot}">Hot</span>
+                                    <span class="tour-badge badge-new" th:if="${tour.newTour}" th:text="#{tour.badge.new}">New</span>
+                                </div>
+                                <div class="tour-actions">
+                                    <button class="action-btn" th:attr="data-tour-id=${tour.id}" onclick="toggleFavorite(this)">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="tour-details">
-                            <div class="detail-item">
-                                <i class="fas fa-tags"></i>
-                                <span th:if="${tour.tourType != null}"
-                                      th:text="#{${'tour.type.' + tour.tourType}}">Type</span>
-                                <span th:unless="${tour.tourType != null}" th:text="Type">Type</span>
-                            </div>
-                            <div class="detail-item">
-                                <i class="fas fa-plane"></i>
-                                <span th:if="${tour.transferType != null}"
-                                      th:text="#{${'transport.' + tour.transferType}}">Transfer</span>
-                                <span th:unless="${tour.transferType != null}" th:text="Transfer">Transfer</span>
-                            </div>
-                            <div class="detail-item">
-                                <i class="fas fa-hotel"></i>
-                                <span th:if="${tour.hotelType != null}"
-                                      th:text="#{${'hotel.type.' + tour.hotelType}}">Hotel</span>
-                                <span th:unless="${tour.hotelType != null}" th:text="Hotel">Hotel</span>
-                            </div>
-                        </div>
+                            <div class="tour-content">
+                                <h3 class="tour-title" th:text="${tour.name}">Tour Name</h3>
+                                <div class="tour-route mb-3">
+                                    <div class="route-path">
+                                        <span class="route-city" th:text="${tour.departureCity}">Departure</span>
+                                        <i class="fas fa-plane route-arrow"></i>
+                                        <span class="route-city" th:text="${tour.arrivalCity}">Arrival</span>
+                                    </div>
+                                </div>
 
-                        <div class="tour-price-section">
-                            <div class="price-info">
-                                <div class="tour-price" th:text="${tour.price} + ' $'">Price</div>
-                                <div class="price-note" th:text="#{tour.price_note}">per person</div>
+                                <div class="tour-details">
+                                    <div class="detail-item">
+                                        <i class="fas fa-tags"></i>
+                                        <span th:text="${tour.tourType != null ? #messages.msg('tour.type.' + tour.tourType) : 'Type'}">Type</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-plane"></i>
+                                        <span th:text="${tour.transferType != null ? #messages.msg('transport.' + tour.transferType) : 'Transfer'}">Transfer</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-hotel"></i>
+                                        <span th:text="${tour.hotelType != null ? #messages.msg('hotel.type.' + tour.hotelType) : 'Hotel'}">Hotel</span>
+                                    </div>
+                                </div>
+
+                                <div class="tour-price-section">
+                                    <div class="price-info">
+                                        <div class="tour-price" th:text="${tour.price} + ' $'">Price</div>
+                                        <div class="price-note" th:text="#{tour.price_note}">per person</div>
+                                    </div>
+                                    <button class="btn btn-book-now" th:attr="data-tour-id=${tour.id}" onclick="addToCart(this)">
+                                        <i class="fas fa-shopping-cart me-1"></i>
+                                        <span th:text="#{tour.book_now}">Book Now</span>
+                                    </button>
+                                </div>
                             </div>
-                            <button class="btn btn-book-now"
-                                    th:attr="data-tour-id=${tour.id}"
-                                    onclick="addToCart(this)">
-                                <i class="fas fa-shopping-cart me-1"></i><span
-                                    th:text="#{tour.book_now}">Book Now</span></button>
                         </div>
                     </div>
                 </div>
+
+                <nav aria-label="Page navigation" class="pagination-container" th:if="${totalPages > 1}">
+                    <ul class="pagination">
+                        <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                            <a class="page-link" th:href="@{/main(page=${currentPage - 1}, size=6, sort=${currentSort},
+                                type=${filterDto.type}, transferType=${filterDto.transferType}, hotelType=${filterDto.hotelType},
+                                search=${filterDto.search}, minPrice=${filterDto.minPrice}, maxPrice=${filterDto.maxPrice})}">
+                                <i class="fas fa-angle-left"></i>
+                            </a>
+                        </li>
+                        <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                            th:classappend="${i == currentPage} ? 'active'">
+                            <a class="page-link" th:href="@{/main(page=${i}, size=6, sort=${currentSort},
+                                type=${filterDto.type}, transferType=${filterDto.transferType}, hotelType=${filterDto.hotelType},
+                                search=${filterDto.search}, minPrice=${filterDto.minPrice}, maxPrice=${filterDto.maxPrice})}"
+                               th:text="${i + 1}">1</a>
+                        </li>
+                        <li class="page-item" th:classappend="${currentPage + 1 >= totalPages} ? 'disabled'">
+                            <a class="page-link" th:href="@{/main(page=${currentPage + 1}, size=6, sort=${currentSort},
+                                type=${filterDto.type}, transferType=${filterDto.transferType}, hotelType=${filterDto.hotelType},
+                                search=${filterDto.search}, minPrice=${filterDto.minPrice}, maxPrice=${filterDto.maxPrice})}">
+                                <i class="fas fa-angle-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
             </div>
 
+            <div th:if="${toursPage == null || toursPage.empty}" class="text-center py-5">
+                <h3 class="text-muted">No tours found matching your criteria.</h3>
+            </div>
         </div>
-
-        <div th:if="${toursPage == null or #lists.isEmpty(toursPage.content)}" class="text-center text-muted mt-5">
-            <p th:text="#{tours.not_found}">No tours found.</p>
-        </div>
-
-
-        <nav aria-label="Page navigation" class="pagination-container">
-            <ul class="pagination">
-                <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
-                    <a class="page-link" th:href="@{/main(page=${currentPage - 1}, size=${toursPage.size}, sort=${currentSort},
-                type=${filterDto.type}, transferType=${filterDto.transferType}, hotelType=${filterDto.hotelType},
-                search=${filterDto.search}, minPrice=${filterDto.minPrice}, maxPrice=${filterDto.maxPrice})}">
-                        <i class="fas fa-angle-left"></i>
-                    </a>
-                </li>
-
-                <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
-                    th:classappend="${i == currentPage} ? 'active'">
-                    <a class="page-link" th:href="@{/main(page=${i}, size=${toursPage.size}, sort=${currentSort},
-                type=${filterDto.type}, transferType=${filterDto.transferType}, hotelType=${filterDto.hotelType},
-                search=${filterDto.search}, minPrice=${filterDto.minPrice}, maxPrice=${filterDto.maxPrice})}"
-                       th:text="${i + 1}">1</a>
-                </li>
-
-                <li class="page-item" th:classappend="${currentPage + 1 >= totalPages} ? 'disabled'">
-                    <a class="page-link" th:href="@{/main(page=${currentPage + 1}, size=${toursPage.size}, sort=${currentSort},
-                type=${filterDto.type}, transferType=${filterDto.transferType}, hotelType=${filterDto.hotelType},
-                search=${filterDto.search}, minPrice=${filterDto.minPrice}, maxPrice=${filterDto.maxPrice})}">
-                        <i class="fas fa-angle-right"></i>
-                    </a>
-                </li>
-            </ul>
-        </nav>
-    </div>
-</section>
-
-<div class="toast-container" id="toastContainer">
+    </section>
 </div>
+
+<div class="toast-container" id="toastContainer"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
