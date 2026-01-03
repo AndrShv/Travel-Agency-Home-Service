@@ -1,4 +1,9 @@
+// ДИАГНОСТИЧЕСКАЯ ВЕРСИЯ - проверяем загрузку скрипта
+console.log('✅ main.js loaded successfully!');
+
 document.addEventListener('DOMContentLoaded', function () {
+    console.log('✅ DOMContentLoaded fired');
+
     // 1. Инициализация анимаций AOS
     if (typeof AOS !== 'undefined') {
         AOS.init({ duration: 800, once: true });
@@ -8,6 +13,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const filterForm = document.getElementById('filterForm');
     const toursContainer = document.getElementById('toursContainer');
     const sortSelect = document.getElementById('sortSelect');
+
+    console.log('📋 Form elements:', {
+        filterForm: !!filterForm,
+        toursContainer: !!toursContainer,
+        sortSelect: !!sortSelect
+    });
 
     // --- Вспомогательные функции ---
 
@@ -64,7 +75,11 @@ document.addEventListener('DOMContentLoaded', function () {
     // --- AJAX Логика загрузки контента ---
 
     function loadTours(url) {
-        if (!toursContainer) return;
+        console.log('🚀 Loading tours from:', url);
+        if (!toursContainer) {
+            console.error('❌ toursContainer not found!');
+            return;
+        }
 
         // Показываем состояние загрузки
         toursContainer.style.opacity = '0.5';
@@ -73,10 +88,12 @@ document.addEventListener('DOMContentLoaded', function () {
             headers: { 'X-Requested-With': 'XMLHttpRequest' }
         })
         .then(response => {
+            console.log('📥 Response received:', response.status);
             if (!response.ok) throw new Error('Network response was not ok');
             return response.text();
         })
         .then(html => {
+            console.log('✅ HTML received, length:', html.length);
             // Заменяем содержимое контейнера фрагментом, который прислал сервер
             toursContainer.innerHTML = html;
             toursContainer.style.opacity = '1';
@@ -88,10 +105,28 @@ document.addEventListener('DOMContentLoaded', function () {
             window.history.pushState({}, '', url);
         })
         .catch(err => {
-            console.error('AJAX Error:', err);
+            console.error('❌ AJAX Error:', err);
             toursContainer.style.opacity = '1';
             showToast('Error loading tours', 'danger');
         });
+    }
+
+    // Функция для отправки формы фильтров
+    function submitFilters() {
+        console.log('📤 submitFilters called');
+        if (!filterForm) {
+            console.error('❌ filterForm not found!');
+            return;
+        }
+
+        const formData = new FormData(filterForm);
+        const params = new URLSearchParams(formData).toString();
+        const action = filterForm.getAttribute('action') || '/main';
+
+        console.log('📋 Form params:', params);
+        console.log('🎯 Action URL:', action);
+
+        loadTours(action + '?' + params);
     }
 
     // --- Обработчики фильтров и сортировки ---
@@ -99,16 +134,31 @@ document.addEventListener('DOMContentLoaded', function () {
     // 1. Кнопки фильтров (Rest, Plane, 5 Stars и т.д.) через делегирование
     document.addEventListener('click', function(e) {
         const btn = e.target.closest('.btn-filter');
-        if (!btn || !btn.dataset.filter) return;
+        if (!btn) return;
+
+        console.log('🖱️ Button clicked:', btn);
+        console.log('📊 Button dataset:', btn.dataset);
+
+        if (!btn.dataset.filter) {
+            console.warn('⚠️ No data-filter attribute!');
+            return;
+        }
 
         e.preventDefault();
         const filterType = btn.getAttribute('data-filter');
         const filterValue = btn.getAttribute('data-value');
 
+        console.log('🔍 Filter clicked:', { filterType, filterValue });
+
         // Обновляем скрытое поле
         const hiddenInput = document.getElementById(filterType + 'Filter');
+        console.log('🔍 Looking for input:', filterType + 'Filter');
+
         if (hiddenInput) {
             hiddenInput.value = filterValue;
+            console.log('✅ Updated hidden input:', hiddenInput.id, '=', hiddenInput.value);
+        } else {
+            console.error('❌ Hidden input not found:', filterType + 'Filter');
         }
 
         // Визуально меняем активную кнопку в группе
@@ -116,33 +166,34 @@ document.addEventListener('DOMContentLoaded', function () {
         if (group) {
             group.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
+            console.log('✅ Active class updated');
         }
 
         // Сбрасываем страницу на 0 при новом фильтре
         const pageInput = document.getElementById('pageInput');
-        if (pageInput) pageInput.value = 0;
+        if (pageInput) {
+            pageInput.value = 0;
+            console.log('✅ Page reset to 0');
+        }
 
         // Отправляем форму через AJAX
-        filterForm.dispatchEvent(new Event('submit'));
+        submitFilters();
     });
 
     // 2. Смена сортировки
     if (sortSelect) {
         sortSelect.addEventListener('change', () => {
-            filterForm.dispatchEvent(new Event('submit'));
+            console.log('🔄 Sort changed to:', sortSelect.value);
+            submitFilters();
         });
     }
 
-    // 3. Сабмит формы (AJAX)
+    // 3. Сабмит формы при нажатии на кнопку "Apply Filters"
     if (filterForm) {
         filterForm.addEventListener('submit', function(e) {
             e.preventDefault();
-
-            const formData = new FormData(filterForm);
-            const params = new URLSearchParams(formData).toString();
-            const action = filterForm.getAttribute('action') || '/main';
-
-            loadTours(action + '?' + params);
+            console.log('📝 Form submitted');
+            submitFilters();
         });
     }
 
@@ -152,6 +203,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!link || !link.href || !link.href.includes('/main')) return;
 
         e.preventDefault();
+        console.log('📄 Pagination clicked:', link.href);
         loadTours(link.href);
 
         // Плавный скролл к началу списка
@@ -164,6 +216,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Добавление в корзину
     window.addToCart = function(button) {
         const tourId = button.getAttribute('data-tour-id');
+        console.log('🛒 Adding to cart:', tourId);
 
         fetch('/cart/add/' + tourId, {
             method: 'POST',
@@ -194,6 +247,7 @@ document.addEventListener('DOMContentLoaded', function () {
     window.toggleFavorite = function(button) {
         const tourId = button.getAttribute('data-tour-id');
         const icon = button.querySelector('i');
+        console.log('❤️ Toggling favorite:', tourId);
 
         fetch('/favorites/toggle/' + tourId, {
             method: 'POST',
@@ -229,9 +283,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // --- Запуск ---
     updateCartBadge();
+
+    // Проверяем наличие кнопок фильтров
+    const filterButtons = document.querySelectorAll('.btn-filter');
+    console.log('🔘 Found filter buttons:', filterButtons.length);
+    filterButtons.forEach((btn, i) => {
+        console.log(`  Button ${i}:`, {
+            filter: btn.dataset.filter,
+            value: btn.dataset.value,
+            text: btn.textContent.trim()
+        });
+    });
 });
 
 // Глобальная очистка фильтров
 function clearFilters() {
-    window.location.href = '/main'; // Самый надежный способ сброса всего состояния
+    console.log('🧹 Clearing all filters');
+    window.location.href = '/main';
 }
