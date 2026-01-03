@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="#{page.title.contact}">TravelMax - Contact</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/contact.css}">
+
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="/main">
+      <i class="fas fa-plane me-2"></i>TravelMax
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item" sec:authorize="isAuthenticated()">
+          <a class="nav-link" href="/main" th:text="#{nav.home}">Home</a>
+        </li>
+        <li class="nav-item" sec:authorize="isAuthenticated()">
+          <a class="nav-link" href="/tours" th:text="#{nav.catalog}">Catalog</a>
+        </li>
+        <li class="nav-item" sec:authorize="isAuthenticated()">
+          <a class="nav-link" href="/about" th:text="#{nav.about}">About Us</a>
+        </li>
+        <li class="nav-item" sec:authorize="isAuthenticated()">
+          <a class="nav-link active" href="/contact" th:text="#{nav.contact}">Contacts</a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-globe me-1"></i>
+            <span th:text="#{language.current}">Language</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <a class="dropdown-item" th:href="@{''(lang='en')}"
+                 th:classappend="${#locale.language == 'en'} ? 'active'">
+                <span class="flag-icon">🇬🇧</span> <span th:text="#{lang.en}">English</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" th:href="@{''(lang='uk')}"
+                 th:classappend="${#locale.language == 'uk'} ? 'active'">
+                <span class="flag-icon">🇺🇦</span> <span th:text="#{lang.uk}">Українська</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" th:href="@{''(lang='de')}"
+                 th:classappend="${#locale.language == 'de'} ? 'active'">
+                <span class="flag-icon">🇩🇪</span> <span th:text="#{lang.de}">Deutsch</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" th:href="@{''(lang='fr')}"
+                 th:classappend="${#locale.language == 'fr'} ? 'active'">
+                <span class="flag-icon">🇫🇷</span> <span th:text="#{lang.fr}">Français</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" th:href="@{''(lang='es')}"
+                 th:classappend="${#locale.language == 'es'} ? 'active'">
+                <span class="flag-icon">🇪🇸</span> <span th:text="#{lang.es}">Español</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" th:href="@{''(lang='ru')}"
+                 th:classappend="${#locale.language == 'ru'} ? 'active'">
+                <span class="flag-icon">🇷🇺</span> <span th:text="#{lang.ru}">Russian</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item" sec:authorize="isAuthenticated()">
+          <a class="nav-link cart-link position-relative" href="/cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+        </li>
+
+        <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fas fa-user me-1"></i>
+            <span sec:authentication="name">User</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li class="dropdown-item-text">
+              <div class="d-flex align-items-center">
+                <i class="fas fa-wallet me-2 text-success"></i>
+                <span>Balance: $<span th:text="${#authentication != null ? 0 : 0}"></span></span>
+              </div>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li class="nav-item dropdown dropdown-submenu dropstart"
+                sec:authorize="hasRole('MANAGER') or hasRole('ADMIN')">
+              <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown"
+                 th:text="#{role.manager}">Manager</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" th:href="@{'http://localhost:8085/manager/tours'}">
+                    <i class="fas fa-suitcase-rolling me-2"></i>
+                    <span th:text="#{manager.tours}">Manage tours</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" th:href="@{'http://localhost:8085/manager/bookings'}">
+                    <i class="fas fa-ticket-alt me-2"></i>
+                    <span th:text="#{manager.bookings}">Custom bookings</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" th:href="@{'http://localhost:8085/manager/users'}">
+                    <i class="fas fa-search me-2"></i>
+                    <span th:text="#{manager.search_user}">Search user</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" th:href="@{'http://localhost:8085/manager/message'}">
+                    <i class="fas fa-envelope me-2"></i>
+                    <span th:text="#{manager.write_user}">Write to user</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown dropdown-submenu dropstart" sec:authorize="hasRole('ADMIN')">
+              <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown"
+                 th:text="#{role.admin}">Admin</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" th:href="@{'http://localhost:8085/admin/dashboard'}">
+                    <i class="fas fa-tools me-2"></i>
+                    <span th:text="#{admin.panel}">Admin Panel</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" th:href="@{'http://localhost:8085/admin/users'}">
+                    <i class="fas fa-users me-2"></i>
+                    <span th:text="#{admin.users}">Manage Users</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" th:href="@{'http://localhost:8085/admin/tours'}">
+                    <i class="fas fa-suitcase-rolling me-2"></i>
+                    <span th:text="#{admin.tours}">All Tours</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <form th:action="@{/logout}" method="post" class="d-inline">
+                <button class="dropdown-item" type="submit">
+                  <i class="fas fa-sign-out-alt me-2"></i>
+                  <span th:text="#{nav.logout}">Logout</span>
+                </button>
+              </form>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<section class="hero-section">
+  <div class="container">
+    <div class="text-center fade-in">
+      <h1 style="font-size: 3.5rem; font-weight: 700; margin-bottom: 1rem;" th:text="#{contact.hero.title}">Contact Us</h1>
+      <p style="font-size: 1.3rem; opacity: 0.9;" th:text="#{contact.hero.subtitle}">We are always happy to help you plan the perfect trip</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2 th:text="#{contact.section.title}">How to Contact Us</h2>
+      <p th:text="#{contact.section.subtitle}">Choose the most convenient way to get in touch</p>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="contact-card fade-in" style="animation-delay: 0.1s;">
+          <div class="contact-icon phone">
+            <i class="fas fa-phone"></i>
+          </div>
+          <h4 th:text="#{contact.card.phone}">Phone</h4>
+          <p><strong>+38 (068) 123-45-67</strong></p>
+          <p th:text="#{contact.card.phone.line1.label}">Main line</p>
+          <p><strong>+38 (068) 123-45-67</strong></p>
+          <p th:text="#{contact.card.phone.line2.label}">24/7 Hotline</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="contact-card fade-in" style="animation-delay: 0.2s;">
+          <div class="contact-icon email">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <h4 th:text="#{contact.card.email}">Email</h4>
+          <p><strong>info@travelmax.com</strong></p>
+          <p th:text="#{contact.card.email.general}">General inquiries</p>
+          <p><strong>booking@travelmax.com</strong></p>
+          <p th:text="#{contact.card.email.booking}">Tour booking</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="contact-card fade-in" style="animation-delay: 0.3s;">
+          <div class="contact-icon location">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <h4 th:text="#{contact.card.address}">Address</h4>
+          <p><strong><span th:text="#{contact.card.address.city}">Kiew</span></strong></p>
+          <p>123 Travel St.</p>
+          <p th:text="#{contact.card.address.office}">office</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="contact-card fade-in" style="animation-delay: 0.4s;">
+          <div class="contact-icon time">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h4 th:text="#{contact.card.hours}">Business Hours</h4>
+          <p><strong><span th:text="#{contact.card.hours.weekdays}">Mon-Fri:</span></strong> 9:00 AM - 8:00 PM</p>
+          <p><strong><span th:text="#{contact.card.hours.weekend}">Sat-Sun:</span></strong> 10:00 AM - 6:00 PM</p>
+          <p><strong><span th:text="#{contact.card.hours.hotline}">Hotline:</span></strong></p>
+          <p>24/7</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-padding faq-section">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2 th:text="#{contact.faq.title}">Frequently Asked Questions</h2>
+      <p th:text="#{contact.faq.subtitle}">Answers to our clients' most popular questions</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="faq-item fade-in" style="animation-delay: 0.1s;">
+          <button class="faq-question" type="button" th:text="#{contact.faq.q1}">
+            How to book a tour?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer" th:text="#{contact.faq.a1}">
+            You can book a tour through our website, by phone, or by visiting our office. To book, you will need to make a prepayment of 30% of the tour cost.
+          </div>
+        </div>
+
+        <div class="faq-item fade-in" style="animation-delay: 0.2s;">
+          <button class="faq-question" type="button" th:text="#{contact.faq.q2}">
+            What documents are needed for travel?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer" th:text="#{contact.faq.a2}">
+            The list of required documents depends on the destination. Usually, a foreign passport, visa (if required), and insurance are needed. Our manager will provide detailed information when you book.
+          </div>
+        </div>
+
+        <div class="faq-item fade-in" style="animation-delay: 0.3s;">
+          <button class="faq-question" type="button" th:text="#{contact.faq.q3}">
+            Can I cancel or change a booking?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer" th:text="#{contact.faq.a3}">
+            Yes, changes and cancellations are possible according to the booking conditions. The penalty fee depends on the time remaining until departure and the specific tour's conditions. Please check with our managers for details.
+          </div>
+        </div>
+
+        <div class="faq-item fade-in" style="animation-delay: 0.4s;">
+          <button class="faq-question" type="button" th:text="#{contact.faq.q4}">
+            Is insurance included in the tour price?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer" th:text="#{contact.faq.a4}">
+            Basic medical insurance is included in all our tours. You can also purchase additional extended insurance that covers baggage, trip cancellation, and other risks.
+          </div>
+        </div>
+
+        <div class="faq-item fade-in" style="animation-delay: 0.5s;">
+          <button class="faq-question" type="button" th:text="#{contact.faq.q5}">
+            Are there discounts for repeat customers?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer" th:text="#{contact.faq.a5}">
+            Yes, we have a loyalty program. Repeat customers receive discounts, priority service, and exclusive offers. We also offer discounts for groups and early bookings.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="background: #333; color: white; padding: 3rem 0 1rem;">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 mb-4">
+        <h5 style="color: white; margin-bottom: 1rem;">
+          <i class="fas fa-plane me-2"></i>TravelMax
+        </h5>
+        <p style="color: #ccc; margin-bottom: 1.5rem;" th:text="#{footer.company.slogan}">
+          Your reliable partner in the world of travel. Creating unforgettable experiences since 2014.
+        </p>
+        <div style="display: flex; gap: 1rem;">
+          <a href="#" style="color: #ccc; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" style="color: #ccc; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-instagram"></i></a>
+          <a href="#" style="color: #ccc; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-twitter"></i></a>
+          <a href="#" style="color: #ccc; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h6 style="color: white; margin-bottom: 1rem;" th:text="#{footer.destinations}">Destinations</h6>
+        <ul style="list-style: none; padding: 0;">
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #ccc; text-decoration: none;">Europe</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #ccc; text-decoration: none;">Asia</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #ccc; text-decoration: none;">America</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #ccc; text-decoration: none;">Africa</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 mb-4">
+        <h6 style="color: white; margin-bottom: 1rem;" th:text="#{footer.info.title}">Contact Information</h6>
+        <div style="color: #ccc; margin-bottom: 0.5rem;">
+          <i class="fas fa-map-marker-alt me-2"></i>
+          <span th:text="#{footer.info.address}">123 Travel St., Kiev, Ukraine</span>
+        </div>
+        <div style="color: #ccc; margin-bottom: 0.5rem;">
+          <i class="fas fa-phone me-2"></i>
+          +38 (068) 123-45-67
+        </div>
+        <div style="color: #ccc; margin-bottom: 0.5rem;">
+          <i class="fas fa-envelope me-2"></i>
+          info@travelmax.com
+        </div>
+        <div style="color: #ccc;">
+          <i class="fas fa-clock me-2"></i>
+          <span th:text="#{footer.info.hours}">Mon-Fri: 9:00 AM - 8:00 PM, Sat-Sun: 10:00 AM - 6:00 PM</span>
+        </div>
+      </div>
+    </div>
+    <hr style="border-color: #555; margin: 2rem 0 1rem;">
+    <div class="text-center" style="color: #999;">
+      <p>&copy; 2024 TravelMax. <span th:text="#{footer.copyright}">All rights reserved.</span></p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+<script th:src="@{/js/contact.js}"></script>
+
+</body>
+</html>
