@@ -121,21 +121,4 @@ public class MainController {
 
         return "redirect:/contact";
     }
-
-    @GetMapping("/api/tours/test-filters")
-    @ResponseBody
-    public Page<TourDto> testFilters(
-            @RequestParam(required = false) String type,
-            @RequestParam(required = false) String transferType,
-            @RequestParam(required = false) String hotelType,
-            @RequestParam(required = false) BigDecimal minPrice,
-            @RequestParam(required = false) BigDecimal maxPrice,
-            @RequestParam(required = false) String search,
-            @RequestParam(defaultValue = "hot") String sort,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size
-    ) {
-        return tourService.searchTours(type, transferType, hotelType,
-                minPrice, maxPrice, search, sort, page, size);
-    }
 }
