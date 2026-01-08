@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="#{page.title}">TravelMax - Home Page</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="/main">
+            <i class="fas fa-plane me-2"></i>TravelMax
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link active" href="/main" th:text="#{nav.home}">Home</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" href="/tours" th:text="#{nav.catalog}">Catalog</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" href="/about" th:text="#{nav.about}">About Us</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" href="/contact" th:text="#{nav.contact}">Contacts</a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                        <i class="fas fa-globe me-1"></i>
+                        <span th:text="#{language.current}">Language</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <a class="dropdown-item" th:href="@{''(lang='en')}"
+                               th:classappend="${#locale.language == 'en'} ? 'active'">
+                                <span class="flag-icon">🇬🇧</span> <span th:text="#{lang.en}">English</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" th:href="@{''(lang='uk')}"
+                               th:classappend="${#locale.language == 'uk'} ? 'active'">
+                                <span class="flag-icon">🇺🇦</span> <span th:text="#{lang.uk}">Українська</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" th:href="@{''(lang='de')}"
+                               th:classappend="${#locale.language == 'de'} ? 'active'">
+                                <span class="flag-icon">🇩🇪</span> <span th:text="#{lang.de}">Deutsch</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" th:href="@{''(lang='fr')}"
+                               th:classappend="${#locale.language == 'fr'} ? 'active'">
+                                <span class="flag-icon">🇫🇷</span> <span th:text="#{lang.fr}">Français</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" th:href="@{''(lang='es')}"
+                               th:classappend="${#locale.language == 'es'} ? 'active'">
+                                <span class="flag-icon">🇪🇸</span> <span th:text="#{lang.es}">Español</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link cart-link position-relative" href="/cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user me-1"></i>
+                        <span sec:authentication="name">User</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li class="dropdown-item-text">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-wallet me-2 text-success"></i>
+                                <span>Balance: $<span th:text="${#authentication != null ? 0 : 0}"></span></span>
+                            </div>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li class="nav-item dropdown dropdown-submenu dropstart"
+                            sec:authorize="hasRole('MANAGER') or hasRole('ADMIN')">
+                            <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown"
+                               th:text="#{role.manager}">Manager</a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" th:href="@{'http://localhost:8085/manager/tours'}">
+                                        <i class="fas fa-suitcase-rolling me-2"></i>
+                                        <span th:text="#{manager.tours}">Manage tours</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{'http://localhost:8084/manager/bookings'}">
+                                        <i class="fas fa-ticket-alt me-2"></i>
+                                        <span th:text="#{manager.bookings}">Custom bookings</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{'http://localhost:8085/manager/users'}">
+                                        <i class="fas fa-search me-2"></i>
+                                        <span th:text="#{manager.search_user}">Search user</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{'http://localhost:8085/manager/message'}">
+                                        <i class="fas fa-envelope me-2"></i>
+                                        <span th:text="#{manager.write_user}">Write to user</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown dropdown-submenu dropstart" sec:authorize="hasRole('ADMIN')">
+                            <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown"
+                               th:text="#{role.admin}">Admin</a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" th:href="@{'http://localhost:8085/admin/dashboard'}">
+                                        <i class="fas fa-tools me-2"></i>
+                                        <span th:text="#{admin.panel}">Admin Panel</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{'http://localhost:8085/admin/users'}">
+                                        <i class="fas fa-users me-2"></i>
+                                        <span th:text="#{admin.users}">Manage Users</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{'http://localhost:8085/admin/tours'}">
+                                        <i class="fas fa-suitcase-rolling me-2"></i>
+                                        <span th:text="#{admin.tours}">All Tours</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li>
+                            <form th:action="@{/logout}" method="post" class="d-inline">
+                                <button class="dropdown-item" type="submit">
+                                    <i class="fas fa-sign-out-alt me-2"></i>
+                                    <span th:text="#{nav.logout}">Logout</span>
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-section">
+    <div class="container py-5">
+        <div class="text-center">
+            <h1 class="display-3 fw-bold text-white" th:text="#{hero.title}">Discover the world with TravelMax</h1>
+            <p class="lead text-white-50 mt-3 mb-5" th:text="#{hero.subtitle}">Unforgettable travels around the
+                world</p>
+        </div>
+    </div>
+</section>
+
+<div class="container main-content-padding">
+    <div class="search-filters filters-sidebar mb-5 shadow-lg">
+        <form id="filterForm" th:action="@{/main}" method="get">
+            <div class="row mb-4 align-items-center">
+                <div class="col-md-8">
+                    <div class="input-group input-group-lg">
+                        <input type="text" class="form-control"
+                               name="search" th:value="${filterDto.search}"
+                               th:placeholder="#{search.placeholder}" id="searchInput">
+                        <button class="btn btn-primary btn-gradient" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <select class="form-select form-select-lg sort-dropdown" name="sort" id="sortSelect">
+                        <option value="hot" th:selected="${currentSort == 'hot'}" th:text="#{sort.popular}">Popular
+                        </option>
+                        <option value="price_asc" th:selected="${currentSort == 'price_asc'}"
+                                th:text="#{sort.price_asc}">Price: ascending
+                        </option>
+                        <option value="price_desc" th:selected="${currentSort == 'price_desc'}"
+                                th:text="#{sort.price_desc}">Price: descending
+                        </option>
+                        <option value="date_asc" th:selected="${currentSort == 'date_asc'}" th:text="#{sort.date_asc}">
+                            Date: nearest first
+                        </option>
+                        <option value="date_desc" th:selected="${currentSort == 'date_desc'}"
+                                th:text="#{sort.date_desc}">Date: first distant
+                        </option>
+                        <option value="name_asc" th:selected="${currentSort == 'name_asc'}" th:text="#{sort.name_asc}">
+                            By name A-Z
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <input type="hidden" name="type" id="typeFilter" th:value="${filterDto.type}">
+            <input type="hidden" name="transferType" id="transferTypeFilter" th:value="${filterDto.transferType}">
+            <input type="hidden" name="hotelType" id="hotelTypeFilter" th:value="${filterDto.hotelType}">
+            <input type="hidden" name="page" id="pageInput" th:value="${currentPage}">
+            <input type="hidden" name="size" value="6">
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="filter-section">
+                        <div class="filter-title"><i class="fas fa-tags"></i><span th:text="#{filter.tour_type}">Tour Type</span>
+                        </div>
+                        <div class="btn-group-toggle">
+                            <button type="button" class="btn-filter" data-filter="type" data-value=""
+                                    th:classappend="${filterDto.type == null or filterDto.type == ''} ? 'active'"
+                                    th:text="#{filter.all}">All
+                            </button>
+                            <button type="button" class="btn-filter" data-filter="type" data-value="REST"
+                                    th:classappend="${filterDto.type == 'REST'} ? 'active'" th:text="#{tour.type.REST}">
+                                Rest
+                            </button>
+                            <button type="button" class="btn-filter" data-filter="type" data-value="EXCURSION"
+                                    th:classappend="${filterDto.type == 'EXCURSION'} ? 'active'"
+                                    th:text="#{tour.type.EXCURSION}">Excursions
+                            </button>
+                            <button type="button" class="btn-filter" data-filter="type" data-value="SHOPPING"
+                                    th:classappend="${filterDto.type == 'SHOPPING'} ? 'active'"
+                                    th:text="#{tour.type.SHOPPING}">Shopping
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="filter-section">
+                        <div class="filter-title"><i class="fas fa-plane-departure"></i><span
+                                th:text="#{filter.transport}">Transport</span></div>
+                        <div class="btn-group-toggle">
+                            <button type="button" class="btn-filter" data-filter="transferType" data-value=""
+                                    th:classappend="${filterDto.transferType == null or filterDto.transferType == ''} ? 'active'"
+                                    th:text="#{filter.any}">Any
+                            </button>
+                            <button type="button" class="btn-filter" data-filter="transferType" data-value="PLANE"
+                                    th:classappend="${filterDto.transferType == 'PLANE'} ? 'active'"
+                                    th:text="#{transport.PLANE}">AirPlane
+                            </button>
+                            <button type="button" class="btn-filter" data-filter="transferType" data-value="BUS"
+                                    th:classappend="${filterDto.transferType == 'BUS'} ? 'active'"
+                                    th:text="#{transport.BUS}">Bus
+                            </button>
+                            <button type="button" class="btn-filter" data-filter="transferType" data-value="SHIP"
+                                    th:classappend="${filterDto.transferType == 'SHIP'} ? 'active'"
+                                    th:text="#{transport.SHIP}">Ship
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="filter-section">
+                        <div class="filter-title"><i class="fas fa-hotel"></i><span th:text="#{filter.hotel_type}">Hotel Type</span>
+                        </div>
+                        <div class="btn-group-toggle">
+                            <button type="button" class="btn-filter" data-filter="hotelType" data-value=""
+                                    th:classappend="${filterDto.hotelType == null or filterDto.hotelType == ''} ? 'active'"
+                                    th:text="#{filter.any}">Any
+                            </button>
+                            <button type="button" class="btn-filter" data-filter="hotelType" data-value="ONE_STAR"
+                                    th:classappend="${filterDto.hotelType == 'ONE_STAR'} ? 'active'"
+                                    th:text="#{hotel.type.ONE_STAR}">1 Star
+                            </button>
+                            <button type="button" class="btn-filter" data-filter="hotelType" data-value="TWO_STARS"
+                                    th:classappend="${filterDto.hotelType == 'TWO_STARS'} ? 'active'"
+                                    th:text="#{hotel.type.TWO_STARS}">2 Stars
+                            </button>
+                            <button type="button" class="btn-filter" data-filter="hotelType" data-value="THREE_STARS"
+                                    th:classappend="${filterDto.hotelType == 'THREE_STARS'} ? 'active'"
+                                    th:text="#{hotel.type.THREE_STARS}">3 Stars
+                            </button>
+                            <button type="button" class="btn-filter" data-filter="hotelType" data-value="FOUR_STARS"
+                                    th:classappend="${filterDto.hotelType == 'FOUR_STARS'} ? 'active'"
+                                    th:text="#{hotel.type.FOUR_STARS}">4 Stars
+                            </button>
+                            <button type="button" class="btn-filter" data-filter="hotelType" data-value="FIVE_STARS"
+                                    th:classappend="${filterDto.hotelType == 'FIVE_STARS'} ? 'active'"
+                                    th:text="#{hotel.type.FIVE_STARS}">5 Stars
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <div class="filter-section">
+                        <div class="filter-title"><i class="fas fa-dollar-sign"></i><span
+                                th:text="#{filter.price_range}">Price range</span></div>
+                        <div class="price-range-slider p-3">
+                            <div class="row">
+                                <div class="col-6">
+                                    <label for="minPrice" class="form-label small text-muted"
+                                           th:text="#{filter.min_price}">Min Price ($)</label>
+                                    <input type="number" class="form-control date-input" name="minPrice"
+                                           th:value="${filterDto.minPrice}" th:placeholder="#{filter.from}"
+                                           id="minPrice">
+                                </div>
+                                <div class="col-6">
+                                    <label for="maxPrice" class="form-label small text-muted"
+                                           th:text="#{filter.max_price}">Max Price ($)</label>
+                                    <input type="number" class="form-control date-input" name="maxPrice"
+                                           th:value="${filterDto.maxPrice}" th:placeholder="#{filter.to}" id="maxPrice">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 d-flex align-items-center pt-md-4">
+                    <div class="filter-section w-100 mb-0">
+                        <button type="submit" class="btn btn-book-now me-2">
+                            <i class="fas fa-filter me-2"></i><span th:text="#{filter.apply}">Apply Filters</span>
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" id="clearFilters"
+                                onclick="window.location.href='/main'">
+                            <i class="fas fa-times me-2"></i><span th:text="#{filter.clear}">Clear All</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="toursContainer">
+    <section class="section-padding py-5" th:fragment="toursContent" id="toursContent">
+        <div class="container">
+            <div class="section-title text-center mb-5" data-aos="fade-down">
+                <h2 class="display-5 fw-bold" style="color: #333;" th:text="#{tours.hot_title}">Hot Tours</h2>
+                <p class="lead text-muted" th:text="#{tours.hot_subtitle}">Find your perfect trip</p>
+            </div>
+
+            <div class="alert alert-info">
+                <h4>Debug Info:</h4>
+                <p><strong>toursPage exists:</strong> <span th:text="${toursPage != null}">false</span></p>
+                <p><strong>Content size:</strong> <span th:text="${toursPage?.content?.size()}">0</span></p>
+                <p><strong>Total elements:</strong> <span th:text="${toursPage?.totalElements}">0</span></p>
+                <p><strong>Is empty:</strong> <span th:text="${toursPage?.empty}">true</span></p>
+            </div>
+            <div th:if="${toursPage != null && !toursPage.empty}">
+                <div class="row" id="toursGrid">
+                    <div class="col-lg-4 col-md-6 mb-4" th:each="tour : ${toursPage.content}" data-aos="fade-up">
+                        <div class="tour-card h-100">
+                            <div class="tour-image"
+                                 th:attr="style=|background-image: url(${tour.imageUrl != null ? tour.imageUrl : 'https://picsum.photos/400/300?random=' + tour.id})|">
+                                <div class="tour-badges">
+                                    <span class="tour-badge badge-hot" th:if="${tour.hotTour}" th:text="#{tour.badge.hot}">Hot</span>
+                                    <span class="tour-badge badge-new" th:if="${tour.newTour}" th:text="#{tour.badge.new}">New</span>
+                                </div>
+                                <div class="tour-actions">
+                                    <button class="action-btn" th:attr="data-tour-id=${tour.id}" onclick="toggleFavorite(this)">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="tour-content">
+                                <h3 class="tour-title" th:text="${tour.name}">Tour Name</h3>
+                                <div class="tour-route mb-3">
+                                    <div class="route-path">
+                                        <span class="route-city" th:text="${tour.departureCity}">Departure</span>
+                                        <i class="fas fa-plane route-arrow"></i>
+                                        <span class="route-city" th:text="${tour.arrivalCity}">Arrival</span>
+                                    </div>
+                                </div>
+
+                                <div class="tour-details">
+                                    <div class="detail-item">
+                                        <i class="fas fa-tags"></i>
+                                        <span th:text="${tour.tourType != null ? #messages.msg('tour.type.' + tour.tourType) : 'Type'}">Type</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-plane"></i>
+                                        <span th:text="${tour.transferType != null ? #messages.msg('transport.' + tour.transferType) : 'Transfer'}">Transfer</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-hotel"></i>
+                                        <span th:text="${tour.hotelType != null ? #messages.msg('hotel.type.' + tour.hotelType) : 'Hotel'}">Hotel</span>
+                                    </div>
+                                </div>
+
+                                <div class="tour-price-section">
+                                    <div class="price-info">
+                                        <div class="tour-price" th:text="${tour.price} + ' $'">Price</div>
+                                        <div class="price-note" th:text="#{tour.price_note}">per person</div>
+                                    </div>
+                                    <button class="btn btn-book-now" th:attr="data-tour-id=${tour.id}" onclick="addToCart(this)">
+                                        <i class="fas fa-shopping-cart me-1"></i>
+                                        <span th:text="#{tour.book_now}">Book Now</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <nav aria-label="Page navigation" class="pagination-container" th:if="${totalPages > 1}">
+                    <ul class="pagination">
+                        <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                            <a class="page-link" th:href="@{/main(page=${currentPage - 1}, size=6, sort=${currentSort},
+                                type=${filterDto.type}, transferType=${filterDto.transferType}, hotelType=${filterDto.hotelType},
+                                search=${filterDto.search}, minPrice=${filterDto.minPrice}, maxPrice=${filterDto.maxPrice})}">
+                                <i class="fas fa-angle-left"></i>
+                            </a>
+                        </li>
+                        <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                            th:classappend="${i == currentPage} ? 'active'">
+                            <a class="page-link" th:href="@{/main(page=${i}, size=6, sort=${currentSort},
+                                type=${filterDto.type}, transferType=${filterDto.transferType}, hotelType=${filterDto.hotelType},
+                                search=${filterDto.search}, minPrice=${filterDto.minPrice}, maxPrice=${filterDto.maxPrice})}"
+                               th:text="${i + 1}">1</a>
+                        </li>
+                        <li class="page-item" th:classappend="${currentPage + 1 >= totalPages} ? 'disabled'">
+                            <a class="page-link" th:href="@{/main(page=${currentPage + 1}, size=6, sort=${currentSort},
+                                type=${filterDto.type}, transferType=${filterDto.transferType}, hotelType=${filterDto.hotelType},
+                                search=${filterDto.search}, minPrice=${filterDto.minPrice}, maxPrice=${filterDto.maxPrice})}">
+                                <i class="fas fa-angle-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div th:if="${toursPage == null || toursPage.empty}" class="text-center py-5">
+                <h3 class="text-muted">No tours found matching your criteria.</h3>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script th:src="@{/js/main.js}"></script>
+<script>
+    console.log('✅ Script loaded inline!');
+
+    document.addEventListener('DOMContentLoaded', function () {
+        console.log('✅ DOMContentLoaded fired');
+
+        // 1. Инициализация анимаций AOS
+        if (typeof AOS !== 'undefined') {
+            AOS.init({ duration: 800, once: true });
+        }
+
+        // 2. Основные элементы
+        const filterForm = document.getElementById('filterForm');
+        const toursContainer = document.getElementById('toursContainer');
+        const sortSelect = document.getElementById('sortSelect');
+
+        console.log('📋 Form elements:', {
+            filterForm: !!filterForm,
+            toursContainer: !!toursContainer,
+            sortSelect: !!sortSelect
+        });
+
+        // Получение CSRF токена
+        function getCsrfToken() {
+            const tokenMeta = document.querySelector('meta[name="_csrf"]');
+            return tokenMeta ? tokenMeta.getAttribute('content') : '';
+        }
+
+        // Toast уведомления
+        function showToast(message, type = 'success') {
+            const toastContainer = document.getElementById('toastContainer');
+            if (!toastContainer) return;
+
+            const id = 'toast-' + Date.now();
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+            const bgClass = type === 'success' ? 'text-bg-success' :
+                            type === 'danger' ? 'text-bg-danger' : 'text-bg-info';
+
+            toastContainer.insertAdjacentHTML('beforeend', `
+                <div class="toast align-items-center ${bgClass} border-0" role="alert" id="${id}">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <i class="fas ${icon} me-2"></i>${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `);
+
+            const toastEl = document.getElementById(id);
+            if (typeof bootstrap !== 'undefined' && bootstrap.Toast) {
+                const bsToast = new bootstrap.Toast(toastEl, { delay: 3000 });
+                bsToast.show();
+                toastEl.addEventListener('hidden.bs.toast', () => toastEl.remove());
+            }
+        }
+
+        // Обновление счетчика корзины
+        function updateCartBadge() {
+            fetch('/cart/count')
+                .then(r => r.json())
+                .then(data => {
+                    const cartBadge = document.getElementById('cartBadge');
+                    if (cartBadge) {
+                        cartBadge.textContent = data.count !== undefined ? data.count :
+                                                data.totalItems !== undefined ? data.totalItems :
+                                                data.cartSize !== undefined ? data.cartSize : 0;
+                    }
+                })
+                .catch(err => console.error('Error loading cart count:', err));
+        }
+
+        // AJAX загрузка туров
+        function loadTours(url) {
+            console.log('🚀 Loading tours from:', url);
+            if (!toursContainer) {
+                console.error('❌ toursContainer not found!');
+                return;
+            }
+
+            toursContainer.style.opacity = '0.5';
+
+            fetch(url, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(response => {
+                console.log('📥 Response:', response.status);
+                if (!response.ok) throw new Error('Network response was not ok');
+                return response.text();
+            })
+            .then(html => {
+                console.log('✅ HTML received');
+                toursContainer.innerHTML = html;
+                toursContainer.style.opacity = '1';
+
+                if (typeof AOS !== 'undefined') AOS.refresh();
+                window.history.pushState({}, '', url);
+            })
+            .catch(err => {
+                console.error('❌ AJAX Error:', err);
+                toursContainer.style.opacity = '1';
+                showToast('Error loading tours', 'danger');
+            });
+        }
+
+        // Отправка формы фильтров
+        function submitFilters() {
+            console.log('📤 submitFilters called');
+            if (!filterForm) {
+                console.error('❌ filterForm not found!');
+                return;
+            }
+
+            const formData = new FormData(filterForm);
+            const params = new URLSearchParams(formData).toString();
+            const action = filterForm.getAttribute('action') || '/main';
+
+            console.log('📋 Params:', params);
+            loadTours(action + '?' + params);
+        }
+
+        // Обработчик кликов на кнопки фильтров
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.btn-filter');
+            if (!btn) return;
+
+            console.log('🖱️ Button clicked:', btn.textContent.trim());
+
+            if (!btn.dataset.filter) {
+                console.warn('⚠️ No data-filter attribute!');
+                return;
+            }
+
+            e.preventDefault();
+            const filterType = btn.getAttribute('data-filter');
+            const filterValue = btn.getAttribute('data-value');
+
+            console.log('🔍 Filter:', filterType, '=', filterValue);
+
+            // Обновляем скрытое поле
+            const hiddenInput = document.getElementById(filterType + 'Filter');
+
+            if (hiddenInput) {
+                hiddenInput.value = filterValue;
+                console.log('✅ Updated:', hiddenInput.id, '=', filterValue);
+            } else {
+                console.error('❌ Input not found:', filterType + 'Filter');
+            }
+
+            // Визуально меняем активную кнопку
+            const group = btn.closest('.btn-group-toggle');
+            if (group) {
+                group.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            }
+
+            // Сброс страницы
+            const pageInput = document.getElementById('pageInput');
+            if (pageInput) pageInput.value = 0;
+
+            // Отправка
+            submitFilters();
+        });
+
+        // Сортировка
+        if (sortSelect) {
+            sortSelect.addEventListener('change', () => {
+                console.log('🔄 Sort changed:', sortSelect.value);
+                submitFilters();
+            });
+        }
+
+        // Submit формы
+        if (filterForm) {
+            filterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                console.log('📝 Form submitted');
+                submitFilters();
+            });
+        }
+
+        // Пагинация
+        document.addEventListener('click', function(e) {
+            const link = e.target.closest('.page-link');
+            if (!link || !link.href || !link.href.includes('/main')) return;
+
+            e.preventDefault();
+            console.log('📄 Pagination:', link.href);
+            loadTours(link.href);
+
+            const toursContent = document.getElementById('toursContent');
+            if (toursContent) toursContent.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Корзина
+        window.addToCart = function(button) {
+            const tourId = button.getAttribute('data-tour-id');
+            console.log('🛒 Adding to cart:', tourId);
+
+            fetch('/cart/add/' + tourId, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': getCsrfToken(),
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(r => {
+                if (!r.ok) throw new Error('Failure');
+                return r.json();
+            })
+            .then(data => {
+                const cartBadge = document.getElementById('cartBadge');
+                if (cartBadge) {
+                    cartBadge.textContent = data.totalItems || data.cartSize || data.count || (parseInt(cartBadge.textContent) + 1);
+                }
+                showToast('Tour added to cart!', 'success');
+            })
+            .catch(err => {
+                console.error('Cart error:', err);
+                showToast('Error adding to cart', 'danger');
+            });
+        };
+
+        // Избранное
+        window.toggleFavorite = function(button) {
+            const tourId = button.getAttribute('data-tour-id');
+            const icon = button.querySelector('i');
+            console.log('❤️ Toggling favorite:', tourId);
+
+            fetch('/favorites/toggle/' + tourId, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': getCsrfToken(),
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.isFavorite) {
+                    icon.classList.replace('far', 'fas');
+                    icon.classList.add('text-danger');
+                } else {
+                    icon.classList.replace('fas', 'far');
+                    icon.classList.remove('text-danger');
+                }
+                showToast(data.message || 'Favorite updated!', 'success');
+            })
+            .catch(err => {
+                console.error('Favorite error:', err);
+                showToast('Error updating favorites', 'danger');
+            });
+        };
+
+        // Язык
+        document.querySelectorAll('.dropdown-item[href*="lang="]').forEach(item => {
+            item.addEventListener('click', function() {
+                const lang = this.href.split('lang=')[1].split('&')[0];
+                localStorage.setItem('preferredLanguage', lang);
+            });
+        });
+
+        // Запуск
+        updateCartBadge();
+
+        // Проверка кнопок
+        const filterButtons = document.querySelectorAll('.btn-filter');
+        console.log('🔘 Found filter buttons:', filterButtons.length);
+        filterButtons.forEach((btn, i) => {
+            console.log(`  Button ${i}:`, {
+                filter: btn.dataset.filter,
+                value: btn.dataset.value,
+                text: btn.textContent.trim()
+            });
+        });
+    });
+
+    // Очистка фильтров
+    function clearFilters() {
+        console.log('🧹 Clearing filters');
+        window.location.href = '/main';
+    }
+</script>
+</body>
+</html>

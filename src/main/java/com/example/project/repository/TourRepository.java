@@ -12,9 +12,5 @@ import java.util.UUID;
 @Repository
 public interface TourRepository extends JpaRepository<Tour, UUID>, JpaSpecificationExecutor<Tour> {
     List<Tour> findByHotTourTrue();
-    List<Tour> findByNewTourTrue();
-    List<Tour> findByNameContainingIgnoreCaseOrDepartureCityContainingIgnoreCaseOrArrivalCityContainingIgnoreCase(
-            String name, String departureCity, String arrivalCity);
-
 }
 
