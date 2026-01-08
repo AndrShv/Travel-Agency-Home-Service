@@ -1,10 +1,10 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: home-service-4-0
+  name: home-service-4-1
 spec:
   selector:
-    app: home-service-4-0
+    app: home-service-4-1
   ports:
     - port: 8082
       targetPort: 8082

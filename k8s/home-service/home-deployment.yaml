@@ -1,20 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: home-service-4-0
+  name: home-service-4-1
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: home-service-4-0
+      app: home-service-4-1
   template:
     metadata:
       labels:
-        app: home-service-4-0
+        app: home-service-4-1
     spec:
       containers:
         - name: home-service
-          image: home-service-4-0:latest
+          image: home-service-4-1:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8082
