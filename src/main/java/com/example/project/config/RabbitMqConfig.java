@@ -97,8 +97,8 @@ public class RabbitMqConfig {
         return BindingBuilder.bind(authQueue).to(authExchange).with("auth.#");
     }
     @Bean
-    public Binding bindingBooking(Queue bookingQueue, TopicExchange homeExchange) {
-        return BindingBuilder.bind(bookingQueue).to(homeExchange).with("booking.#");
+    public Binding bindingBooking(Queue bookingQueue, TopicExchange bookingExchange) {
+        return BindingBuilder.bind(bookingQueue).to(bookingExchange).with("booking.#");
     }
 
     // --- Declarables ---
@@ -114,7 +114,7 @@ public class RabbitMqConfig {
                 authQueue(),
                 logQueue(),
                 bindingHome(homeQueue(), homeExchange()),
-                bindingBooking(bookingQueue(), homeExchange()),
+                bindingBooking(bookingQueue(), bookingExchange()),
                 bindingAuth(authQueue(), authExchange()),
                 bindingLog(logQueue(), logExchange())
 

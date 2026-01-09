@@ -19,27 +19,32 @@ public class BookingCreatingEventListener {
     private final TourRepository tourRepository;
 
     @RabbitListener(queues = "home.travel.agency.queue")
-    public TourBookingCreatingResponseEvent handleBookingCreatingEvent(TourBookingCreatingEvent event) {
-        log.info("📥 Tour Service получил запрос проверки пользователя: {}", event);
+    @SendTo
+    public TourBookingCreatingResponseEvent handleBookingCreatingEvent(
+            TourBookingCreatingEvent event) {
+
+        log.info("📥 Tour Service получил запрос: {}", event);
+
         Tour tour = tourRepository.findById(event.getTourId()).orElse(null);
-        if (tour == null) {
-            throw new TourNotFoundException("Тур с ID " + event.getTourId() + " не найден");
-        }
+
         TourBookingCreatingResponseEvent response = new TourBookingCreatingResponseEvent();
         response.setTourId(event.getTourId());
         response.setCorrelationId(event.getCorrelationId());
+
+        if (tour == null) {
+            response.setExists(false);
+            return response;
+        }
+
         response.setName(tour.getName());
         response.setTourType(tour.getTourType());
         response.setTransferType(tour.getTransferType());
         response.setHotelType(tour.getHotelType());
         response.setPrice(tour.getPrice());
         response.setExists(true);
-        log.info("📤 Tour Service формирует ответ: {}", response);
+
+        log.info("📤 Tour Service отправляет ответ: {}", response);
         return response;
-
-
-
-
-
     }
 }
+
