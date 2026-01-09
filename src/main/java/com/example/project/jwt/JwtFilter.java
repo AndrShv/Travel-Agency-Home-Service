@@ -1,8 +1,8 @@
 package com.example.project.jwt;
 
-
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -39,11 +39,12 @@ public class JwtFilter extends OncePerRequestFilter {
             List<String> authoritiesFromToken = jwtUtil.getAuthoritiesFromToken(token);
 
             var authorities = authoritiesFromToken.stream()
-                    .map(SimpleGrantedAuthority::new)
+                    .map(a -> new SimpleGrantedAuthority("ROLE_" + a))
                     .collect(Collectors.toList());
 
             var authentication = new UsernamePasswordAuthenticationToken(
-                    email, null, authorities);
+                    email, null, authorities
+            );
             authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
             SecurityContextHolder.getContext().setAuthentication(authentication);
@@ -57,6 +58,21 @@ public class JwtFilter extends OncePerRequestFilter {
         if (StringUtils.hasText(bearer) && bearer.startsWith("Bearer ")) {
             return bearer.substring(7);
         }
+        if (request.getCookies() != null) {
+            for (Cookie c : request.getCookies()) {
+                if ("jwt".equals(c.getName())) {
+                    return c.getValue();
+                }
+            }
+        }
         return null;
+    }
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        String path = request.getServletPath();
+        return path.startsWith("/css/") ||
+                path.startsWith("/js/") ||
+                path.startsWith("/images/") ||
+                path.startsWith("/favicon.ico");
     }
 }
