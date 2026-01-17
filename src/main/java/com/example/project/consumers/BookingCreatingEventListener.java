@@ -19,7 +19,6 @@ public class BookingCreatingEventListener {
     private final TourRepository tourRepository;
 
     @RabbitListener(queues = "home.travel.agency.queue")
-    @SendTo
     public TourBookingCreatingResponseEvent handleBookingCreatingEvent(
             TourBookingCreatingEvent event) {
 
